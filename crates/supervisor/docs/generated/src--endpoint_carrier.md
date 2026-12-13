@@ -126,10 +126,10 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux_journal](../../src/endpoint_carrier.rs#L2357) | function_item | `private` |  |
 | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::snapshot_projections](../../src/endpoint_carrier.rs#L2460) | function_item | `private` |  |
 | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux](../../src/endpoint_carrier.rs#L2515) | function_item | `pub(crate)` |  |
-| [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::mux_journal_page](../../src/endpoint_carrier.rs#L2584) | function_item | `pub(crate)` |  |
-| [tekes-supervisor::endpoint_carrier::ProductionStreamKind](../../src/endpoint_carrier.rs#L2635) | enum_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::ProductionStream](../../src/endpoint_carrier.rs#L2647) | struct_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::ProductionStream::map_source](../../src/endpoint_carrier.rs#L2658) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::mux_journal_page](../../src/endpoint_carrier.rs#L2587) | function_item | `pub(crate)` |  |
+| [tekes-supervisor::endpoint_carrier::ProductionStreamKind](../../src/endpoint_carrier.rs#L2638) | enum_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::ProductionStream](../../src/endpoint_carrier.rs#L2650) | struct_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::ProductionStream::map_source](../../src/endpoint_carrier.rs#L2661) | function_item | `private` |  |
 | [tekes-supervisor::endpoint_carrier::ProductionStream::recv](../../src/endpoint_carrier.rs#L2864) | function_item | `private` |  |
 | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_stream](../../src/endpoint_carrier.rs#L2891) | function_item | `private` |  |
 | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::stream_error](../../src/endpoint_carrier.rs#L2901) | function_item | `private` |  |
@@ -166,34 +166,41 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | [tekes-supervisor::endpoint_carrier::load_mux_journal](../../src/endpoint_carrier.rs#L3190) | function_item | `private` |  |
 | [tekes-supervisor::endpoint_carrier::load_mux_session](../../src/endpoint_carrier.rs#L3201) | function_item | `private` |  |
 | [tekes-supervisor::endpoint_carrier::inventory_row](../../src/endpoint_carrier.rs#L3215) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::inventory_uses_only_its_own_recorded_execution_cwd](../../src/endpoint_carrier.rs#L3259) | function_item | `private` | test; #[cfg(test)] |
-| [tekes-supervisor::endpoint_carrier::semantic_projection_with_gate](../../src/endpoint_carrier.rs#L3299) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::semantic_line_projection_mode](../../src/endpoint_carrier.rs#L3310) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate](../../src/endpoint_carrier.rs#L3318) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::line_requests](../../src/endpoint_carrier.rs#L3355) | function_item | `pub(crate)` |  |
-| [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3458) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::pending_session_requests_mode](../../src/endpoint_carrier.rs#L3499) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::actionable_projection](../../src/endpoint_carrier.rs#L3513) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3521) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::validate_request_binding](../../src/endpoint_carrier.rs#L3584) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::unresolved_hold_turn](../../src/endpoint_carrier.rs#L3618) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::payload_session_id](../../src/endpoint_carrier.rs#L3643) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::result_session_id](../../src/endpoint_carrier.rs#L3651) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::route_failure](../../src/endpoint_carrier.rs#L3659) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::public_question](../../src/endpoint_carrier.rs#L3671) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::carrier_failure](../../src/endpoint_carrier.rs#L3700) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::internal_carrier](../../src/endpoint_carrier.rs#L3710) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::system_timestamp](../../src/endpoint_carrier.rs#L3718) | function_item | `private` |  |
-| [tekes-supervisor::endpoint_carrier::ProductionCarrierError](../../src/endpoint_carrier.rs#L3750) | enum_item | `pub` |  |
-| [tekes-supervisor::endpoint_carrier::question_cancellation_tests::question_denial_projects_as_cancelled_and_answer_as_answered](../../src/endpoint_carrier.rs#L3790) | function_item | `private` | test; #[cfg(test)] |
-| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::TS](../../src/endpoint_carrier.rs#L3845) | const_item | `private` | test; #[cfg(test)] |
-| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::blank_thread](../../src/endpoint_carrier.rs#L3847) | function_item | `private` | test; #[cfg(test)] |
-| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::id](../../src/endpoint_carrier.rs#L3857) | function_item | `private` | test; #[cfg(test)] |
-| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::registered](../../src/endpoint_carrier.rs#L3861) | function_item | `private` | test; #[cfg(test)] |
-| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::first_touches_load_in_parallel_and_do_not_hold_up_live_frames](../../src/endpoint_carrier.rs#L3878) | function_item | `private` | test; #[cfg(test)] |
-| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session](../../src/endpoint_carrier.rs#L3959) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::SettlingCatalog](../../src/endpoint_carrier.rs#L3258) | struct_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::SettlingCatalog::live_sessions](../../src/endpoint_carrier.rs#L3261) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::SettlingCatalog::reconcile_projection](../../src/endpoint_carrier.rs#L3264) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::SettlingCatalog::inventory_items](../../src/endpoint_carrier.rs#L3267) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::SettlingCatalog::inventory_item](../../src/endpoint_carrier.rs#L3279) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status](../../src/endpoint_carrier.rs#L3289) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::session_item](../../src/endpoint_carrier.rs#L3328) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::folder_inventory_tests::inventory_uses_only_its_own_recorded_execution_cwd](../../src/endpoint_carrier.rs#L3363) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::semantic_projection_with_gate](../../src/endpoint_carrier.rs#L3373) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::semantic_line_projection_mode](../../src/endpoint_carrier.rs#L3384) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate](../../src/endpoint_carrier.rs#L3392) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::line_requests](../../src/endpoint_carrier.rs#L3429) | function_item | `pub(crate)` |  |
+| [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3532) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::pending_session_requests_mode](../../src/endpoint_carrier.rs#L3573) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::actionable_projection](../../src/endpoint_carrier.rs#L3587) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3595) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::validate_request_binding](../../src/endpoint_carrier.rs#L3658) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::unresolved_hold_turn](../../src/endpoint_carrier.rs#L3692) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::payload_session_id](../../src/endpoint_carrier.rs#L3717) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::result_session_id](../../src/endpoint_carrier.rs#L3725) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::route_failure](../../src/endpoint_carrier.rs#L3733) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::public_question](../../src/endpoint_carrier.rs#L3745) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::carrier_failure](../../src/endpoint_carrier.rs#L3774) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::internal_carrier](../../src/endpoint_carrier.rs#L3784) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::system_timestamp](../../src/endpoint_carrier.rs#L3792) | function_item | `private` |  |
+| [tekes-supervisor::endpoint_carrier::ProductionCarrierError](../../src/endpoint_carrier.rs#L3824) | enum_item | `pub` |  |
+| [tekes-supervisor::endpoint_carrier::question_cancellation_tests::question_denial_projects_as_cancelled_and_answer_as_answered](../../src/endpoint_carrier.rs#L3864) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::TS](../../src/endpoint_carrier.rs#L3919) | const_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::blank_thread](../../src/endpoint_carrier.rs#L3921) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::id](../../src/endpoint_carrier.rs#L3931) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::registered](../../src/endpoint_carrier.rs#L3935) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::first_touches_load_in_parallel_and_do_not_hold_up_live_frames](../../src/endpoint_carrier.rs#L3952) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-supervisor::endpoint_carrier::lazy_registration_tests::a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session](../../src/endpoint_carrier.rs#L4033) | function_item | `private` | test; #[cfg(test)] |
 
 ## Imports / reexports
 
@@ -333,8 +340,8 @@ flowchart TD
   n15["tekes-supervisor::endpoint_carrier::actionable_projection_mode"]
   n16["tekes-supervisor::endpoint_carrier::validate_request_binding"]
   n17["tekes-supervisor::endpoint_carrier::unresolved_hold_turn"]
-  n18["tekes-supervisor::endpoint_carrier::internal"]
-  n19["tekes-supervisor::endpoint_carrier::ProductionRespondAuthority::worker_message"]
+  n18["tekes-supervisor::endpoint_carrier::ProductionRespondAuthority::worker_message"]
+  n19["tekes-supervisor::endpoint_carrier::internal"]
   n20["tekes-supervisor::endpoint_carrier::ProductionRespondAuthority::live_delivery"]
   n21["tekes-supervisor::endpoint_carrier::ProductionRespondAuthority::locked_append"]
   n22["tekes-supervisor::endpoint_carrier::ProductionRespondAuthority::locate"]
@@ -355,12 +362,12 @@ flowchart TD
   n13 --> n16
   n21 --> n1
   n21 --> n17
-  n21 --> n18
+  n21 --> n19
   n21 --> n20
   n23 --> n14
   n23 --> n15
   n23 --> n16
-  n23 --> n18
+  n23 --> n19
 ```
 
 </details>
@@ -883,11 +890,11 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `locate_by_scan` | `Some` | [315](../../src/endpoint_carrier.rs#L315) | external-constructor-callback-or-unresolved |
 | `locate_in_folder` | `session_requests_mode(folder, session, true)?             .into_iter()             .find` | [335](../../src/endpoint_carrier.rs#L335) | receiver-type-required |
 | `locate_in_folder` | `session_requests_mode(folder, session, true)?             .into_iter` | [335](../../src/endpoint_carrier.rs#L335) | receiver-type-required |
-| `locate_in_folder` | `session_requests_mode` | [335](../../src/endpoint_carrier.rs#L335) | [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3458) |
+| `locate_in_folder` | `session_requests_mode` | [335](../../src/endpoint_carrier.rs#L335) | [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3532) |
 | `locate_in_folder` | `Ok` | [339](../../src/endpoint_carrier.rs#L339), [357](../../src/endpoint_carrier.rs#L357) | external-constructor-callback-or-unresolved |
-| `locate_in_folder` | `actionable_projection_mode` | [341](../../src/endpoint_carrier.rs#L341) | [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3521) |
+| `locate_in_folder` | `actionable_projection_mode` | [341](../../src/endpoint_carrier.rs#L341) | [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3595) |
 | `locate_in_folder` | `state.request.source_line.as_deref` | [344](../../src/endpoint_carrier.rs#L344) | receiver-type-required |
-| `locate_in_folder` | `validate_request_binding` | [347](../../src/endpoint_carrier.rs#L347) | [tekes-supervisor::endpoint_carrier::validate_request_binding](../../src/endpoint_carrier.rs#L3584) |
+| `locate_in_folder` | `validate_request_binding` | [347](../../src/endpoint_carrier.rs#L347) | [tekes-supervisor::endpoint_carrier::validate_request_binding](../../src/endpoint_carrier.rs#L3658) |
 | `locate_in_folder` | `self             .admission             .gate(&state.request.session_id)             .map_err` | [353](../../src/endpoint_carrier.rs#L353) | receiver-type-required |
 | `locate_in_folder` | `self             .admission             .gate` | [353](../../src/endpoint_carrier.rs#L353) | receiver-type-required |
 | `locate_in_folder` | `Some` | [357](../../src/endpoint_carrier.rs#L357) | external-constructor-callback-or-unresolved |
@@ -917,7 +924,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `locked_append` | `Err` | [428](../../src/endpoint_carrier.rs#L428), [469](../../src/endpoint_carrier.rs#L469), [475](../../src/endpoint_carrier.rs#L475) | external-constructor-callback-or-unresolved |
 | `locked_append` | `StoreError::Corruption` | [428](../../src/endpoint_carrier.rs#L428), [449](../../src/endpoint_carrier.rs#L449), [453](../../src/endpoint_carrier.rs#L453) | external-constructor-callback-or-unresolved |
 | `locked_append` | `"stop became active before respond append".to_owned` | [429](../../src/endpoint_carrier.rs#L429) | receiver-type-required |
-| `locked_append` | `unresolved_hold_turn` | [432](../../src/endpoint_carrier.rs#L432) | [tekes-supervisor::endpoint_carrier::unresolved_hold_turn](../../src/endpoint_carrier.rs#L3618) |
+| `locked_append` | `unresolved_hold_turn` | [432](../../src/endpoint_carrier.rs#L432) | [tekes-supervisor::endpoint_carrier::unresolved_hold_turn](../../src/endpoint_carrier.rs#L3692) |
 | `locked_append` | `value.as_object().expect("literal is object").clone` | [444](../../src/endpoint_carrier.rs#L444) | receiver-type-required |
 | `locked_append` | `value.as_object().expect` | [444](../../src/endpoint_carrier.rs#L444) | receiver-type-required |
 | `locked_append` | `value.as_object` | [444](../../src/endpoint_carrier.rs#L444) | receiver-type-required |
@@ -941,20 +948,20 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `locked_append` | `"approval append unexpectedly skipped".to_owned` | [470](../../src/endpoint_carrier.rs#L470) | receiver-type-required |
 | `locked_append` | `self                 .live_delivery(authorization, message)?                 .ok_or` | [472](../../src/endpoint_carrier.rs#L472) | receiver-type-required |
 | `locked_append` | `self                 .live_delivery` | [472](../../src/endpoint_carrier.rs#L472) | [tekes-supervisor::endpoint_carrier::ProductionRespondAuthority::live_delivery](../../src/endpoint_carrier.rs#L385) |
-| `locked_append` | `internal` | [475](../../src/endpoint_carrier.rs#L475) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) |
+| `locked_append` | `internal` | [475](../../src/endpoint_carrier.rs#L475) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) |
 | `locate` | `self.locate_once` | [482](../../src/endpoint_carrier.rs#L482) | receiver-type-required |
 | `author` | `authorization.session_id.contains` | [491](../../src/endpoint_carrier.rs#L491) | receiver-type-required |
 | `author` | `self.root.join("threads").join` | [492](../../src/endpoint_carrier.rs#L492) | receiver-type-required |
 | `author` | `self.root.join` | [492](../../src/endpoint_carrier.rs#L492) | receiver-type-required |
 | `author` | `session_requests_mode(&folder, &authorization.session_id, true)?                 .into_iter()                 .find` | [493](../../src/endpoint_carrier.rs#L493) | receiver-type-required |
 | `author` | `session_requests_mode(&folder, &authorization.session_id, true)?                 .into_iter` | [493](../../src/endpoint_carrier.rs#L493) | receiver-type-required |
-| `author` | `session_requests_mode` | [493](../../src/endpoint_carrier.rs#L493) | [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3458) |
+| `author` | `session_requests_mode` | [493](../../src/endpoint_carrier.rs#L493) | [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3532) |
 | `author` | `state.request.source_line.as_deref` | [497](../../src/endpoint_carrier.rs#L497) | receiver-type-required |
-| `author` | `actionable_projection_mode` | [499](../../src/endpoint_carrier.rs#L499) | [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3521) |
+| `author` | `actionable_projection_mode` | [499](../../src/endpoint_carrier.rs#L499) | [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3595) |
 | `author` | `Some` | [502](../../src/endpoint_carrier.rs#L502), [520](../../src/endpoint_carrier.rs#L520) | external-constructor-callback-or-unresolved |
 | `author` | `Err` | [506](../../src/endpoint_carrier.rs#L506), [522](../../src/endpoint_carrier.rs#L522) | external-constructor-callback-or-unresolved |
-| `author` | `internal` | [506](../../src/endpoint_carrier.rs#L506), [518](../../src/endpoint_carrier.rs#L518), [522](../../src/endpoint_carrier.rs#L522) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) |
-| `author` | `validate_request_binding` | [508](../../src/endpoint_carrier.rs#L508) | [tekes-supervisor::endpoint_carrier::validate_request_binding](../../src/endpoint_carrier.rs#L3584) |
+| `author` | `internal` | [506](../../src/endpoint_carrier.rs#L506), [518](../../src/endpoint_carrier.rs#L518), [522](../../src/endpoint_carrier.rs#L522) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) |
+| `author` | `validate_request_binding` | [508](../../src/endpoint_carrier.rs#L508) | [tekes-supervisor::endpoint_carrier::validate_request_binding](../../src/endpoint_carrier.rs#L3658) |
 | `author` | `projection                     .events                     .iter()                     .find(&#124;e&#124; e.seq() == state.request.causal_kernel_seq)                     .ok_or_else` | [514](../../src/endpoint_carrier.rs#L514) | receiver-type-required |
 | `author` | `projection                     .events                     .iter()                     .find` | [514](../../src/endpoint_carrier.rs#L514) | receiver-type-required |
 | `author` | `projection                     .events                     .iter` | [514](../../src/endpoint_carrier.rs#L514) | receiver-type-required |
@@ -1086,14 +1093,14 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `recover_actionables` | `(line != "main.jsonl").then_some` | [923](../../src/endpoint_carrier.rs#L923) | receiver-type-required |
 | `recover_actionables` | `line.as_str` | [923](../../src/endpoint_carrier.rs#L923) | receiver-type-required |
 | `recover_actionables` | `actionable_projection_mode(&folder, session, source, true)                 .map_err` | [924](../../src/endpoint_carrier.rs#L924) | receiver-type-required |
-| `recover_actionables` | `actionable_projection_mode` | [924](../../src/endpoint_carrier.rs#L924) | [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3521) |
+| `recover_actionables` | `actionable_projection_mode` | [924](../../src/endpoint_carrier.rs#L924) | [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3595) |
 | `recover_actionables` | `self.reconcile_actionables_from` | [926](../../src/endpoint_carrier.rs#L926) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::reconcile_actionables_from](../../src/endpoint_carrier.rs#L981) |
 | `recover_actionables` | `projection                 .events                 .iter()                 .filter` | [927](../../src/endpoint_carrier.rs#L927) | receiver-type-required |
 | `recover_actionables` | `projection                 .events                 .iter` | [927](../../src/endpoint_carrier.rs#L927) | receiver-type-required |
 | `recover_actionables` | `e.kind` | [930](../../src/endpoint_carrier.rs#L930) | receiver-type-required |
 | `recover_actionables` | `spawn                     .string_field("child")                     .ok_or_else` | [932](../../src/endpoint_carrier.rs#L932) | receiver-type-required |
 | `recover_actionables` | `spawn                     .string_field` | [932](../../src/endpoint_carrier.rs#L932) | receiver-type-required |
-| `recover_actionables` | `internal_carrier` | [934](../../src/endpoint_carrier.rs#L934), [939](../../src/endpoint_carrier.rs#L939) | [tekes-supervisor::endpoint_carrier::internal_carrier](../../src/endpoint_carrier.rs#L3710) |
+| `recover_actionables` | `internal_carrier` | [934](../../src/endpoint_carrier.rs#L934), [939](../../src/endpoint_carrier.rs#L939) | [tekes-supervisor::endpoint_carrier::internal_carrier](../../src/endpoint_carrier.rs#L3784) |
 | `recover_actionables` | `child                     .strip_suffix(".jsonl")                     .ok_or_else` | [937](../../src/endpoint_carrier.rs#L937) | receiver-type-required |
 | `recover_actionables` | `child                     .strip_suffix` | [937](../../src/endpoint_carrier.rs#L937) | receiver-type-required |
 | `recover_actionables` | `endpoint::validate_session_id(id).map_err` | [940](../../src/endpoint_carrier.rs#L940) | receiver-type-required |
@@ -1106,17 +1113,17 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `reconcile_actionables` | `self.inner.root.join("threads").join` | [957](../../src/endpoint_carrier.rs#L957) | receiver-type-required |
 | `reconcile_actionables` | `self.inner.root.join` | [957](../../src/endpoint_carrier.rs#L957) | receiver-type-required |
 | `reconcile_actionables` | `actionable_projection(&folder, session_id, source_line).map_err` | [959](../../src/endpoint_carrier.rs#L959) | receiver-type-required |
-| `reconcile_actionables` | `actionable_projection` | [959](../../src/endpoint_carrier.rs#L959) | [tekes-supervisor::endpoint_carrier::actionable_projection](../../src/endpoint_carrier.rs#L3513) |
+| `reconcile_actionables` | `actionable_projection` | [959](../../src/endpoint_carrier.rs#L959) | [tekes-supervisor::endpoint_carrier::actionable_projection](../../src/endpoint_carrier.rs#L3587) |
 | `reconcile_actionables` | `self.reconcile_actionables_from` | [960](../../src/endpoint_carrier.rs#L960) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::reconcile_actionables_from](../../src/endpoint_carrier.rs#L981) |
 | `reconcile_actionables_main` | `projection             .events             .first()             .ok_or_else` | [971](../../src/endpoint_carrier.rs#L971) | receiver-type-required |
 | `reconcile_actionables_main` | `projection             .events             .first` | [971](../../src/endpoint_carrier.rs#L971) | receiver-type-required |
-| `reconcile_actionables_main` | `internal_carrier` | [974](../../src/endpoint_carrier.rs#L974), [976](../../src/endpoint_carrier.rs#L976) | [tekes-supervisor::endpoint_carrier::internal_carrier](../../src/endpoint_carrier.rs#L3710) |
+| `reconcile_actionables_main` | `internal_carrier` | [974](../../src/endpoint_carrier.rs#L974), [976](../../src/endpoint_carrier.rs#L976) | [tekes-supervisor::endpoint_carrier::internal_carrier](../../src/endpoint_carrier.rs#L3784) |
 | `reconcile_actionables_main` | `genesis.string_field` | [975](../../src/endpoint_carrier.rs#L975) | receiver-type-required |
 | `reconcile_actionables_main` | `Some` | [975](../../src/endpoint_carrier.rs#L975) | external-constructor-callback-or-unresolved |
 | `reconcile_actionables_main` | `Err` | [976](../../src/endpoint_carrier.rs#L976) | external-constructor-callback-or-unresolved |
 | `reconcile_actionables_main` | `self.reconcile_actionables_from` | [978](../../src/endpoint_carrier.rs#L978) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::reconcile_actionables_from](../../src/endpoint_carrier.rs#L981) |
 | `reconcile_actionables_from` | `line_requests(session_id, source_line, projection).map_err` | [988](../../src/endpoint_carrier.rs#L988) | receiver-type-required |
-| `reconcile_actionables_from` | `line_requests` | [988](../../src/endpoint_carrier.rs#L988) | [tekes-supervisor::endpoint_carrier::line_requests](../../src/endpoint_carrier.rs#L3355) |
+| `reconcile_actionables_from` | `line_requests` | [988](../../src/endpoint_carrier.rs#L988) | [tekes-supervisor::endpoint_carrier::line_requests](../../src/endpoint_carrier.rs#L3429) |
 | `reconcile_actionables_from` | `self.inner.requests.insert` | [990](../../src/endpoint_carrier.rs#L990) | receiver-type-required |
 | `reconcile_actionables_from` | `requests             .iter()             .filter(&#124;(state, _)&#124; state.resolution.is_none())             .map(&#124;(state, _)&#124; state.request.rpc_id.clone())             .collect::<BTreeSet<_>>` | [998](../../src/endpoint_carrier.rs#L998) | receiver-type-required |
 | `reconcile_actionables_from` | `requests             .iter()             .filter(&#124;(state, _)&#124; state.resolution.is_none())             .map` | [998](../../src/endpoint_carrier.rs#L998) | receiver-type-required |
@@ -1206,7 +1213,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `archive_session` | `self             .inner             .session_admission             .lock()             .map_err(&#124;_&#124; poisoned())?             .as_ref` | [1206](../../src/endpoint_carrier.rs#L1206) | receiver-type-required |
 | `archive_session` | `self             .inner             .session_admission             .lock()             .map_err` | [1206](../../src/endpoint_carrier.rs#L1206) | receiver-type-required |
 | `archive_session` | `self             .inner             .session_admission             .lock` | [1206](../../src/endpoint_carrier.rs#L1206) | receiver-type-required |
-| `archive_session` | `poisoned` | [1210](../../src/endpoint_carrier.rs#L1210) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `archive_session` | `poisoned` | [1210](../../src/endpoint_carrier.rs#L1210) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `archive_session` | `ProductionCarrierError::Lifecycle` | [1214](../../src/endpoint_carrier.rs#L1214), [1221](../../src/endpoint_carrier.rs#L1221) | external-constructor-callback-or-unresolved |
 | `archive_session` | `"session archive admission authority is not attached".to_owned` | [1215](../../src/endpoint_carrier.rs#L1215) | receiver-type-required |
 | `archive_session` | `admission.with_session_gate` | [1218](../../src/endpoint_carrier.rs#L1218) | receiver-type-required |
@@ -1232,7 +1239,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `publish_workspace_changed` | `serde_json::to_vec` | [1272](../../src/endpoint_carrier.rs#L1272) | external-constructor-callback-or-unresolved |
 | `attach_session` | `self.attach_everywhere` | [1279](../../src/endpoint_carrier.rs#L1279) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_everywhere](../../src/endpoint_carrier.rs#L1303) |
 | `attach_session` | `semantic_line_projection_mode(             &self.inner.root.join("threads").join(session_id),             "main.jsonl",             true,         )         .map_err` | [1280](../../src/endpoint_carrier.rs#L1280) | receiver-type-required |
-| `attach_session` | `semantic_line_projection_mode` | [1280](../../src/endpoint_carrier.rs#L1280) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_mode](../../src/endpoint_carrier.rs#L3310) |
+| `attach_session` | `semantic_line_projection_mode` | [1280](../../src/endpoint_carrier.rs#L1280) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_mode](../../src/endpoint_carrier.rs#L3384) |
 | `attach_session` | `self.inner.root.join("threads").join` | [1281](../../src/endpoint_carrier.rs#L1281) | receiver-type-required |
 | `attach_session` | `self.inner.root.join` | [1281](../../src/endpoint_carrier.rs#L1281) | receiver-type-required |
 | `attach_session` | `self.publish_host_frame` | [1286](../../src/endpoint_carrier.rs#L1286) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_host_frame](../../src/endpoint_carrier.rs#L1493) |
@@ -1248,7 +1255,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `attach_everywhere_with` | `after_load` | [1322](../../src/endpoint_carrier.rs#L1322) | external-constructor-callback-or-unresolved |
 | `attach_everywhere_with` | `self.inner.generations.lock().map_err` | [1326](../../src/endpoint_carrier.rs#L1326) | receiver-type-required |
 | `attach_everywhere_with` | `self.inner.generations.lock` | [1326](../../src/endpoint_carrier.rs#L1326) | receiver-type-required |
-| `attach_everywhere_with` | `poisoned` | [1326](../../src/endpoint_carrier.rs#L1326), [1364](../../src/endpoint_carrier.rs#L1364), [1384](../../src/endpoint_carrier.rs#L1384) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `attach_everywhere_with` | `poisoned` | [1326](../../src/endpoint_carrier.rs#L1326), [1364](../../src/endpoint_carrier.rs#L1364), [1384](../../src/endpoint_carrier.rs#L1384) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `attach_everywhere_with` | `generations                 .mux                 .retain` | [1327](../../src/endpoint_carrier.rs#L1327) | receiver-type-required |
 | `attach_everywhere_with` | `generation.lease.strong_count` | [1329](../../src/endpoint_carrier.rs#L1329) | receiver-type-required |
 | `attach_everywhere_with` | `Vec::new` | [1330](../../src/endpoint_carrier.rs#L1330) | external-constructor-callback-or-unresolved |
@@ -1287,7 +1294,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `attach_everywhere_with` | `self.next_rpc_id` | [1393](../../src/endpoint_carrier.rs#L1393) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::next_rpc_id](../../src/endpoint_carrier.rs#L1771) |
 | `lacks_registration` | `self.inner.generations.lock().map_err` | [1405](../../src/endpoint_carrier.rs#L1405) | receiver-type-required |
 | `lacks_registration` | `self.inner.generations.lock` | [1405](../../src/endpoint_carrier.rs#L1405) | receiver-type-required |
-| `lacks_registration` | `poisoned` | [1405](../../src/endpoint_carrier.rs#L1405) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `lacks_registration` | `poisoned` | [1405](../../src/endpoint_carrier.rs#L1405) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `lacks_registration` | `generations             .mux             .retain` | [1406](../../src/endpoint_carrier.rs#L1406) | receiver-type-required |
 | `lacks_registration` | `generation.lease.strong_count` | [1408](../../src/endpoint_carrier.rs#L1408) | receiver-type-required |
 | `lacks_registration` | `generation.handle.contains` | [1410](../../src/endpoint_carrier.rs#L1410) | receiver-type-required |
@@ -1316,13 +1323,13 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `claim_journal` | `self             .inner             .attachments             .lock()             .map_err(&#124;_&#124; poisoned())?             .journal_leases             .entry` | [1456](../../src/endpoint_carrier.rs#L1456) | receiver-type-required |
 | `claim_journal` | `self             .inner             .attachments             .lock()             .map_err` | [1456](../../src/endpoint_carrier.rs#L1456) | receiver-type-required |
 | `claim_journal` | `self             .inner             .attachments             .lock` | [1456](../../src/endpoint_carrier.rs#L1456) | receiver-type-required |
-| `claim_journal` | `poisoned` | [1460](../../src/endpoint_carrier.rs#L1460) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `claim_journal` | `poisoned` | [1460](../../src/endpoint_carrier.rs#L1460) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `claim_journal` | `session_id.to_owned` | [1462](../../src/endpoint_carrier.rs#L1462), [1466](../../src/endpoint_carrier.rs#L1466) | receiver-type-required |
 | `claim_journal` | `Ok` | [1464](../../src/endpoint_carrier.rs#L1464) | external-constructor-callback-or-unresolved |
 | `claim_journal` | `self.clone` | [1465](../../src/endpoint_carrier.rs#L1465) | receiver-type-required |
 | `detach_for_archive` | `self.inner.generations.lock().map_err` | [1471](../../src/endpoint_carrier.rs#L1471) | receiver-type-required |
 | `detach_for_archive` | `self.inner.generations.lock` | [1471](../../src/endpoint_carrier.rs#L1471) | receiver-type-required |
-| `detach_for_archive` | `poisoned` | [1471](../../src/endpoint_carrier.rs#L1471) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `detach_for_archive` | `poisoned` | [1471](../../src/endpoint_carrier.rs#L1471) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `detach_for_archive` | `generations             .mux             .retain` | [1472](../../src/endpoint_carrier.rs#L1472) | receiver-type-required |
 | `detach_for_archive` | `generation.lease.strong_count` | [1474](../../src/endpoint_carrier.rs#L1474) | receiver-type-required |
 | `detach_for_archive` | `generation.handle.detach_for_archive` | [1476](../../src/endpoint_carrier.rs#L1476) | receiver-type-required |
@@ -1337,7 +1344,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `publish_host_frame` | `self.next_rpc_id` | [1494](../../src/endpoint_carrier.rs#L1494) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::next_rpc_id](../../src/endpoint_carrier.rs#L1771) |
 | `publish_host_frame` | `self.inner.generations.lock().map_err` | [1495](../../src/endpoint_carrier.rs#L1495) | receiver-type-required |
 | `publish_host_frame` | `self.inner.generations.lock` | [1495](../../src/endpoint_carrier.rs#L1495) | receiver-type-required |
-| `publish_host_frame` | `poisoned` | [1495](../../src/endpoint_carrier.rs#L1495) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `publish_host_frame` | `poisoned` | [1495](../../src/endpoint_carrier.rs#L1495) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `publish_host_frame` | `generations             .host             .retain` | [1496](../../src/endpoint_carrier.rs#L1496), [1501](../../src/endpoint_carrier.rs#L1501) | receiver-type-required |
 | `publish_host_frame` | `generation.lease.strong_count` | [1498](../../src/endpoint_carrier.rs#L1498) | receiver-type-required |
 | `publish_host_frame` | `generation.queue.push` | [1503](../../src/endpoint_carrier.rs#L1503) | receiver-type-required |
@@ -1394,7 +1401,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `update_control_cache` | `std::slice::from_ref` | [1644](../../src/endpoint_carrier.rs#L1644) | external-constructor-callback-or-unresolved |
 | `update_control_frames` | `self.inner.controls.lock().map_err` | [1651](../../src/endpoint_carrier.rs#L1651) | receiver-type-required |
 | `update_control_frames` | `self.inner.controls.lock` | [1651](../../src/endpoint_carrier.rs#L1651) | receiver-type-required |
-| `update_control_frames` | `poisoned` | [1651](../../src/endpoint_carrier.rs#L1651) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `update_control_frames` | `poisoned` | [1651](../../src/endpoint_carrier.rs#L1651) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `update_control_frames` | `frame.session_id` | [1653](../../src/endpoint_carrier.rs#L1653) | receiver-type-required |
 | `update_control_frames` | `controls                     .entry(session_id.to_owned())                     .or_insert_with` | [1657](../../src/endpoint_carrier.rs#L1657) | receiver-type-required |
 | `update_control_frames` | `controls                     .entry` | [1657](../../src/endpoint_carrier.rs#L1657) | receiver-type-required |
@@ -1422,13 +1429,13 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `publish_durable_session_event_from_journal` | `self.next_rpc_id` | [1716](../../src/endpoint_carrier.rs#L1716) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::next_rpc_id](../../src/endpoint_carrier.rs#L1771) |
 | `close_mux_generations` | `self.inner.generations.lock().map_err` | [1723](../../src/endpoint_carrier.rs#L1723) | receiver-type-required |
 | `close_mux_generations` | `self.inner.generations.lock` | [1723](../../src/endpoint_carrier.rs#L1723) | receiver-type-required |
-| `close_mux_generations` | `poisoned` | [1723](../../src/endpoint_carrier.rs#L1723) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `close_mux_generations` | `poisoned` | [1723](../../src/endpoint_carrier.rs#L1723) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `close_mux_generations` | `generations.mux.drain` | [1724](../../src/endpoint_carrier.rs#L1724) | receiver-type-required |
 | `close_mux_generations` | `generation.handle.close` | [1725](../../src/endpoint_carrier.rs#L1725) | receiver-type-required |
 | `close_mux_generations` | `Ok` | [1727](../../src/endpoint_carrier.rs#L1727) | external-constructor-callback-or-unresolved |
 | `open_legacy_mux` | `self.inner.generations.lock().map_err` | [1734](../../src/endpoint_carrier.rs#L1734) | receiver-type-required |
 | `open_legacy_mux` | `self.inner.generations.lock` | [1734](../../src/endpoint_carrier.rs#L1734) | receiver-type-required |
-| `open_legacy_mux` | `poisoned` | [1734](../../src/endpoint_carrier.rs#L1734) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `open_legacy_mux` | `poisoned` | [1734](../../src/endpoint_carrier.rs#L1734) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `open_legacy_mux` | `generations             .mux             .retain` | [1735](../../src/endpoint_carrier.rs#L1735) | receiver-type-required |
 | `open_legacy_mux` | `generation.lease.strong_count` | [1737](../../src/endpoint_carrier.rs#L1737) | receiver-type-required |
 | `open_legacy_mux` | `AllSessionMux::open_with_replay(&self.inner.hub, &[])?.into_stream` | [1739](../../src/endpoint_carrier.rs#L1739) | receiver-type-required |
@@ -1445,7 +1452,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `open_host` | `Arc::new` | [1755](../../src/endpoint_carrier.rs#L1755) | external-constructor-callback-or-unresolved |
 | `open_host` | `self.inner.generations.lock().map_err` | [1756](../../src/endpoint_carrier.rs#L1756) | receiver-type-required |
 | `open_host` | `self.inner.generations.lock` | [1756](../../src/endpoint_carrier.rs#L1756) | receiver-type-required |
-| `open_host` | `poisoned` | [1756](../../src/endpoint_carrier.rs#L1756) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `open_host` | `poisoned` | [1756](../../src/endpoint_carrier.rs#L1756) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `open_host` | `generations             .host             .retain` | [1757](../../src/endpoint_carrier.rs#L1757) | receiver-type-required |
 | `open_host` | `generation.lease.strong_count` | [1759](../../src/endpoint_carrier.rs#L1759) | receiver-type-required |
 | `open_host` | `generations.host.push` | [1760](../../src/endpoint_carrier.rs#L1760) | receiver-type-required |
@@ -1459,7 +1466,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `refresh_all_context_projections` | `self.pinned_sessions` | [1784](../../src/endpoint_carrier.rs#L1784) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::pinned_sessions](../../src/endpoint_carrier.rs#L1430) |
 | `refresh_all_context_projections` | `self.inner.generations.lock().map_err` | [1786](../../src/endpoint_carrier.rs#L1786) | receiver-type-required |
 | `refresh_all_context_projections` | `self.inner.generations.lock` | [1786](../../src/endpoint_carrier.rs#L1786) | receiver-type-required |
-| `refresh_all_context_projections` | `poisoned` | [1786](../../src/endpoint_carrier.rs#L1786) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `refresh_all_context_projections` | `poisoned` | [1786](../../src/endpoint_carrier.rs#L1786) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `refresh_all_context_projections` | `HashSet::new` | [1787](../../src/endpoint_carrier.rs#L1787) | external-constructor-callback-or-unresolved |
 | `refresh_all_context_projections` | `generation.handle.baselines` | [1789](../../src/endpoint_carrier.rs#L1789) | receiver-type-required |
 | `refresh_all_context_projections` | `attached.insert` | [1790](../../src/endpoint_carrier.rs#L1790) | receiver-type-required |
@@ -1479,11 +1486,11 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `refresh_context_projection` | `endpoint::validate_session_id` | [1823](../../src/endpoint_carrier.rs#L1823) | [endpoint::types::validate_session_id](../../../endpoint/src/types.rs#L130) |
 | `refresh_context_projection` | `self             .inner             .context_projection_lock             .lock()             .map_err` | [1824](../../src/endpoint_carrier.rs#L1824) | receiver-type-required |
 | `refresh_context_projection` | `self             .inner             .context_projection_lock             .lock` | [1824](../../src/endpoint_carrier.rs#L1824) | receiver-type-required |
-| `refresh_context_projection` | `poisoned` | [1828](../../src/endpoint_carrier.rs#L1828) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `refresh_context_projection` | `poisoned` | [1828](../../src/endpoint_carrier.rs#L1828) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `refresh_context_projection` | `self.inner.root.join("threads").join` | [1829](../../src/endpoint_carrier.rs#L1829) | receiver-type-required |
 | `refresh_context_projection` | `self.inner.root.join` | [1829](../../src/endpoint_carrier.rs#L1829) | receiver-type-required |
 | `refresh_context_projection` | `semantic_projection_with_gate(&folder, &self.sync_gate()).map_err` | [1831](../../src/endpoint_carrier.rs#L1831) | receiver-type-required |
-| `refresh_context_projection` | `semantic_projection_with_gate` | [1831](../../src/endpoint_carrier.rs#L1831) | [tekes-supervisor::endpoint_carrier::semantic_projection_with_gate](../../src/endpoint_carrier.rs#L3299) |
+| `refresh_context_projection` | `semantic_projection_with_gate` | [1831](../../src/endpoint_carrier.rs#L1831) | [tekes-supervisor::endpoint_carrier::semantic_projection_with_gate](../../src/endpoint_carrier.rs#L3373) |
 | `refresh_context_projection` | `self.sync_gate` | [1831](../../src/endpoint_carrier.rs#L1831) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::sync_gate](../../src/endpoint_carrier.rs#L1169) |
 | `refresh_context_projection` | `EndpointJournal::open` | [1832](../../src/endpoint_carrier.rs#L1832) | [endpoint::journal::EndpointJournal::open](../../../endpoint/src/journal.rs#L225) |
 | `refresh_context_projection` | `self.refresh_context_projection_locked` | [1833](../../src/endpoint_carrier.rs#L1833) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection_locked](../../src/endpoint_carrier.rs#L1856) |
@@ -1491,7 +1498,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `refresh_context_projection_shared` | `endpoint::validate_session_id` | [1846](../../src/endpoint_carrier.rs#L1846) | [endpoint::types::validate_session_id](../../../endpoint/src/types.rs#L130) |
 | `refresh_context_projection_shared` | `self             .inner             .context_projection_lock             .lock()             .map_err` | [1847](../../src/endpoint_carrier.rs#L1847) | receiver-type-required |
 | `refresh_context_projection_shared` | `self             .inner             .context_projection_lock             .lock` | [1847](../../src/endpoint_carrier.rs#L1847) | receiver-type-required |
-| `refresh_context_projection_shared` | `poisoned` | [1851](../../src/endpoint_carrier.rs#L1851) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `refresh_context_projection_shared` | `poisoned` | [1851](../../src/endpoint_carrier.rs#L1851) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `refresh_context_projection_shared` | `self.inner.root.join("threads").join` | [1852](../../src/endpoint_carrier.rs#L1852) | receiver-type-required |
 | `refresh_context_projection_shared` | `self.inner.root.join` | [1852](../../src/endpoint_carrier.rs#L1852) | receiver-type-required |
 | `refresh_context_projection_shared` | `self.refresh_context_projection_locked` | [1853](../../src/endpoint_carrier.rs#L1853) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection_locked](../../src/endpoint_carrier.rs#L1856) |
@@ -1509,7 +1516,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `refresh_context_projection_locked` | `self             .inner             .controls             .lock()             .map_err(&#124;_&#124; poisoned())?             .get` | [1867](../../src/endpoint_carrier.rs#L1867) | receiver-type-required |
 | `refresh_context_projection_locked` | `self             .inner             .controls             .lock()             .map_err` | [1867](../../src/endpoint_carrier.rs#L1867) | receiver-type-required |
 | `refresh_context_projection_locked` | `self             .inner             .controls             .lock` | [1867](../../src/endpoint_carrier.rs#L1867) | receiver-type-required |
-| `refresh_context_projection_locked` | `poisoned` | [1871](../../src/endpoint_carrier.rs#L1871) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `refresh_context_projection_locked` | `poisoned` | [1871](../../src/endpoint_carrier.rs#L1871) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `refresh_context_projection_locked` | `serde_json::from_slice::<Value>(&item.projections.canonical_bytes().ok()?).ok` | [1874](../../src/endpoint_carrier.rs#L1874) | receiver-type-required |
 | `refresh_context_projection_locked` | `serde_json::from_slice::<Value>` | [1874](../../src/endpoint_carrier.rs#L1874) | external-constructor-callback-or-unresolved |
 | `refresh_context_projection_locked` | `item.projections.canonical_bytes().ok` | [1874](../../src/endpoint_carrier.rs#L1874) | receiver-type-required |
@@ -1567,7 +1574,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `control_baseline` | `Vec::new` | [1986](../../src/endpoint_carrier.rs#L1986), [1987](../../src/endpoint_carrier.rs#L1987), [2025](../../src/endpoint_carrier.rs#L2025), [2026](../../src/endpoint_carrier.rs#L2026), [2071](../../src/endpoint_carrier.rs#L2071), [2072](../../src/endpoint_carrier.rs#L2072), [2087](../../src/endpoint_carrier.rs#L2087), [2088](../../src/endpoint_carrier.rs#L2088) | external-constructor-callback-or-unresolved |
 | `control_baseline` | `self.inner.controls.lock().map_err` | [1989](../../src/endpoint_carrier.rs#L1989), [2065](../../src/endpoint_carrier.rs#L2065), [2081](../../src/endpoint_carrier.rs#L2081) | receiver-type-required |
 | `control_baseline` | `self.inner.controls.lock` | [1989](../../src/endpoint_carrier.rs#L1989), [2065](../../src/endpoint_carrier.rs#L2065), [2081](../../src/endpoint_carrier.rs#L2081) | receiver-type-required |
-| `control_baseline` | `poisoned` | [1989](../../src/endpoint_carrier.rs#L1989), [2065](../../src/endpoint_carrier.rs#L2065), [2081](../../src/endpoint_carrier.rs#L2081), [2104](../../src/endpoint_carrier.rs#L2104) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `control_baseline` | `poisoned` | [1989](../../src/endpoint_carrier.rs#L1989), [2065](../../src/endpoint_carrier.rs#L2065), [2081](../../src/endpoint_carrier.rs#L2081), [2104](../../src/endpoint_carrier.rs#L2104) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `control_baseline` | `active_session_ids` | [1990](../../src/endpoint_carrier.rs#L1990) | [tekes-supervisor::endpoint_carrier::active_session_ids](../../src/endpoint_carrier.rs#L3177) |
 | `control_baseline` | `controls.contains_key` | [1991](../../src/endpoint_carrier.rs#L1991), [1992](../../src/endpoint_carrier.rs#L1992) | receiver-type-required |
 | `control_baseline` | `unprojected.push` | [1997](../../src/endpoint_carrier.rs#L1997), [2005](../../src/endpoint_carrier.rs#L2005) | receiver-type-required |
@@ -1628,7 +1635,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `actionables_baseline` | `self                 .recover_actionables` | [2155](../../src/endpoint_carrier.rs#L2155) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::recover_actionables](../../src/endpoint_carrier.rs#L915) |
 | `actionables_baseline` | `error.to_string` | [2157](../../src/endpoint_carrier.rs#L2157), [2160](../../src/endpoint_carrier.rs#L2160) | receiver-type-required |
 | `actionables_baseline` | `pending_session_requests_mode(&folder, &session, true)                         .map_err` | [2159](../../src/endpoint_carrier.rs#L2159) | receiver-type-required |
-| `actionables_baseline` | `pending_session_requests_mode` | [2159](../../src/endpoint_carrier.rs#L2159) | [tekes-supervisor::endpoint_carrier::pending_session_requests_mode](../../src/endpoint_carrier.rs#L3499) |
+| `actionables_baseline` | `pending_session_requests_mode` | [2159](../../src/endpoint_carrier.rs#L2159) | [tekes-supervisor::endpoint_carrier::pending_session_requests_mode](../../src/endpoint_carrier.rs#L3573) |
 | `actionables_baseline` | `items.push` | [2178](../../src/endpoint_carrier.rs#L2178) | receiver-type-required |
 | `actionables_baseline` | `items.sort_by` | [2187](../../src/endpoint_carrier.rs#L2187) | receiver-type-required |
 | `actionables_baseline` | `left.id.cmp` | [2187](../../src/endpoint_carrier.rs#L2187) | receiver-type-required |
@@ -1683,7 +1690,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `examine` | `self.inner.requests.note_examined` | [2305](../../src/endpoint_carrier.rs#L2305) | receiver-type-required |
 | `fold_into_index` | `self.inner.root.join(area).join` | [2311](../../src/endpoint_carrier.rs#L2311) | receiver-type-required |
 | `fold_into_index` | `self.inner.root.join` | [2311](../../src/endpoint_carrier.rs#L2311) | receiver-type-required |
-| `fold_into_index` | `session_requests_mode` | [2312](../../src/endpoint_carrier.rs#L2312) | [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3458) |
+| `fold_into_index` | `session_requests_mode` | [2312](../../src/endpoint_carrier.rs#L2312) | [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3532) |
 | `fold_into_index` | `self.inner.requests.insert` | [2315](../../src/endpoint_carrier.rs#L2315) | receiver-type-required |
 | `fold_into_index` | `state.request.source_line.as_deref` | [2317](../../src/endpoint_carrier.rs#L2317) | receiver-type-required |
 | `fold_into_index` | `states.is_empty` | [2323](../../src/endpoint_carrier.rs#L2323) | receiver-type-required |
@@ -1731,7 +1738,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `snapshot_projections` | `self             .inner             .controls             .lock()             .map_err(&#124;_&#124; poisoned())?             .get` | [2465](../../src/endpoint_carrier.rs#L2465) | receiver-type-required |
 | `snapshot_projections` | `self             .inner             .controls             .lock()             .map_err` | [2465](../../src/endpoint_carrier.rs#L2465) | receiver-type-required |
 | `snapshot_projections` | `self             .inner             .controls             .lock` | [2465](../../src/endpoint_carrier.rs#L2465) | receiver-type-required |
-| `snapshot_projections` | `poisoned` | [2469](../../src/endpoint_carrier.rs#L2469) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `snapshot_projections` | `poisoned` | [2469](../../src/endpoint_carrier.rs#L2469) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `snapshot_projections` | `cached.or_else` | [2472](../../src/endpoint_carrier.rs#L2472) | receiver-type-required |
 | `snapshot_projections` | `crate::context_usage::saved_control_item` | [2473](../../src/endpoint_carrier.rs#L2473) | [tekes-supervisor::context_usage::saved_control_item](../../src/context_usage.rs#L72) |
 | `snapshot_projections` | `self.inner.root.join("threads").join` | [2474](../../src/endpoint_carrier.rs#L2474) | receiver-type-required |
@@ -1756,85 +1763,80 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `open_mux` | `"V3 generation must be positive".to_owned` | [2522](../../src/endpoint_carrier.rs#L2522) | receiver-type-required |
 | `open_mux` | `self.open_mux_journal` | [2529](../../src/endpoint_carrier.rs#L2529) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux_journal](../../src/endpoint_carrier.rs#L2357) |
 | `open_mux` | `"workspace streams are not supported".into` | [2531](../../src/endpoint_carrier.rs#L2531) | receiver-type-required |
-| `open_mux` | `self.inventory_baseline` | [2534](../../src/endpoint_carrier.rs#L2534) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::inventory_baseline](../../src/endpoint_carrier.rs#L1931) |
-| `open_mux` | `Ok` | [2538](../../src/endpoint_carrier.rs#L2538), [2553](../../src/endpoint_carrier.rs#L2553), [2566](../../src/endpoint_carrier.rs#L2566) | external-constructor-callback-or-unresolved |
-| `open_mux` | `Box::new` | [2538](../../src/endpoint_carrier.rs#L2538), [2553](../../src/endpoint_carrier.rs#L2553), [2566](../../src/endpoint_carrier.rs#L2566) | external-constructor-callback-or-unresolved |
-| `open_mux` | `self.clone` | [2540](../../src/endpoint_carrier.rs#L2540), [2555](../../src/endpoint_carrier.rs#L2555), [2568](../../src/endpoint_carrier.rs#L2568) | receiver-type-required |
-| `open_mux` | `items                             .iter()                             .cloned()                             .map(&#124;item&#124; (item.session_id.clone(), item))                             .collect` | [2543](../../src/endpoint_carrier.rs#L2543) | receiver-type-required |
-| `open_mux` | `items                             .iter()                             .cloned()                             .map` | [2543](../../src/endpoint_carrier.rs#L2543), [2571](../../src/endpoint_carrier.rs#L2571) | receiver-type-required |
-| `open_mux` | `items                             .iter()                             .cloned` | [2543](../../src/endpoint_carrier.rs#L2543), [2571](../../src/endpoint_carrier.rs#L2571) | receiver-type-required |
-| `open_mux` | `items                             .iter` | [2543](../../src/endpoint_carrier.rs#L2543), [2571](../../src/endpoint_carrier.rs#L2571) | receiver-type-required |
-| `open_mux` | `item.session_id.clone` | [2546](../../src/endpoint_carrier.rs#L2546) | receiver-type-required |
-| `open_mux` | `[baseline].into_iter().collect` | [2549](../../src/endpoint_carrier.rs#L2549), [2577](../../src/endpoint_carrier.rs#L2577) | receiver-type-required |
-| `open_mux` | `[baseline].into_iter` | [2549](../../src/endpoint_carrier.rs#L2549), [2577](../../src/endpoint_carrier.rs#L2577) | receiver-type-required |
-| `open_mux` | `Some` | [2550](../../src/endpoint_carrier.rs#L2550), [2559](../../src/endpoint_carrier.rs#L2559), [2578](../../src/endpoint_carrier.rs#L2578) | external-constructor-callback-or-unresolved |
-| `open_mux` | `self.open_host` | [2550](../../src/endpoint_carrier.rs#L2550) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_host](../../src/endpoint_carrier.rs#L1752) |
-| `open_mux` | `[self.control_baseline(generation)?].into_iter().collect` | [2558](../../src/endpoint_carrier.rs#L2558) | receiver-type-required |
-| `open_mux` | `[self.control_baseline(generation)?].into_iter` | [2558](../../src/endpoint_carrier.rs#L2558) | receiver-type-required |
-| `open_mux` | `self.control_baseline` | [2558](../../src/endpoint_carrier.rs#L2558) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::control_baseline](../../src/endpoint_carrier.rs#L1975) |
-| `open_mux` | `self.open_legacy_mux` | [2559](../../src/endpoint_carrier.rs#L2559), [2578](../../src/endpoint_carrier.rs#L2578) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_legacy_mux](../../src/endpoint_carrier.rs#L1733) |
-| `open_mux` | `self.actionables_baseline` | [2562](../../src/endpoint_carrier.rs#L2562) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::actionables_baseline](../../src/endpoint_carrier.rs#L2111) |
-| `open_mux` | `items                             .iter()                             .cloned()                             .map(&#124;item&#124; (item.id.clone(), item))                             .collect` | [2571](../../src/endpoint_carrier.rs#L2571) | receiver-type-required |
-| `open_mux` | `item.id.clone` | [2574](../../src/endpoint_carrier.rs#L2574) | receiver-type-required |
-| `mux_journal_page` | `Err` | [2596](../../src/endpoint_carrier.rs#L2596) | external-constructor-callback-or-unresolved |
-| `mux_journal_page` | `ProductionCarrierError::Lifecycle` | [2596](../../src/endpoint_carrier.rs#L2596), [2610](../../src/endpoint_carrier.rs#L2610), [2623](../../src/endpoint_carrier.rs#L2623) | external-constructor-callback-or-unresolved |
-| `mux_journal_page` | `"expected a V3 journal-page request".to_owned` | [2597](../../src/endpoint_carrier.rs#L2597) | receiver-type-required |
-| `mux_journal_page` | `self.legacy_journal_page` | [2601](../../src/endpoint_carrier.rs#L2601) | receiver-type-required |
-| `mux_journal_page` | `Ok` | [2603](../../src/endpoint_carrier.rs#L2603), [2626](../../src/endpoint_carrier.rs#L2626) | external-constructor-callback-or-unresolved |
-| `mux_journal_page` | `self.verify_session_carrier` | [2605](../../src/endpoint_carrier.rs#L2605) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::verify_session_carrier](../../src/endpoint_carrier.rs#L2333) |
-| `mux_journal_page` | `self.session_authority` | [2606](../../src/endpoint_carrier.rs#L2606) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::session_authority](../../src/endpoint_carrier.rs#L1232) |
-| `mux_journal_page` | `authority                 .verify_journal_for_page(&address.session_id)                 .map_err` | [2607](../../src/endpoint_carrier.rs#L2607) | receiver-type-required |
-| `mux_journal_page` | `authority                 .verify_journal_for_page` | [2607](../../src/endpoint_carrier.rs#L2607) | receiver-type-required |
-| `mux_journal_page` | `load_mux_journal` | [2616](../../src/endpoint_carrier.rs#L2616) | [tekes-supervisor::endpoint_carrier::load_mux_journal](../../src/endpoint_carrier.rs#L3190) |
-| `mux_journal_page` | `endpoint::frozen_history_page(             &journal,             through_sequence,             before_sequence,             max_messages,         )         .map_err` | [2617](../../src/endpoint_carrier.rs#L2617) | receiver-type-required |
-| `mux_journal_page` | `endpoint::frozen_history_page` | [2617](../../src/endpoint_carrier.rs#L2617) | [endpoint::mux::frozen_history_page](../../../endpoint/src/mux.rs#L713) |
-| `mux_journal_page` | `error.to_string` | [2623](../../src/endpoint_carrier.rs#L2623) | receiver-type-required |
-| `mux_journal_page` | `endpoint::NativeEndpoint::open(&self.inner.root)?             .hydrate_historical_submissions` | [2624](../../src/endpoint_carrier.rs#L2624) | receiver-type-required |
-| `mux_journal_page` | `endpoint::NativeEndpoint::open` | [2624](../../src/endpoint_carrier.rs#L2624) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L264) |
-| `map_source` | `Ok` | [2663](../../src/endpoint_carrier.rs#L2663), [2743](../../src/endpoint_carrier.rs#L2743), [2745](../../src/endpoint_carrier.rs#L2745), [2757](../../src/endpoint_carrier.rs#L2757), [2767](../../src/endpoint_carrier.rs#L2767), [2779](../../src/endpoint_carrier.rs#L2779), [2787](../../src/endpoint_carrier.rs#L2787), [2794](../../src/endpoint_carrier.rs#L2794), [2802](../../src/endpoint_carrier.rs#L2802), [2805](../../src/endpoint_carrier.rs#L2805), [2854](../../src/endpoint_carrier.rs#L2854), [2856](../../src/endpoint_carrier.rs#L2856) | external-constructor-callback-or-unresolved |
-| `map_source` | `serde_json::from_slice` | [2665](../../src/endpoint_carrier.rs#L2665), [2750](../../src/endpoint_carrier.rs#L2750), [2792](../../src/endpoint_carrier.rs#L2792), [2814](../../src/endpoint_carrier.rs#L2814) | external-constructor-callback-or-unresolved |
-| `map_source` | `envelope.payload.canonical_bytes` | [2665](../../src/endpoint_carrier.rs#L2665), [2750](../../src/endpoint_carrier.rs#L2750), [2792](../../src/endpoint_carrier.rs#L2792), [2814](../../src/endpoint_carrier.rs#L2814) | receiver-type-required |
-| `map_source` | `value                     .get("type")                     .and_then(Value::as_str)                     .unwrap_or_default` | [2666](../../src/endpoint_carrier.rs#L2666) | receiver-type-required |
-| `map_source` | `value                     .get("type")                     .and_then` | [2666](../../src/endpoint_carrier.rs#L2666) | receiver-type-required |
-| `map_source` | `value                     .get` | [2666](../../src/endpoint_carrier.rs#L2666) | receiver-type-required |
-| `map_source` | `matches!(                         kind,                         "host/session-added" &#124; "host/session-status" &#124; "host/session-removed"                     )                     .then(&#124;&#124; {                         value                             .get("sessionId")                             .and_then(Value::as_str)                             .map(str::to_owned)                     })                     .flatten` | [2680](../../src/endpoint_carrier.rs#L2680) | receiver-type-required |
-| `map_source` | `matches!(                         kind,                         "host/session-added" &#124; "host/session-status" &#124; "host/session-removed"                     )                     .then` | [2680](../../src/endpoint_carrier.rs#L2680) | receiver-type-required |
-| `map_source` | `value                             .get("sessionId")                             .and_then(Value::as_str)                             .map` | [2685](../../src/endpoint_carrier.rs#L2685) | receiver-type-required |
-| `map_source` | `value                             .get("sessionId")                             .and_then` | [2685](../../src/endpoint_carrier.rs#L2685) | receiver-type-required |
-| `map_source` | `value                             .get` | [2685](../../src/endpoint_carrier.rs#L2685) | receiver-type-required |
-| `map_source` | `items.clone` | [2693](../../src/endpoint_carrier.rs#L2693), [2698](../../src/endpoint_carrier.rs#L2698) | receiver-type-required |
-| `map_source` | `next.remove` | [2694](../../src/endpoint_carrier.rs#L2694), [2704](../../src/endpoint_carrier.rs#L2704) | receiver-type-required |
-| `map_source` | `Some` | [2695](../../src/endpoint_carrier.rs#L2695), [2733](../../src/endpoint_carrier.rs#L2733), [2757](../../src/endpoint_carrier.rs#L2757), [2767](../../src/endpoint_carrier.rs#L2767), [2779](../../src/endpoint_carrier.rs#L2779), [2844](../../src/endpoint_carrier.rs#L2844) | external-constructor-callback-or-unresolved |
-| `map_source` | `self.owner.inventory_row(id)?.map` | [2697](../../src/endpoint_carrier.rs#L2697) | receiver-type-required |
-| `map_source` | `self.owner.inventory_row` | [2697](../../src/endpoint_carrier.rs#L2697) | receiver-type-required |
-| `map_source` | `next.insert` | [2701](../../src/endpoint_carrier.rs#L2701) | receiver-type-required |
-| `map_source` | `id.clone` | [2701](../../src/endpoint_carrier.rs#L2701), [2729](../../src/endpoint_carrier.rs#L2729), [2838](../../src/endpoint_carrier.rs#L2838) | receiver-type-required |
-| `map_source` | `self.owner.inventory_baseline` | [2716](../../src/endpoint_carrier.rs#L2716) | receiver-type-required |
-| `map_source` | `next_items                             .into_iter()                             .map(&#124;item&#124; (item.session_id.clone(), item))                             .collect::<BTreeMap<_, _>>` | [2720](../../src/endpoint_carrier.rs#L2720) | receiver-type-required |
-| `map_source` | `next_items                             .into_iter()                             .map` | [2720](../../src/endpoint_carrier.rs#L2720) | receiver-type-required |
-| `map_source` | `next_items                             .into_iter` | [2720](../../src/endpoint_carrier.rs#L2720) | receiver-type-required |
-| `map_source` | `item.session_id.clone` | [2722](../../src/endpoint_carrier.rs#L2722) | receiver-type-required |
+| `open_mux` | `self.open_host` | [2536](../../src/endpoint_carrier.rs#L2536) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_host](../../src/endpoint_carrier.rs#L1752) |
+| `open_mux` | `self.inventory_baseline` | [2537](../../src/endpoint_carrier.rs#L2537) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::inventory_baseline](../../src/endpoint_carrier.rs#L1931) |
+| `open_mux` | `Ok` | [2541](../../src/endpoint_carrier.rs#L2541), [2556](../../src/endpoint_carrier.rs#L2556), [2569](../../src/endpoint_carrier.rs#L2569) | external-constructor-callback-or-unresolved |
+| `open_mux` | `Box::new` | [2541](../../src/endpoint_carrier.rs#L2541), [2556](../../src/endpoint_carrier.rs#L2556), [2569](../../src/endpoint_carrier.rs#L2569) | external-constructor-callback-or-unresolved |
+| `open_mux` | `self.clone` | [2543](../../src/endpoint_carrier.rs#L2543), [2558](../../src/endpoint_carrier.rs#L2558), [2571](../../src/endpoint_carrier.rs#L2571) | receiver-type-required |
+| `open_mux` | `items                             .iter()                             .cloned()                             .map(&#124;item&#124; (item.session_id.clone(), item))                             .collect` | [2546](../../src/endpoint_carrier.rs#L2546) | receiver-type-required |
+| `open_mux` | `items                             .iter()                             .cloned()                             .map` | [2546](../../src/endpoint_carrier.rs#L2546), [2574](../../src/endpoint_carrier.rs#L2574) | receiver-type-required |
+| `open_mux` | `items                             .iter()                             .cloned` | [2546](../../src/endpoint_carrier.rs#L2546), [2574](../../src/endpoint_carrier.rs#L2574) | receiver-type-required |
+| `open_mux` | `items                             .iter` | [2546](../../src/endpoint_carrier.rs#L2546), [2574](../../src/endpoint_carrier.rs#L2574) | receiver-type-required |
+| `open_mux` | `item.session_id.clone` | [2549](../../src/endpoint_carrier.rs#L2549) | receiver-type-required |
+| `open_mux` | `[baseline].into_iter().collect` | [2552](../../src/endpoint_carrier.rs#L2552), [2580](../../src/endpoint_carrier.rs#L2580) | receiver-type-required |
+| `open_mux` | `[baseline].into_iter` | [2552](../../src/endpoint_carrier.rs#L2552), [2580](../../src/endpoint_carrier.rs#L2580) | receiver-type-required |
+| `open_mux` | `Some` | [2553](../../src/endpoint_carrier.rs#L2553), [2562](../../src/endpoint_carrier.rs#L2562), [2581](../../src/endpoint_carrier.rs#L2581) | external-constructor-callback-or-unresolved |
+| `open_mux` | `[self.control_baseline(generation)?].into_iter().collect` | [2561](../../src/endpoint_carrier.rs#L2561) | receiver-type-required |
+| `open_mux` | `[self.control_baseline(generation)?].into_iter` | [2561](../../src/endpoint_carrier.rs#L2561) | receiver-type-required |
+| `open_mux` | `self.control_baseline` | [2561](../../src/endpoint_carrier.rs#L2561) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::control_baseline](../../src/endpoint_carrier.rs#L1975) |
+| `open_mux` | `self.open_legacy_mux` | [2562](../../src/endpoint_carrier.rs#L2562), [2581](../../src/endpoint_carrier.rs#L2581) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_legacy_mux](../../src/endpoint_carrier.rs#L1733) |
+| `open_mux` | `self.actionables_baseline` | [2565](../../src/endpoint_carrier.rs#L2565) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::actionables_baseline](../../src/endpoint_carrier.rs#L2111) |
+| `open_mux` | `items                             .iter()                             .cloned()                             .map(&#124;item&#124; (item.id.clone(), item))                             .collect` | [2574](../../src/endpoint_carrier.rs#L2574) | receiver-type-required |
+| `open_mux` | `item.id.clone` | [2577](../../src/endpoint_carrier.rs#L2577) | receiver-type-required |
+| `mux_journal_page` | `Err` | [2599](../../src/endpoint_carrier.rs#L2599) | external-constructor-callback-or-unresolved |
+| `mux_journal_page` | `ProductionCarrierError::Lifecycle` | [2599](../../src/endpoint_carrier.rs#L2599), [2613](../../src/endpoint_carrier.rs#L2613), [2626](../../src/endpoint_carrier.rs#L2626) | external-constructor-callback-or-unresolved |
+| `mux_journal_page` | `"expected a V3 journal-page request".to_owned` | [2600](../../src/endpoint_carrier.rs#L2600) | receiver-type-required |
+| `mux_journal_page` | `self.legacy_journal_page` | [2604](../../src/endpoint_carrier.rs#L2604) | receiver-type-required |
+| `mux_journal_page` | `Ok` | [2606](../../src/endpoint_carrier.rs#L2606), [2629](../../src/endpoint_carrier.rs#L2629) | external-constructor-callback-or-unresolved |
+| `mux_journal_page` | `self.verify_session_carrier` | [2608](../../src/endpoint_carrier.rs#L2608) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::verify_session_carrier](../../src/endpoint_carrier.rs#L2333) |
+| `mux_journal_page` | `self.session_authority` | [2609](../../src/endpoint_carrier.rs#L2609) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::session_authority](../../src/endpoint_carrier.rs#L1232) |
+| `mux_journal_page` | `authority                 .verify_journal_for_page(&address.session_id)                 .map_err` | [2610](../../src/endpoint_carrier.rs#L2610) | receiver-type-required |
+| `mux_journal_page` | `authority                 .verify_journal_for_page` | [2610](../../src/endpoint_carrier.rs#L2610) | receiver-type-required |
+| `mux_journal_page` | `load_mux_journal` | [2619](../../src/endpoint_carrier.rs#L2619) | [tekes-supervisor::endpoint_carrier::load_mux_journal](../../src/endpoint_carrier.rs#L3190) |
+| `mux_journal_page` | `endpoint::frozen_history_page(             &journal,             through_sequence,             before_sequence,             max_messages,         )         .map_err` | [2620](../../src/endpoint_carrier.rs#L2620) | receiver-type-required |
+| `mux_journal_page` | `endpoint::frozen_history_page` | [2620](../../src/endpoint_carrier.rs#L2620) | [endpoint::mux::frozen_history_page](../../../endpoint/src/mux.rs#L713) |
+| `mux_journal_page` | `error.to_string` | [2626](../../src/endpoint_carrier.rs#L2626) | receiver-type-required |
+| `mux_journal_page` | `endpoint::NativeEndpoint::open(&self.inner.root)?             .hydrate_historical_submissions` | [2627](../../src/endpoint_carrier.rs#L2627) | receiver-type-required |
+| `mux_journal_page` | `endpoint::NativeEndpoint::open` | [2627](../../src/endpoint_carrier.rs#L2627) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L264) |
+| `map_source` | `Ok` | [2666](../../src/endpoint_carrier.rs#L2666), [2693](../../src/endpoint_carrier.rs#L2693), [2696](../../src/endpoint_carrier.rs#L2696), [2743](../../src/endpoint_carrier.rs#L2743), [2745](../../src/endpoint_carrier.rs#L2745), [2757](../../src/endpoint_carrier.rs#L2757), [2767](../../src/endpoint_carrier.rs#L2767), [2779](../../src/endpoint_carrier.rs#L2779), [2787](../../src/endpoint_carrier.rs#L2787), [2794](../../src/endpoint_carrier.rs#L2794), [2802](../../src/endpoint_carrier.rs#L2802), [2805](../../src/endpoint_carrier.rs#L2805), [2854](../../src/endpoint_carrier.rs#L2854), [2856](../../src/endpoint_carrier.rs#L2856) | external-constructor-callback-or-unresolved |
+| `map_source` | `serde_json::from_slice` | [2668](../../src/endpoint_carrier.rs#L2668), [2750](../../src/endpoint_carrier.rs#L2750), [2792](../../src/endpoint_carrier.rs#L2792), [2814](../../src/endpoint_carrier.rs#L2814) | external-constructor-callback-or-unresolved |
+| `map_source` | `envelope.payload.canonical_bytes` | [2668](../../src/endpoint_carrier.rs#L2668), [2750](../../src/endpoint_carrier.rs#L2750), [2792](../../src/endpoint_carrier.rs#L2792), [2814](../../src/endpoint_carrier.rs#L2814) | receiver-type-required |
+| `map_source` | `value                     .get("type")                     .and_then(Value::as_str)                     .unwrap_or_default` | [2669](../../src/endpoint_carrier.rs#L2669) | receiver-type-required |
+| `map_source` | `value                     .get("type")                     .and_then` | [2669](../../src/endpoint_carrier.rs#L2669) | receiver-type-required |
+| `map_source` | `value                     .get` | [2669](../../src/endpoint_carrier.rs#L2669) | receiver-type-required |
+| `map_source` | `value.get("sessionId").and_then` | [2684](../../src/endpoint_carrier.rs#L2684) | receiver-type-required |
+| `map_source` | `value.get` | [2684](../../src/endpoint_carrier.rs#L2684) | receiver-type-required |
+| `map_source` | `Some` | [2687](../../src/endpoint_carrier.rs#L2687), [2696](../../src/endpoint_carrier.rs#L2696), [2733](../../src/endpoint_carrier.rs#L2733), [2757](../../src/endpoint_carrier.rs#L2757), [2767](../../src/endpoint_carrier.rs#L2767), [2779](../../src/endpoint_carrier.rs#L2779), [2844](../../src/endpoint_carrier.rs#L2844) | external-constructor-callback-or-unresolved |
+| `map_source` | `self.owner.inventory_row` | [2689](../../src/endpoint_carrier.rs#L2689) | receiver-type-required |
+| `map_source` | `items.get` | [2692](../../src/endpoint_carrier.rs#L2692), [2733](../../src/endpoint_carrier.rs#L2733), [2844](../../src/endpoint_carrier.rs#L2844) | receiver-type-required |
+| `map_source` | `row.as_ref` | [2692](../../src/endpoint_carrier.rs#L2692) | receiver-type-required |
+| `map_source` | `items.insert` | [2698](../../src/endpoint_carrier.rs#L2698) | receiver-type-required |
+| `map_source` | `id.to_owned` | [2698](../../src/endpoint_carrier.rs#L2698), [2708](../../src/endpoint_carrier.rs#L2708) | receiver-type-required |
+| `map_source` | `session.clone` | [2698](../../src/endpoint_carrier.rs#L2698), [2736](../../src/endpoint_carrier.rs#L2736) | receiver-type-required |
+| `map_source` | `items.remove` | [2705](../../src/endpoint_carrier.rs#L2705) | receiver-type-required |
+| `map_source` | `self.owner.inventory_baseline` | [2717](../../src/endpoint_carrier.rs#L2717) | receiver-type-required |
+| `map_source` | `next_items                         .into_iter()                         .map(&#124;item&#124; (item.session_id.clone(), item))                         .collect::<BTreeMap<_, _>>` | [2721](../../src/endpoint_carrier.rs#L2721) | receiver-type-required |
+| `map_source` | `next_items                         .into_iter()                         .map` | [2721](../../src/endpoint_carrier.rs#L2721), [2829](../../src/endpoint_carrier.rs#L2829) | receiver-type-required |
+| `map_source` | `next_items                         .into_iter` | [2721](../../src/endpoint_carrier.rs#L2721), [2829](../../src/endpoint_carrier.rs#L2829) | receiver-type-required |
+| `map_source` | `item.session_id.clone` | [2723](../../src/endpoint_carrier.rs#L2723) | receiver-type-required |
 | `map_source` | `VecDeque::new` | [2725](../../src/endpoint_carrier.rs#L2725), [2833](../../src/endpoint_carrier.rs#L2833) | external-constructor-callback-or-unresolved |
 | `map_source` | `items.keys().filter` | [2726](../../src/endpoint_carrier.rs#L2726) | receiver-type-required |
 | `map_source` | `items.keys` | [2726](../../src/endpoint_carrier.rs#L2726) | receiver-type-required |
 | `map_source` | `next_items.contains_key` | [2726](../../src/endpoint_carrier.rs#L2726) | receiver-type-required |
 | `map_source` | `deltas.push_back` | [2727](../../src/endpoint_carrier.rs#L2727), [2734](../../src/endpoint_carrier.rs#L2734), [2836](../../src/endpoint_carrier.rs#L2836), [2845](../../src/endpoint_carrier.rs#L2845) | receiver-type-required |
-| `map_source` | `items.get` | [2733](../../src/endpoint_carrier.rs#L2733), [2844](../../src/endpoint_carrier.rs#L2844) | receiver-type-required |
-| `map_source` | `session.clone` | [2736](../../src/endpoint_carrier.rs#L2736) | receiver-type-required |
+| `map_source` | `id.clone` | [2729](../../src/endpoint_carrier.rs#L2729), [2838](../../src/endpoint_carrier.rs#L2838) | receiver-type-required |
 | `map_source` | `deltas.pop_front` | [2741](../../src/endpoint_carrier.rs#L2741), [2852](../../src/endpoint_carrier.rs#L2852) | receiver-type-required |
 | `map_source` | `self.pending.extend` | [2742](../../src/endpoint_carrier.rs#L2742), [2853](../../src/endpoint_carrier.rs#L2853) | receiver-type-required |
 | `map_source` | `address.clone` | [2759](../../src/endpoint_carrier.rs#L2759), [2769](../../src/endpoint_carrier.rs#L2769), [2781](../../src/endpoint_carrier.rs#L2781) | receiver-type-required |
 | `map_source` | `frame.session_id` | [2793](../../src/endpoint_carrier.rs#L2793) | receiver-type-required |
 | `map_source` | `self.owner.inner.controls.lock().map_err` | [2804](../../src/endpoint_carrier.rs#L2804) | receiver-type-required |
 | `map_source` | `self.owner.inner.controls.lock` | [2804](../../src/endpoint_carrier.rs#L2804) | receiver-type-required |
-| `map_source` | `poisoned` | [2804](../../src/endpoint_carrier.rs#L2804) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3714) |
+| `map_source` | `poisoned` | [2804](../../src/endpoint_carrier.rs#L2804) | [tekes-supervisor::endpoint_carrier::poisoned](../../src/endpoint_carrier.rs#L3788) |
 | `map_source` | `controls.get(session_id).cloned().map` | [2805](../../src/endpoint_carrier.rs#L2805) | receiver-type-required |
 | `map_source` | `controls.get(session_id).cloned` | [2805](../../src/endpoint_carrier.rs#L2805) | receiver-type-required |
 | `map_source` | `controls.get` | [2805](../../src/endpoint_carrier.rs#L2805) | receiver-type-required |
 | `map_source` | `self.owner.actionables_baseline` | [2822](../../src/endpoint_carrier.rs#L2822) | receiver-type-required |
 | `map_source` | `next_items                         .into_iter()                         .map(&#124;item&#124; (item.id.clone(), item))                         .collect` | [2829](../../src/endpoint_carrier.rs#L2829) | receiver-type-required |
-| `map_source` | `next_items                         .into_iter()                         .map` | [2829](../../src/endpoint_carrier.rs#L2829) | receiver-type-required |
-| `map_source` | `next_items                         .into_iter` | [2829](../../src/endpoint_carrier.rs#L2829) | receiver-type-required |
 | `map_source` | `item.id.clone` | [2831](../../src/endpoint_carrier.rs#L2831) | receiver-type-required |
 | `map_source` | `items.iter` | [2834](../../src/endpoint_carrier.rs#L2834) | receiver-type-required |
 | `map_source` | `next.contains_key` | [2835](../../src/endpoint_carrier.rs#L2835) | receiver-type-required |
@@ -1903,7 +1905,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `call` | `self.streams.close_mux_generations` | [3053](../../src/endpoint_carrier.rs#L3053) | receiver-type-required |
 | `lifecycle_target` | `request.operation.as_str` | [3068](../../src/endpoint_carrier.rs#L3068) | receiver-type-required |
 | `lifecycle_target` | `payload_session_id(&request.payload).map` | [3070](../../src/endpoint_carrier.rs#L3070), [3072](../../src/endpoint_carrier.rs#L3072) | receiver-type-required |
-| `lifecycle_target` | `payload_session_id` | [3070](../../src/endpoint_carrier.rs#L3070), [3072](../../src/endpoint_carrier.rs#L3072) | [tekes-supervisor::endpoint_carrier::payload_session_id](../../src/endpoint_carrier.rs#L3643) |
+| `lifecycle_target` | `payload_session_id` | [3070](../../src/endpoint_carrier.rs#L3070), [3072](../../src/endpoint_carrier.rs#L3072) | [tekes-supervisor::endpoint_carrier::payload_session_id](../../src/endpoint_carrier.rs#L3717) |
 | `lifecycle_target` | `Some` | [3073](../../src/endpoint_carrier.rs#L3073) | external-constructor-callback-or-unresolved |
 | `assemble` | `root.as_ref` | [3097](../../src/endpoint_carrier.rs#L3097) | receiver-type-required |
 | `assemble` | `unary.admission_gates` | [3098](../../src/endpoint_carrier.rs#L3098) | receiver-type-required |
@@ -1962,7 +1964,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `load_mux_session` | `pending_session_requests_mode(&folder, session_id, true)         .map_err(internal_carrier)?         .into_iter()         .map` | [3204](../../src/endpoint_carrier.rs#L3204) | receiver-type-required |
 | `load_mux_session` | `pending_session_requests_mode(&folder, session_id, true)         .map_err(internal_carrier)?         .into_iter` | [3204](../../src/endpoint_carrier.rs#L3204) | receiver-type-required |
 | `load_mux_session` | `pending_session_requests_mode(&folder, session_id, true)         .map_err` | [3204](../../src/endpoint_carrier.rs#L3204) | receiver-type-required |
-| `load_mux_session` | `pending_session_requests_mode` | [3204](../../src/endpoint_carrier.rs#L3204) | [tekes-supervisor::endpoint_carrier::pending_session_requests_mode](../../src/endpoint_carrier.rs#L3499) |
+| `load_mux_session` | `pending_session_requests_mode` | [3204](../../src/endpoint_carrier.rs#L3204) | [tekes-supervisor::endpoint_carrier::pending_session_requests_mode](../../src/endpoint_carrier.rs#L3573) |
 | `load_mux_session` | `Ok` | [3209](../../src/endpoint_carrier.rs#L3209) | external-constructor-callback-or-unresolved |
 | `inventory_row` | `session.cwd.clone` | [3219](../../src/endpoint_carrier.rs#L3219) | receiver-type-required |
 | `inventory_row` | `session.title.map` | [3220](../../src/endpoint_carrier.rs#L3220) | receiver-type-required |
@@ -1979,323 +1981,355 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `inventory_row` | `tail.as_str().to_owned` | [3245](../../src/endpoint_carrier.rs#L3245) | receiver-type-required |
 | `inventory_row` | `tail.as_str` | [3245](../../src/endpoint_carrier.rs#L3245) | receiver-type-required |
 | `inventory_row` | `Some` | [3248](../../src/endpoint_carrier.rs#L3248) | external-constructor-callback-or-unresolved |
-| `inventory_uses_only_its_own_recorded_execution_cwd` | `"session".into` | [3261](../../src/endpoint_carrier.rs#L3261) | receiver-type-required |
-| `inventory_uses_only_its_own_recorded_execution_cwd` | `"/recorded/second".into` | [3262](../../src/endpoint_carrier.rs#L3262) | receiver-type-required |
-| `inventory_uses_only_its_own_recorded_execution_cwd` | `Vec::new` | [3276](../../src/endpoint_carrier.rs#L3276), [3277](../../src/endpoint_carrier.rs#L3277), [3278](../../src/endpoint_carrier.rs#L3278) | external-constructor-callback-or-unresolved |
-| `inventory_uses_only_its_own_recorded_execution_cwd` | `"workspace-write".into` | [3286](../../src/endpoint_carrier.rs#L3286) | receiver-type-required |
-| `inventory_uses_only_its_own_recorded_execution_cwd` | `Default::default` | [3291](../../src/endpoint_carrier.rs#L3291) | external-constructor-callback-or-unresolved |
-| `semantic_projection_with_gate` | `semantic_line_projection_with_gate` | [3303](../../src/endpoint_carrier.rs#L3303) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate](../../src/endpoint_carrier.rs#L3318) |
-| `semantic_projection_with_gate` | `Some` | [3303](../../src/endpoint_carrier.rs#L3303) | external-constructor-callback-or-unresolved |
-| `semantic_line_projection_mode` | `semantic_line_projection_with_gate` | [3315](../../src/endpoint_carrier.rs#L3315) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate](../../src/endpoint_carrier.rs#L3318) |
-| `semantic_line_projection_with_gate` | `line             .strip_suffix(".jsonl")             .ok_or_else` | [3325](../../src/endpoint_carrier.rs#L3325) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `line             .strip_suffix` | [3325](../../src/endpoint_carrier.rs#L3325) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `internal` | [3327](../../src/endpoint_carrier.rs#L3327), [3336](../../src/endpoint_carrier.rs#L3336) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) |
-| `semantic_line_projection_with_gate` | `endpoint::validate_session_id(id).map_err` | [3328](../../src/endpoint_carrier.rs#L3328) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `endpoint::validate_session_id` | [3328](../../src/endpoint_carrier.rs#L3328) | [endpoint::types::validate_session_id](../../../endpoint/src/types.rs#L130) |
-| `semantic_line_projection_with_gate` | `folder.join` | [3330](../../src/endpoint_carrier.rs#L3330) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `fs::symlink_metadata(&path)         .map_err(internal)?         .file_type()         .is_file` | [3331](../../src/endpoint_carrier.rs#L3331) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `fs::symlink_metadata(&path)         .map_err(internal)?         .file_type` | [3331](../../src/endpoint_carrier.rs#L3331) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `fs::symlink_metadata(&path)         .map_err` | [3331](../../src/endpoint_carrier.rs#L3331) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `fs::symlink_metadata` | [3331](../../src/endpoint_carrier.rs#L3331) | external-constructor-callback-or-unresolved |
-| `semantic_line_projection_with_gate` | `Err` | [3336](../../src/endpoint_carrier.rs#L3336), [3344](../../src/endpoint_carrier.rs#L3344) | external-constructor-callback-or-unresolved |
-| `semantic_line_projection_with_gate` | `gate.ensure_durable_bytes(&path).map_err` | [3339](../../src/endpoint_carrier.rs#L3339) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `gate.ensure_durable_bytes` | [3339](../../src/endpoint_carrier.rs#L3339) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `fs::read(path).map_err` | [3340](../../src/endpoint_carrier.rs#L3340) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `fs::read` | [3340](../../src/endpoint_carrier.rs#L3340) | external-constructor-callback-or-unresolved |
-| `semantic_line_projection_with_gate` | `scan_valid_prefix` | [3342](../../src/endpoint_carrier.rs#L3342) | [store::tail::scan_valid_prefix](../../../store/src/tail.rs#L37) |
-| `semantic_line_projection_with_gate` | `scan.needs_repair` | [3343](../../src/endpoint_carrier.rs#L3343) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `HostFailure::Internal` | [3344](../../src/endpoint_carrier.rs#L3344), [3349](../../src/endpoint_carrier.rs#L3349) | external-constructor-callback-or-unresolved |
-| `semantic_line_projection_with_gate` | `"respond semantic ledger requires tail recovery".to_owned` | [3345](../../src/endpoint_carrier.rs#L3345) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `scan.projection         .ok_or_else` | [3348](../../src/endpoint_carrier.rs#L3348) | receiver-type-required |
-| `semantic_line_projection_with_gate` | `"respond semantic ledger is empty".to_owned` | [3349](../../src/endpoint_carrier.rs#L3349) | receiver-type-required |
-| `line_requests` | `Vec::new` | [3360](../../src/endpoint_carrier.rs#L3360) | external-constructor-callback-or-unresolved |
-| `line_requests` | `projection         .events         .iter()         .filter` | [3361](../../src/endpoint_carrier.rs#L3361) | receiver-type-required |
-| `line_requests` | `projection         .events         .iter` | [3361](../../src/endpoint_carrier.rs#L3361) | receiver-type-required |
-| `line_requests` | `e.kind` | [3364](../../src/endpoint_carrier.rs#L3364), [3372](../../src/endpoint_carrier.rs#L3372), [3412](../../src/endpoint_carrier.rs#L3412), [3432](../../src/endpoint_carrier.rs#L3432) | receiver-type-required |
-| `line_requests` | `hold             .string_field("call")             .ok_or_else` | [3366](../../src/endpoint_carrier.rs#L3366) | receiver-type-required |
-| `line_requests` | `hold             .string_field` | [3366](../../src/endpoint_carrier.rs#L3366) | receiver-type-required |
-| `line_requests` | `internal` | [3368](../../src/endpoint_carrier.rs#L3368), [3373](../../src/endpoint_carrier.rs#L3373), [3395](../../src/endpoint_carrier.rs#L3395) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) |
-| `line_requests` | `projection             .events             .iter()             .find(&#124;e&#124; e.kind() == &EventKind::ToolCall && e.string_field("call") == Some(call))             .ok_or_else` | [3369](../../src/endpoint_carrier.rs#L3369) | receiver-type-required |
-| `line_requests` | `projection             .events             .iter()             .find` | [3369](../../src/endpoint_carrier.rs#L3369) | receiver-type-required |
-| `line_requests` | `projection             .events             .iter` | [3369](../../src/endpoint_carrier.rs#L3369) | receiver-type-required |
-| `line_requests` | `e.string_field` | [3372](../../src/endpoint_carrier.rs#L3372), [3413](../../src/endpoint_carrier.rs#L3413), [3433](../../src/endpoint_carrier.rs#L3433) | receiver-type-required |
-| `line_requests` | `Some` | [3372](../../src/endpoint_carrier.rs#L3372), [3374](../../src/endpoint_carrier.rs#L3374), [3397](../../src/endpoint_carrier.rs#L3397), [3413](../../src/endpoint_carrier.rs#L3413), [3433](../../src/endpoint_carrier.rs#L3433) | external-constructor-callback-or-unresolved |
-| `line_requests` | `hold.string_field` | [3374](../../src/endpoint_carrier.rs#L3374), [3398](../../src/endpoint_carrier.rs#L3398) | receiver-type-required |
-| `line_requests` | `hold.has_field` | [3374](../../src/endpoint_carrier.rs#L3374) | receiver-type-required |
-| `line_requests` | `serde_json::to_value(hold.raw()).map_err` | [3376](../../src/endpoint_carrier.rs#L3376) | receiver-type-required |
-| `line_requests` | `serde_json::to_value` | [3376](../../src/endpoint_carrier.rs#L3376), [3416](../../src/endpoint_carrier.rs#L3416), [3434](../../src/endpoint_carrier.rs#L3434) | external-constructor-callback-or-unresolved |
-| `line_requests` | `hold.raw` | [3376](../../src/endpoint_carrier.rs#L3376) | receiver-type-required |
-| `line_requests` | `session_id.to_owned` | [3382](../../src/endpoint_carrier.rs#L3382), [3391](../../src/endpoint_carrier.rs#L3391) | receiver-type-required |
-| `line_requests` | `tool                     .string_field("name")                     .ok_or_else(&#124;&#124; internal("tool lacks name"))?                     .to_owned` | [3393](../../src/endpoint_carrier.rs#L3393) | receiver-type-required |
-| `line_requests` | `tool                     .string_field("name")                     .ok_or_else` | [3393](../../src/endpoint_carrier.rs#L3393) | receiver-type-required |
-| `line_requests` | `tool                     .string_field` | [3393](../../src/endpoint_carrier.rs#L3393) | receiver-type-required |
-| `line_requests` | `call.to_owned` | [3397](../../src/endpoint_carrier.rs#L3397) | receiver-type-required |
-| `line_requests` | `hold.string_field("scope").map` | [3398](../../src/endpoint_carrier.rs#L3398) | receiver-type-required |
-| `line_requests` | `IJsonValue::parse(&serde_json::to_vec(&frame).map_err(internal)?).map_err` | [3402](../../src/endpoint_carrier.rs#L3402) | receiver-type-required |
-| `line_requests` | `IJsonValue::parse` | [3402](../../src/endpoint_carrier.rs#L3402) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
-| `line_requests` | `serde_json::to_vec(&frame).map_err` | [3402](../../src/endpoint_carrier.rs#L3402) | receiver-type-required |
-| `line_requests` | `serde_json::to_vec` | [3402](../../src/endpoint_carrier.rs#L3402) | external-constructor-callback-or-unresolved |
-| `line_requests` | `PendingRequest::derive(session_id, source_line, kind, hold.seq(), payload)             .map_err` | [3408](../../src/endpoint_carrier.rs#L3408) | receiver-type-required |
-| `line_requests` | `PendingRequest::derive` | [3408](../../src/endpoint_carrier.rs#L3408) | [endpoint::requests::PendingRequest::derive](../../../endpoint/src/requests.rs#L62) |
-| `line_requests` | `hold.seq` | [3408](../../src/endpoint_carrier.rs#L3408), [3411](../../src/endpoint_carrier.rs#L3411), [3431](../../src/endpoint_carrier.rs#L3431) | receiver-type-required |
-| `line_requests` | `projection.events.iter().find` | [3410](../../src/endpoint_carrier.rs#L3410), [3430](../../src/endpoint_carrier.rs#L3430) | receiver-type-required |
-| `line_requests` | `projection.events.iter` | [3410](../../src/endpoint_carrier.rs#L3410), [3430](../../src/endpoint_carrier.rs#L3430) | receiver-type-required |
-| `line_requests` | `e.seq` | [3411](../../src/endpoint_carrier.rs#L3411), [3431](../../src/endpoint_carrier.rs#L3431) | receiver-type-required |
-| `line_requests` | `serde_json::to_value(response.raw()).map_err` | [3416](../../src/endpoint_carrier.rs#L3416) | receiver-type-required |
-| `line_requests` | `response.raw` | [3416](../../src/endpoint_carrier.rs#L3416) | receiver-type-required |
-| `line_requests` | `RequestState::resolved(request, response.seq(), outcome).map_err` | [3429](../../src/endpoint_carrier.rs#L3429) | receiver-type-required |
-| `line_requests` | `RequestState::resolved` | [3429](../../src/endpoint_carrier.rs#L3429), [3438](../../src/endpoint_carrier.rs#L3438) | [endpoint::requests::RequestState::resolved](../../../endpoint/src/requests.rs#L97) |
-| `line_requests` | `response.seq` | [3429](../../src/endpoint_carrier.rs#L3429) | receiver-type-required |
-| `line_requests` | `serde_json::to_value(e.raw())                     .ok()                     .is_some_and` | [3434](../../src/endpoint_carrier.rs#L3434) | receiver-type-required |
-| `line_requests` | `serde_json::to_value(e.raw())                     .ok` | [3434](../../src/endpoint_carrier.rs#L3434) | receiver-type-required |
-| `line_requests` | `e.raw` | [3434](../../src/endpoint_carrier.rs#L3434) | receiver-type-required |
-| `line_requests` | `value["outcome"].get("aborted").is_some` | [3436](../../src/endpoint_carrier.rs#L3436) | receiver-type-required |
-| `line_requests` | `value["outcome"].get` | [3436](../../src/endpoint_carrier.rs#L3436) | receiver-type-required |
-| `line_requests` | `RequestState::resolved(                 request,                 aborted.seq(),                 endpoint::ResolutionOutcome::Cancelled,             )             .map_err` | [3438](../../src/endpoint_carrier.rs#L3438) | receiver-type-required |
-| `line_requests` | `aborted.seq` | [3440](../../src/endpoint_carrier.rs#L3440) | receiver-type-required |
-| `line_requests` | `requests.push` | [3450](../../src/endpoint_carrier.rs#L3450) | receiver-type-required |
-| `line_requests` | `Ok` | [3452](../../src/endpoint_carrier.rs#L3452) | external-constructor-callback-or-unresolved |
-| `session_requests_mode` | `Vec::new` | [3463](../../src/endpoint_carrier.rs#L3463) | external-constructor-callback-or-unresolved |
-| `session_requests_mode` | `HashSet::new` | [3465](../../src/endpoint_carrier.rs#L3465) | external-constructor-callback-or-unresolved |
-| `session_requests_mode` | `pending.pop` | [3466](../../src/endpoint_carrier.rs#L3466) | receiver-type-required |
-| `session_requests_mode` | `visited.insert` | [3467](../../src/endpoint_carrier.rs#L3467) | receiver-type-required |
-| `session_requests_mode` | `line.clone` | [3467](../../src/endpoint_carrier.rs#L3467) | receiver-type-required |
-| `session_requests_mode` | `(line != "main.jsonl").then_some` | [3470](../../src/endpoint_carrier.rs#L3470) | receiver-type-required |
-| `session_requests_mode` | `line.as_str` | [3470](../../src/endpoint_carrier.rs#L3470) | receiver-type-required |
-| `session_requests_mode` | `semantic_line_projection_mode` | [3471](../../src/endpoint_carrier.rs#L3471) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_mode](../../src/endpoint_carrier.rs#L3310) |
-| `session_requests_mode` | `states.extend` | [3472](../../src/endpoint_carrier.rs#L3472) | receiver-type-required |
-| `session_requests_mode` | `line_requests(session, source, &projection)?                 .into_iter()                 .map` | [3473](../../src/endpoint_carrier.rs#L3473) | receiver-type-required |
-| `session_requests_mode` | `line_requests(session, source, &projection)?                 .into_iter` | [3473](../../src/endpoint_carrier.rs#L3473) | receiver-type-required |
-| `session_requests_mode` | `line_requests` | [3473](../../src/endpoint_carrier.rs#L3473) | [tekes-supervisor::endpoint_carrier::line_requests](../../src/endpoint_carrier.rs#L3355) |
-| `session_requests_mode` | `projection             .events             .iter()             .filter` | [3477](../../src/endpoint_carrier.rs#L3477) | receiver-type-required |
-| `session_requests_mode` | `projection             .events             .iter` | [3477](../../src/endpoint_carrier.rs#L3477) | receiver-type-required |
-| `session_requests_mode` | `e.kind` | [3480](../../src/endpoint_carrier.rs#L3480) | receiver-type-required |
-| `session_requests_mode` | `spawn                 .string_field("child")                 .ok_or_else` | [3482](../../src/endpoint_carrier.rs#L3482) | receiver-type-required |
-| `session_requests_mode` | `spawn                 .string_field` | [3482](../../src/endpoint_carrier.rs#L3482) | receiver-type-required |
-| `session_requests_mode` | `internal` | [3484](../../src/endpoint_carrier.rs#L3484), [3487](../../src/endpoint_carrier.rs#L3487) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) |
-| `session_requests_mode` | `child                 .strip_suffix(".jsonl")                 .ok_or_else` | [3485](../../src/endpoint_carrier.rs#L3485) | receiver-type-required |
-| `session_requests_mode` | `child                 .strip_suffix` | [3485](../../src/endpoint_carrier.rs#L3485) | receiver-type-required |
-| `session_requests_mode` | `endpoint::validate_session_id(id).map_err` | [3488](../../src/endpoint_carrier.rs#L3488) | receiver-type-required |
-| `session_requests_mode` | `endpoint::validate_session_id` | [3488](../../src/endpoint_carrier.rs#L3488) | [endpoint::types::validate_session_id](../../../endpoint/src/types.rs#L130) |
-| `session_requests_mode` | `folder.join(child).exists` | [3489](../../src/endpoint_carrier.rs#L3489) | receiver-type-required |
-| `session_requests_mode` | `folder.join` | [3489](../../src/endpoint_carrier.rs#L3489) | receiver-type-required |
-| `session_requests_mode` | `pending.push` | [3490](../../src/endpoint_carrier.rs#L3490) | receiver-type-required |
-| `session_requests_mode` | `child.to_owned` | [3490](../../src/endpoint_carrier.rs#L3490) | receiver-type-required |
-| `session_requests_mode` | `states.sort_by_key` | [3494](../../src/endpoint_carrier.rs#L3494) | receiver-type-required |
-| `session_requests_mode` | `Ok` | [3495](../../src/endpoint_carrier.rs#L3495) | external-constructor-callback-or-unresolved |
-| `pending_session_requests_mode` | `Ok` | [3504](../../src/endpoint_carrier.rs#L3504) | external-constructor-callback-or-unresolved |
-| `pending_session_requests_mode` | `session_requests_mode(folder, session, tolerant)?         .into_iter()         .filter(&#124;state&#124; state.resolution.is_none())         .map(&#124;state&#124; state.request)         .collect` | [3504](../../src/endpoint_carrier.rs#L3504) | receiver-type-required |
-| `pending_session_requests_mode` | `session_requests_mode(folder, session, tolerant)?         .into_iter()         .filter(&#124;state&#124; state.resolution.is_none())         .map` | [3504](../../src/endpoint_carrier.rs#L3504) | receiver-type-required |
-| `pending_session_requests_mode` | `session_requests_mode(folder, session, tolerant)?         .into_iter()         .filter` | [3504](../../src/endpoint_carrier.rs#L3504) | receiver-type-required |
-| `pending_session_requests_mode` | `session_requests_mode(folder, session, tolerant)?         .into_iter` | [3504](../../src/endpoint_carrier.rs#L3504) | receiver-type-required |
-| `pending_session_requests_mode` | `session_requests_mode` | [3504](../../src/endpoint_carrier.rs#L3504) | [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3458) |
-| `pending_session_requests_mode` | `state.resolution.is_none` | [3506](../../src/endpoint_carrier.rs#L3506) | receiver-type-required |
-| `actionable_projection` | `actionable_projection_mode` | [3518](../../src/endpoint_carrier.rs#L3518) | [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3521) |
-| `actionable_projection_mode` | `source_line.unwrap_or` | [3527](../../src/endpoint_carrier.rs#L3527) | receiver-type-required |
-| `actionable_projection_mode` | `semantic_line_projection_mode` | [3528](../../src/endpoint_carrier.rs#L3528), [3565](../../src/endpoint_carrier.rs#L3565) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_mode](../../src/endpoint_carrier.rs#L3310) |
-| `actionable_projection_mode` | `projection.clone` | [3529](../../src/endpoint_carrier.rs#L3529) | receiver-type-required |
-| `actionable_projection_mode` | `line.to_owned` | [3530](../../src/endpoint_carrier.rs#L3530) | receiver-type-required |
-| `actionable_projection_mode` | `HashSet::new` | [3531](../../src/endpoint_carrier.rs#L3531) | external-constructor-callback-or-unresolved |
-| `actionable_projection_mode` | `visited.insert` | [3534](../../src/endpoint_carrier.rs#L3534) | receiver-type-required |
-| `actionable_projection_mode` | `current_line.clone` | [3534](../../src/endpoint_carrier.rs#L3534) | receiver-type-required |
-| `actionable_projection_mode` | `Err` | [3535](../../src/endpoint_carrier.rs#L3535), [3549](../../src/endpoint_carrier.rs#L3549), [3575](../../src/endpoint_carrier.rs#L3575) | external-constructor-callback-or-unresolved |
-| `actionable_projection_mode` | `internal` | [3535](../../src/endpoint_carrier.rs#L3535), [3540](../../src/endpoint_carrier.rs#L3540), [3549](../../src/endpoint_carrier.rs#L3549), [3558](../../src/endpoint_carrier.rs#L3558), [3561](../../src/endpoint_carrier.rs#L3561), [3564](../../src/endpoint_carrier.rs#L3564), [3570](../../src/endpoint_carrier.rs#L3570), [3575](../../src/endpoint_carrier.rs#L3575) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) |
-| `actionable_projection_mode` | `current             .events             .first()             .ok_or_else` | [3537](../../src/endpoint_carrier.rs#L3537) | receiver-type-required |
-| `actionable_projection_mode` | `current             .events             .first` | [3537](../../src/endpoint_carrier.rs#L3537) | receiver-type-required |
-| `actionable_projection_mode` | `current_line                 .strip_suffix(".jsonl")                 .expect` | [3544](../../src/endpoint_carrier.rs#L3544) | receiver-type-required |
-| `actionable_projection_mode` | `current_line                 .strip_suffix` | [3544](../../src/endpoint_carrier.rs#L3544) | receiver-type-required |
-| `actionable_projection_mode` | `genesis.string_field` | [3548](../../src/endpoint_carrier.rs#L3548) | receiver-type-required |
-| `actionable_projection_mode` | `Some` | [3548](../../src/endpoint_carrier.rs#L3548), [3572](../../src/endpoint_carrier.rs#L3572), [3573](../../src/endpoint_carrier.rs#L3573) | external-constructor-callback-or-unresolved |
-| `actionable_projection_mode` | `serde_json::to_value(genesis.raw()).map_err` | [3554](../../src/endpoint_carrier.rs#L3554) | receiver-type-required |
-| `actionable_projection_mode` | `serde_json::to_value` | [3554](../../src/endpoint_carrier.rs#L3554) | external-constructor-callback-or-unresolved |
-| `actionable_projection_mode` | `genesis.raw` | [3554](../../src/endpoint_carrier.rs#L3554) | receiver-type-required |
-| `actionable_projection_mode` | `parent["file"]             .as_str()             .ok_or_else` | [3556](../../src/endpoint_carrier.rs#L3556) | receiver-type-required |
-| `actionable_projection_mode` | `parent["file"]             .as_str` | [3556](../../src/endpoint_carrier.rs#L3556) | receiver-type-required |
-| `actionable_projection_mode` | `parent["seq"]             .as_u64()             .ok_or_else` | [3559](../../src/endpoint_carrier.rs#L3559) | receiver-type-required |
-| `actionable_projection_mode` | `parent["seq"]             .as_u64` | [3559](../../src/endpoint_carrier.rs#L3559) | receiver-type-required |
-| `actionable_projection_mode` | `parent["spawn_id"]             .as_str()             .ok_or_else` | [3562](../../src/endpoint_carrier.rs#L3562) | receiver-type-required |
-| `actionable_projection_mode` | `parent["spawn_id"]             .as_str` | [3562](../../src/endpoint_carrier.rs#L3562) | receiver-type-required |
-| `actionable_projection_mode` | `parent_projection             .events             .iter()             .find(&#124;e&#124; e.seq() == parent_seq)             .ok_or_else` | [3566](../../src/endpoint_carrier.rs#L3566) | receiver-type-required |
-| `actionable_projection_mode` | `parent_projection             .events             .iter()             .find` | [3566](../../src/endpoint_carrier.rs#L3566) | receiver-type-required |
-| `actionable_projection_mode` | `parent_projection             .events             .iter` | [3566](../../src/endpoint_carrier.rs#L3566) | receiver-type-required |
-| `actionable_projection_mode` | `e.seq` | [3569](../../src/endpoint_carrier.rs#L3569) | receiver-type-required |
-| `actionable_projection_mode` | `spawn.kind` | [3571](../../src/endpoint_carrier.rs#L3571) | receiver-type-required |
-| `actionable_projection_mode` | `spawn.string_field` | [3572](../../src/endpoint_carrier.rs#L3572), [3573](../../src/endpoint_carrier.rs#L3573) | receiver-type-required |
-| `actionable_projection_mode` | `current_line.as_str` | [3572](../../src/endpoint_carrier.rs#L3572) | receiver-type-required |
-| `actionable_projection_mode` | `parent_line.to_owned` | [3578](../../src/endpoint_carrier.rs#L3578) | receiver-type-required |
-| `actionable_projection_mode` | `Ok` | [3581](../../src/endpoint_carrier.rs#L3581) | external-constructor-callback-or-unresolved |
-| `validate_request_binding` | `events         .iter()         .find(&#124;event&#124; event.seq() == causal_seq && event.kind() == &EventKind::ApprovalRequest)         .ok_or_else` | [3590](../../src/endpoint_carrier.rs#L3590) | receiver-type-required |
-| `validate_request_binding` | `events         .iter()         .find` | [3590](../../src/endpoint_carrier.rs#L3590) | receiver-type-required |
-| `validate_request_binding` | `events         .iter` | [3590](../../src/endpoint_carrier.rs#L3590) | receiver-type-required |
-| `validate_request_binding` | `event.seq` | [3592](../../src/endpoint_carrier.rs#L3592) | receiver-type-required |
-| `validate_request_binding` | `event.kind` | [3592](../../src/endpoint_carrier.rs#L3592) | receiver-type-required |
-| `validate_request_binding` | `HostFailure::Internal` | [3593](../../src/endpoint_carrier.rs#L3593), [3596](../../src/endpoint_carrier.rs#L3596), [3606](../../src/endpoint_carrier.rs#L3606), [3610](../../src/endpoint_carrier.rs#L3610) | external-constructor-callback-or-unresolved |
-| `validate_request_binding` | `"ledger lacks the causal approval hold".to_owned` | [3593](../../src/endpoint_carrier.rs#L3593) | receiver-type-required |
-| `validate_request_binding` | `event         .string_field("call")         .ok_or_else` | [3594](../../src/endpoint_carrier.rs#L3594) | receiver-type-required |
-| `validate_request_binding` | `event         .string_field` | [3594](../../src/endpoint_carrier.rs#L3594) | receiver-type-required |
-| `validate_request_binding` | `"causal approval hold lacks its call".to_owned` | [3596](../../src/endpoint_carrier.rs#L3596) | receiver-type-required |
-| `validate_request_binding` | `serde_json::from_slice(&payload.canonical_bytes().map_err(internal)?).map_err` | [3598](../../src/endpoint_carrier.rs#L3598) | receiver-type-required |
-| `validate_request_binding` | `serde_json::from_slice` | [3598](../../src/endpoint_carrier.rs#L3598) | external-constructor-callback-or-unresolved |
-| `validate_request_binding` | `payload.canonical_bytes().map_err` | [3598](../../src/endpoint_carrier.rs#L3598) | receiver-type-required |
-| `validate_request_binding` | `payload.canonical_bytes` | [3598](../../src/endpoint_carrier.rs#L3598) | receiver-type-required |
-| `validate_request_binding` | `event.string_field` | [3601](../../src/endpoint_carrier.rs#L3601) | receiver-type-required |
-| `validate_request_binding` | `Some` | [3601](../../src/endpoint_carrier.rs#L3601), [3604](../../src/endpoint_carrier.rs#L3604), [3613](../../src/endpoint_carrier.rs#L3613) | external-constructor-callback-or-unresolved |
-| `validate_request_binding` | `event.has_field` | [3601](../../src/endpoint_carrier.rs#L3601) | receiver-type-required |
-| `validate_request_binding` | `payload.get("callId").and_then` | [3604](../../src/endpoint_carrier.rs#L3604) | receiver-type-required |
-| `validate_request_binding` | `payload.get` | [3604](../../src/endpoint_carrier.rs#L3604) | receiver-type-required |
-| `validate_request_binding` | `Err` | [3606](../../src/endpoint_carrier.rs#L3606), [3610](../../src/endpoint_carrier.rs#L3610) | external-constructor-callback-or-unresolved |
-| `validate_request_binding` | `"approval request disagrees with its semantic hold".to_owned` | [3607](../../src/endpoint_carrier.rs#L3607) | receiver-type-required |
-| `validate_request_binding` | `"question request disagrees with its semantic hold".to_owned` | [3611](../../src/endpoint_carrier.rs#L3611) | receiver-type-required |
-| `validate_request_binding` | `Ok` | [3613](../../src/endpoint_carrier.rs#L3613), [3614](../../src/endpoint_carrier.rs#L3614) | external-constructor-callback-or-unresolved |
-| `validate_request_binding` | `call.to_owned` | [3613](../../src/endpoint_carrier.rs#L3613) | receiver-type-required |
-| `unresolved_hold_turn` | `events         .iter()         .rev()         .find(&#124;event&#124; {             event.kind() == &EventKind::ApprovalRequest && event.string_field("call") == Some(call)         })         .ok_or_else` | [3619](../../src/endpoint_carrier.rs#L3619) | receiver-type-required |
-| `unresolved_hold_turn` | `events         .iter()         .rev()         .find` | [3619](../../src/endpoint_carrier.rs#L3619) | receiver-type-required |
-| `unresolved_hold_turn` | `events         .iter()         .rev` | [3619](../../src/endpoint_carrier.rs#L3619) | receiver-type-required |
-| `unresolved_hold_turn` | `events         .iter` | [3619](../../src/endpoint_carrier.rs#L3619) | receiver-type-required |
-| `unresolved_hold_turn` | `event.kind` | [3623](../../src/endpoint_carrier.rs#L3623) | receiver-type-required |
-| `unresolved_hold_turn` | `event.string_field` | [3623](../../src/endpoint_carrier.rs#L3623), [3632](../../src/endpoint_carrier.rs#L3632) | receiver-type-required |
-| `unresolved_hold_turn` | `Some` | [3623](../../src/endpoint_carrier.rs#L3623), [3632](../../src/endpoint_carrier.rs#L3632) | external-constructor-callback-or-unresolved |
-| `unresolved_hold_turn` | `StoreError::Corruption` | [3625](../../src/endpoint_carrier.rs#L3625), [3634](../../src/endpoint_carrier.rs#L3634), [3640](../../src/endpoint_carrier.rs#L3640) | external-constructor-callback-or-unresolved |
-| `unresolved_hold_turn` | `"respond hold is missing".to_owned` | [3625](../../src/endpoint_carrier.rs#L3625) | receiver-type-required |
-| `unresolved_hold_turn` | `events.iter().any` | [3626](../../src/endpoint_carrier.rs#L3626) | receiver-type-required |
-| `unresolved_hold_turn` | `events.iter` | [3626](../../src/endpoint_carrier.rs#L3626) | receiver-type-required |
-| `unresolved_hold_turn` | `event.seq` | [3627](../../src/endpoint_carrier.rs#L3627) | receiver-type-required |
-| `unresolved_hold_turn` | `request.seq` | [3627](../../src/endpoint_carrier.rs#L3627) | receiver-type-required |
-| `unresolved_hold_turn` | `Err` | [3634](../../src/endpoint_carrier.rs#L3634) | external-constructor-callback-or-unresolved |
-| `unresolved_hold_turn` | `"respond hold is already resolved".to_owned` | [3635](../../src/endpoint_carrier.rs#L3635) | receiver-type-required |
-| `unresolved_hold_turn` | `request         .turn()         .ok_or_else` | [3638](../../src/endpoint_carrier.rs#L3638) | receiver-type-required |
-| `unresolved_hold_turn` | `request         .turn` | [3638](../../src/endpoint_carrier.rs#L3638) | receiver-type-required |
-| `unresolved_hold_turn` | `"respond hold has no turn".to_owned` | [3640](../../src/endpoint_carrier.rs#L3640) | receiver-type-required |
-| `payload_session_id` | `serde_json::from_slice::<Value>(&payload.canonical_bytes().ok()?)         .ok()?         .get("sessionId")?         .as_str()         .map` | [3644](../../src/endpoint_carrier.rs#L3644) | receiver-type-required |
-| `payload_session_id` | `serde_json::from_slice::<Value>(&payload.canonical_bytes().ok()?)         .ok()?         .get("sessionId")?         .as_str` | [3644](../../src/endpoint_carrier.rs#L3644) | receiver-type-required |
-| `payload_session_id` | `serde_json::from_slice::<Value>(&payload.canonical_bytes().ok()?)         .ok()?         .get` | [3644](../../src/endpoint_carrier.rs#L3644) | receiver-type-required |
-| `payload_session_id` | `serde_json::from_slice::<Value>(&payload.canonical_bytes().ok()?)         .ok` | [3644](../../src/endpoint_carrier.rs#L3644) | receiver-type-required |
-| `payload_session_id` | `serde_json::from_slice::<Value>` | [3644](../../src/endpoint_carrier.rs#L3644) | external-constructor-callback-or-unresolved |
-| `payload_session_id` | `payload.canonical_bytes().ok` | [3644](../../src/endpoint_carrier.rs#L3644) | receiver-type-required |
-| `payload_session_id` | `payload.canonical_bytes` | [3644](../../src/endpoint_carrier.rs#L3644) | receiver-type-required |
-| `result_session_id` | `serde_json::from_slice::<Value>(&value.canonical_bytes().ok()?)         .ok()?         .get("sessionId")?         .as_str()         .map` | [3652](../../src/endpoint_carrier.rs#L3652) | receiver-type-required |
-| `result_session_id` | `serde_json::from_slice::<Value>(&value.canonical_bytes().ok()?)         .ok()?         .get("sessionId")?         .as_str` | [3652](../../src/endpoint_carrier.rs#L3652) | receiver-type-required |
-| `result_session_id` | `serde_json::from_slice::<Value>(&value.canonical_bytes().ok()?)         .ok()?         .get` | [3652](../../src/endpoint_carrier.rs#L3652) | receiver-type-required |
-| `result_session_id` | `serde_json::from_slice::<Value>(&value.canonical_bytes().ok()?)         .ok` | [3652](../../src/endpoint_carrier.rs#L3652) | receiver-type-required |
-| `result_session_id` | `serde_json::from_slice::<Value>` | [3652](../../src/endpoint_carrier.rs#L3652) | external-constructor-callback-or-unresolved |
-| `result_session_id` | `value.canonical_bytes().ok` | [3652](../../src/endpoint_carrier.rs#L3652) | receiver-type-required |
-| `result_session_id` | `value.canonical_bytes` | [3652](../../src/endpoint_carrier.rs#L3652) | receiver-type-required |
-| `route_failure` | `HostFailure::Internal` | [3660](../../src/endpoint_carrier.rs#L3660) | external-constructor-callback-or-unresolved |
-| `public_question` | `invocation["question"]         .as_str()         .ok_or_else` | [3672](../../src/endpoint_carrier.rs#L3672) | receiver-type-required |
-| `public_question` | `invocation["question"]         .as_str` | [3672](../../src/endpoint_carrier.rs#L3672) | receiver-type-required |
-| `public_question` | `internal` | [3674](../../src/endpoint_carrier.rs#L3674) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) |
-| `public_question` | `invocation["options"]         .as_array()         .map(&#124;options&#124; {             options                 .iter()                 .filter_map(Value::as_str)                 .map(&#124;label&#124; json!({ "label": label }))                 .collect::<Vec<_>>()         })         .unwrap_or_default` | [3675](../../src/endpoint_carrier.rs#L3675) | receiver-type-required |
-| `public_question` | `invocation["options"]         .as_array()         .map` | [3675](../../src/endpoint_carrier.rs#L3675) | receiver-type-required |
-| `public_question` | `invocation["options"]         .as_array` | [3675](../../src/endpoint_carrier.rs#L3675) | receiver-type-required |
-| `public_question` | `options                 .iter()                 .filter_map(Value::as_str)                 .map(&#124;label&#124; json!({ "label": label }))                 .collect::<Vec<_>>` | [3678](../../src/endpoint_carrier.rs#L3678) | receiver-type-required |
-| `public_question` | `options                 .iter()                 .filter_map(Value::as_str)                 .map` | [3678](../../src/endpoint_carrier.rs#L3678) | receiver-type-required |
-| `public_question` | `options                 .iter()                 .filter_map` | [3678](../../src/endpoint_carrier.rs#L3678) | receiver-type-required |
-| `public_question` | `options                 .iter` | [3678](../../src/endpoint_carrier.rs#L3678) | receiver-type-required |
-| `public_question` | `IJsonValue::parse(&serde_json::to_vec(&row).map_err(internal)?).map_err` | [3692](../../src/endpoint_carrier.rs#L3692) | receiver-type-required |
-| `public_question` | `IJsonValue::parse` | [3692](../../src/endpoint_carrier.rs#L3692) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
-| `public_question` | `serde_json::to_vec(&row).map_err` | [3692](../../src/endpoint_carrier.rs#L3692) | receiver-type-required |
-| `public_question` | `serde_json::to_vec` | [3692](../../src/endpoint_carrier.rs#L3692) | external-constructor-callback-or-unresolved |
-| `internal` | `HostFailure::Internal` | [3696](../../src/endpoint_carrier.rs#L3696) | external-constructor-callback-or-unresolved |
-| `internal` | `error.to_string` | [3696](../../src/endpoint_carrier.rs#L3696) | receiver-type-required |
-| `carrier_failure` | `HostFailure::Quarantined` | [3705](../../src/endpoint_carrier.rs#L3705) | external-constructor-callback-or-unresolved |
-| `carrier_failure` | `internal` | [3706](../../src/endpoint_carrier.rs#L3706) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3695) |
-| `internal_carrier` | `ProductionCarrierError::Lifecycle` | [3711](../../src/endpoint_carrier.rs#L3711) | external-constructor-callback-or-unresolved |
-| `internal_carrier` | `error.to_string` | [3711](../../src/endpoint_carrier.rs#L3711) | receiver-type-required |
-| `poisoned` | `ProductionCarrierError::Lifecycle` | [3715](../../src/endpoint_carrier.rs#L3715) | external-constructor-callback-or-unresolved |
-| `poisoned` | `"carrier generation mutex poisoned".to_owned` | [3715](../../src/endpoint_carrier.rs#L3715) | receiver-type-required |
-| `system_timestamp` | `SystemTime::now()         .duration_since(UNIX_EPOCH)         .map_err` | [3719](../../src/endpoint_carrier.rs#L3719) | receiver-type-required |
-| `system_timestamp` | `SystemTime::now()         .duration_since` | [3719](../../src/endpoint_carrier.rs#L3719) | receiver-type-required |
-| `system_timestamp` | `SystemTime::now` | [3719](../../src/endpoint_carrier.rs#L3719) | external-constructor-callback-or-unresolved |
-| `system_timestamp` | `now.as_secs` | [3722](../../src/endpoint_carrier.rs#L3722) | receiver-type-required |
-| `system_timestamp` | `now.subsec_millis` | [3723](../../src/endpoint_carrier.rs#L3723) | receiver-type-required |
-| `system_timestamp` | `i64::try_from(seconds / 86_400).map_err` | [3728](../../src/endpoint_carrier.rs#L3728) | receiver-type-required |
-| `system_timestamp` | `i64::try_from` | [3728](../../src/endpoint_carrier.rs#L3728) | external-constructor-callback-or-unresolved |
-| `system_timestamp` | `i64::from` | [3740](../../src/endpoint_carrier.rs#L3740) | external-constructor-callback-or-unresolved |
-| `system_timestamp` | `Ok` | [3741](../../src/endpoint_carrier.rs#L3741) | external-constructor-callback-or-unresolved |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `request.clone` | [3803](../../src/endpoint_carrier.rs#L3803) | receiver-type-required |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `Vec::new` | [3813](../../src/endpoint_carrier.rs#L3813) | external-constructor-callback-or-unresolved |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `bytes.extend` | [3815](../../src/endpoint_carrier.rs#L3815) | receiver-type-required |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `serde_json_canonicalizer::to_vec(&event).expect` | [3815](../../src/endpoint_carrier.rs#L3815) | receiver-type-required |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `serde_json_canonicalizer::to_vec` | [3815](../../src/endpoint_carrier.rs#L3815) | external-constructor-callback-or-unresolved |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `bytes.push` | [3816](../../src/endpoint_carrier.rs#L3816) | receiver-type-required |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `schema::validate_ledger(&bytes, schema::READER_VERSION).expect` | [3818](../../src/endpoint_carrier.rs#L3818) | receiver-type-required |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `schema::validate_ledger` | [3818](../../src/endpoint_carrier.rs#L3818) | [schema::fold::validate_ledger](../../../schema/src/fold.rs#L1101) |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `ledger` | [3820](../../src/endpoint_carrier.rs#L3820), [3829](../../src/endpoint_carrier.rs#L3829) | external-constructor-callback-or-unresolved |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `line_requests(thread, None, &cancelled).expect` | [3823](../../src/endpoint_carrier.rs#L3823) | receiver-type-required |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `line_requests` | [3823](../../src/endpoint_carrier.rs#L3823), [3832](../../src/endpoint_carrier.rs#L3832) | external-constructor-callback-or-unresolved |
-| `question_denial_projects_as_cancelled_and_answer_as_answered` | `line_requests(thread, None, &answered).expect` | [3832](../../src/endpoint_carrier.rs#L3832) | receiver-type-required |
-| `blank_thread` | `ThreadStore::open(root).expect` | [3851](../../src/endpoint_carrier.rs#L3851) | receiver-type-required |
-| `blank_thread` | `ThreadStore::open` | [3851](../../src/endpoint_carrier.rs#L3851) | external-constructor-callback-or-unresolved |
-| `blank_thread` | `root.join("threads").join` | [3852](../../src/endpoint_carrier.rs#L3852) | receiver-type-required |
-| `blank_thread` | `root.join` | [3852](../../src/endpoint_carrier.rs#L3852) | receiver-type-required |
-| `blank_thread` | `fs::create_dir_all(folder.join("assets")).expect` | [3853](../../src/endpoint_carrier.rs#L3853) | receiver-type-required |
-| `blank_thread` | `fs::create_dir_all` | [3853](../../src/endpoint_carrier.rs#L3853) | external-constructor-callback-or-unresolved |
-| `blank_thread` | `folder.join` | [3853](../../src/endpoint_carrier.rs#L3853), [3854](../../src/endpoint_carrier.rs#L3854) | receiver-type-required |
-| `blank_thread` | `fs::write(folder.join("main.jsonl"), genesis + "\n").expect` | [3854](../../src/endpoint_carrier.rs#L3854) | receiver-type-required |
-| `blank_thread` | `fs::write` | [3854](../../src/endpoint_carrier.rs#L3854) | external-constructor-callback-or-unresolved |
-| `registered` | `streams.inner.generations.lock().expect` | [3862](../../src/endpoint_carrier.rs#L3862) | receiver-type-required |
-| `registered` | `streams.inner.generations.lock` | [3862](../../src/endpoint_carrier.rs#L3862) | receiver-type-required |
-| `registered` | `BTreeSet::new` | [3864](../../src/endpoint_carrier.rs#L3864) | external-constructor-callback-or-unresolved |
-| `registered` | `generation.handle.baselines().expect` | [3866](../../src/endpoint_carrier.rs#L3866) | receiver-type-required |
-| `registered` | `generation.handle.baselines` | [3866](../../src/endpoint_carrier.rs#L3866) | receiver-type-required |
-| `registered` | `all.insert` | [3867](../../src/endpoint_carrier.rs#L3867) | receiver-type-required |
-| `registered` | `all.len` | [3870](../../src/endpoint_carrier.rs#L3870) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `tempfile::tempdir().expect` | [3879](../../src/endpoint_carrier.rs#L3879) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `tempfile::tempdir` | [3879](../../src/endpoint_carrier.rs#L3879) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `id` | [3880](../../src/endpoint_carrier.rs#L3880) | [tekes-supervisor::endpoint_carrier::lazy_registration_tests::id](../../src/endpoint_carrier.rs#L3857) |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `blank_thread` | [3882](../../src/endpoint_carrier.rs#L3882) | [tekes-supervisor::endpoint_carrier::lazy_registration_tests::blank_thread](../../src/endpoint_carrier.rs#L3847) |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `root.path` | [3882](../../src/endpoint_carrier.rs#L3882), [3884](../../src/endpoint_carrier.rs#L3884) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `ProductionCarrierStreams::new` | [3884](../../src/endpoint_carrier.rs#L3884) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams.open_legacy_mux().expect` | [3885](../../src/endpoint_carrier.rs#L3885) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams.open_legacy_mux` | [3885](../../src/endpoint_carrier.rs#L3885) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams             .attach_everywhere(&live)             .expect` | [3886](../../src/endpoint_carrier.rs#L3886) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams             .attach_everywhere` | [3886](../../src/endpoint_carrier.rs#L3886) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::sync::atomic::AtomicUsize::new` | [3890](../../src/endpoint_carrier.rs#L3890) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::thread::scope` | [3891](../../src/endpoint_carrier.rs#L3891), [3918](../../src/endpoint_carrier.rs#L3918) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `scope.spawn` | [3894](../../src/endpoint_carrier.rs#L3894), [3920](../../src/endpoint_carrier.rs#L3920) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `arrived.fetch_add` | [3896](../../src/endpoint_carrier.rs#L3896) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::time::Instant::now` | [3898](../../src/endpoint_carrier.rs#L3898), [3923](../../src/endpoint_carrier.rs#L3923), [3933](../../src/endpoint_carrier.rs#L3933) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::time::Duration::from_secs` | [3898](../../src/endpoint_carrier.rs#L3898), [3923](../../src/endpoint_carrier.rs#L3923), [3933](../../src/endpoint_carrier.rs#L3933) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `arrived.load` | [3899](../../src/endpoint_carrier.rs#L3899) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::thread::sleep` | [3904](../../src/endpoint_carrier.rs#L3904), [3926](../../src/endpoint_carrier.rs#L3926), [3939](../../src/endpoint_carrier.rs#L3939) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::time::Duration::from_millis` | [3904](../../src/endpoint_carrier.rs#L3904), [3926](../../src/endpoint_carrier.rs#L3926), [3939](../../src/endpoint_carrier.rs#L3939) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams                         .attach_everywhere_with(session, Some(&rendezvous))                         .expect` | [3907](../../src/endpoint_carrier.rs#L3907) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams                         .attach_everywhere_with` | [3907](../../src/endpoint_carrier.rs#L3907) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `Some` | [3908](../../src/endpoint_carrier.rs#L3908), [3930](../../src/endpoint_carrier.rs#L3930) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `AtomicBool::new` | [3916](../../src/endpoint_carrier.rs#L3916), [3917](../../src/endpoint_carrier.rs#L3917) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `holding.store` | [3922](../../src/endpoint_carrier.rs#L3922) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `release.load` | [3924](../../src/endpoint_carrier.rs#L3924) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams_ref                     .attach_everywhere_with(c_ref, Some(&hold))                     .expect` | [3929](../../src/endpoint_carrier.rs#L3929) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams_ref                     .attach_everywhere_with` | [3929](../../src/endpoint_carrier.rs#L3929) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `holding.load` | [3934](../../src/endpoint_carrier.rs#L3934) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams                 .publish_session_frame(                     &live,                     endpoint::MuxFrame::Queue {                         session_id: live.clone(),                         items: Vec::new(),                     },                 )                 .expect` | [3941](../../src/endpoint_carrier.rs#L3941) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams                 .publish_session_frame` | [3941](../../src/endpoint_carrier.rs#L3941) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `live.clone` | [3945](../../src/endpoint_carrier.rs#L3945) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `Vec::new` | [3946](../../src/endpoint_carrier.rs#L3946) | external-constructor-callback-or-unresolved |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `release.store` | [3950](../../src/endpoint_carrier.rs#L3950) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `slow.join().expect` | [3951](../../src/endpoint_carrier.rs#L3951) | receiver-type-required |
-| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `slow.join` | [3951](../../src/endpoint_carrier.rs#L3951) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `tempfile::tempdir().expect` | [3960](../../src/endpoint_carrier.rs#L3960) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `tempfile::tempdir` | [3960](../../src/endpoint_carrier.rs#L3960) | external-constructor-callback-or-unresolved |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `(10..70).map(id).collect::<Vec<_>>` | [3961](../../src/endpoint_carrier.rs#L3961) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `(10..70).map` | [3961](../../src/endpoint_carrier.rs#L3961) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `blank_thread` | [3963](../../src/endpoint_carrier.rs#L3963) | [tekes-supervisor::endpoint_carrier::lazy_registration_tests::blank_thread](../../src/endpoint_carrier.rs#L3847) |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `root.path` | [3963](../../src/endpoint_carrier.rs#L3963), [3965](../../src/endpoint_carrier.rs#L3965), [3970](../../src/endpoint_carrier.rs#L3970) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `ProductionCarrierStreams::new` | [3965](../../src/endpoint_carrier.rs#L3965) | external-constructor-callback-or-unresolved |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams.open_legacy_mux().expect` | [3966](../../src/endpoint_carrier.rs#L3966) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams.open_legacy_mux` | [3966](../../src/endpoint_carrier.rs#L3966) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams.claim_journal(open).expect` | [3968](../../src/endpoint_carrier.rs#L3968) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams.claim_journal` | [3968](../../src/endpoint_carrier.rs#L3968) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `root.path()                 .join("threads")                 .join(session)                 .join` | [3970](../../src/endpoint_carrier.rs#L3970) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `root.path()                 .join("threads")                 .join` | [3970](../../src/endpoint_carrier.rs#L3970) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `root.path()                 .join` | [3970](../../src/endpoint_carrier.rs#L3970) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams             .refresh_all_context_projections()             .expect` | [3976](../../src/endpoint_carrier.rs#L3976) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams             .refresh_all_context_projections` | [3976](../../src/endpoint_carrier.rs#L3976) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `std::time::Instant::now` | [3985](../../src/endpoint_carrier.rs#L3985) | external-constructor-callback-or-unresolved |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `std::time::Duration::from_secs` | [3985](../../src/endpoint_carrier.rs#L3985) | external-constructor-callback-or-unresolved |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `sessions.iter().all` | [3986](../../src/endpoint_carrier.rs#L3986) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `sessions.iter` | [3986](../../src/endpoint_carrier.rs#L3986) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `projection(session).exists` | [3986](../../src/endpoint_carrier.rs#L3986) | receiver-type-required |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `projection` | [3986](../../src/endpoint_carrier.rs#L3986) | external-constructor-callback-or-unresolved |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `std::thread::sleep` | [3991](../../src/endpoint_carrier.rs#L3991) | external-constructor-callback-or-unresolved |
-| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `std::time::Duration::from_millis` | [3991](../../src/endpoint_carrier.rs#L3991) | external-constructor-callback-or-unresolved |
+| `live_sessions` | `HashSet::new` | [3262](../../src/endpoint_carrier.rs#L3262) | external-constructor-callback-or-unresolved |
+| `reconcile_projection` | `Ok` | [3265](../../src/endpoint_carrier.rs#L3265) | external-constructor-callback-or-unresolved |
+| `inventory_items` | `session_item` | [3271](../../src/endpoint_carrier.rs#L3271), [3273](../../src/endpoint_carrier.rs#L3273) | [tekes-supervisor::endpoint_carrier::folder_inventory_tests::session_item](../../src/endpoint_carrier.rs#L3328) |
+| `inventory_items` | `"other".into` | [3274](../../src/endpoint_carrier.rs#L3274) | receiver-type-required |
+| `inventory_items` | `self.0.publish_session_status("session", false).unwrap` | [3276](../../src/endpoint_carrier.rs#L3276) | receiver-type-required |
+| `inventory_items` | `self.0.publish_session_status` | [3276](../../src/endpoint_carrier.rs#L3276) | receiver-type-required |
+| `inventory_items` | `Some` | [3277](../../src/endpoint_carrier.rs#L3277) | external-constructor-callback-or-unresolved |
+| `inventory_items` | `Ok` | [3277](../../src/endpoint_carrier.rs#L3277) | external-constructor-callback-or-unresolved |
+| `inventory_item` | `Some` | [3284](../../src/endpoint_carrier.rs#L3284) | external-constructor-callback-or-unresolved |
+| `inventory_item` | `Ok` | [3284](../../src/endpoint_carrier.rs#L3284) | external-constructor-callback-or-unresolved |
+| `inventory_item` | `session_item` | [3284](../../src/endpoint_carrier.rs#L3284) | [tekes-supervisor::endpoint_carrier::folder_inventory_tests::session_item](../../src/endpoint_carrier.rs#L3328) |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `tempfile::tempdir().unwrap` | [3291](../../src/endpoint_carrier.rs#L3291) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `tempfile::tempdir` | [3291](../../src/endpoint_carrier.rs#L3291) | external-constructor-callback-or-unresolved |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `ProductionCarrierStreams::new` | [3292](../../src/endpoint_carrier.rs#L3292) | external-constructor-callback-or-unresolved |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `root.path` | [3292](../../src/endpoint_carrier.rs#L3292) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `Arc::new` | [3294](../../src/endpoint_carrier.rs#L3294) | external-constructor-callback-or-unresolved |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `SettlingCatalog` | [3294](../../src/endpoint_carrier.rs#L3294) | external-constructor-callback-or-unresolved |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `streams.clone` | [3294](../../src/endpoint_carrier.rs#L3294) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `streams.attach_session_authority` | [3295](../../src/endpoint_carrier.rs#L3295) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `Arc::downgrade` | [3295](../../src/endpoint_carrier.rs#L3295) | external-constructor-callback-or-unresolved |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `streams             .open_mux(1, SessionStreamTarget::SessionInventory)             .unwrap` | [3296](../../src/endpoint_carrier.rs#L3296) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `streams             .open_mux` | [3296](../../src/endpoint_carrier.rs#L3296) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `stream                 .recv()                 .as_mut()                 .poll` | [3300](../../src/endpoint_carrier.rs#L3300) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `stream                 .recv()                 .as_mut` | [3300](../../src/endpoint_carrier.rs#L3300) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `stream                 .recv` | [3300](../../src/endpoint_carrier.rs#L3300) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `Context::from_waker` | [3303](../../src/endpoint_carrier.rs#L3303) | external-constructor-callback-or-unresolved |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `Waker::noop` | [3303](../../src/endpoint_carrier.rs#L3303) | external-constructor-callback-or-unresolved |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `streams.publish_session_status("session", false).unwrap` | [3313](../../src/endpoint_carrier.rs#L3313), [3316](../../src/endpoint_carrier.rs#L3316) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `streams.publish_session_status` | [3313](../../src/endpoint_carrier.rs#L3313), [3316](../../src/endpoint_carrier.rs#L3316) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `streams.detach_for_archive("session").unwrap` | [3314](../../src/endpoint_carrier.rs#L3314), [3315](../../src/endpoint_carrier.rs#L3315) | receiver-type-required |
+| `inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status` | `streams.detach_for_archive` | [3314](../../src/endpoint_carrier.rs#L3314), [3315](../../src/endpoint_carrier.rs#L3315) | receiver-type-required |
+| `session_item` | `"session".into` | [3330](../../src/endpoint_carrier.rs#L3330) | receiver-type-required |
+| `session_item` | `"/recorded/second".into` | [3331](../../src/endpoint_carrier.rs#L3331) | receiver-type-required |
+| `session_item` | `Vec::new` | [3345](../../src/endpoint_carrier.rs#L3345), [3346](../../src/endpoint_carrier.rs#L3346), [3347](../../src/endpoint_carrier.rs#L3347) | external-constructor-callback-or-unresolved |
+| `session_item` | `"workspace-write".into` | [3355](../../src/endpoint_carrier.rs#L3355) | receiver-type-required |
+| `inventory_uses_only_its_own_recorded_execution_cwd` | `session_item` | [3364](../../src/endpoint_carrier.rs#L3364) | [tekes-supervisor::endpoint_carrier::folder_inventory_tests::session_item](../../src/endpoint_carrier.rs#L3328) |
+| `inventory_uses_only_its_own_recorded_execution_cwd` | `Default::default` | [3365](../../src/endpoint_carrier.rs#L3365) | external-constructor-callback-or-unresolved |
+| `semantic_projection_with_gate` | `semantic_line_projection_with_gate` | [3377](../../src/endpoint_carrier.rs#L3377) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate](../../src/endpoint_carrier.rs#L3392) |
+| `semantic_projection_with_gate` | `Some` | [3377](../../src/endpoint_carrier.rs#L3377) | external-constructor-callback-or-unresolved |
+| `semantic_line_projection_mode` | `semantic_line_projection_with_gate` | [3389](../../src/endpoint_carrier.rs#L3389) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate](../../src/endpoint_carrier.rs#L3392) |
+| `semantic_line_projection_with_gate` | `line             .strip_suffix(".jsonl")             .ok_or_else` | [3399](../../src/endpoint_carrier.rs#L3399) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `line             .strip_suffix` | [3399](../../src/endpoint_carrier.rs#L3399) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `internal` | [3401](../../src/endpoint_carrier.rs#L3401), [3410](../../src/endpoint_carrier.rs#L3410) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) |
+| `semantic_line_projection_with_gate` | `endpoint::validate_session_id(id).map_err` | [3402](../../src/endpoint_carrier.rs#L3402) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `endpoint::validate_session_id` | [3402](../../src/endpoint_carrier.rs#L3402) | [endpoint::types::validate_session_id](../../../endpoint/src/types.rs#L130) |
+| `semantic_line_projection_with_gate` | `folder.join` | [3404](../../src/endpoint_carrier.rs#L3404) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `fs::symlink_metadata(&path)         .map_err(internal)?         .file_type()         .is_file` | [3405](../../src/endpoint_carrier.rs#L3405) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `fs::symlink_metadata(&path)         .map_err(internal)?         .file_type` | [3405](../../src/endpoint_carrier.rs#L3405) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `fs::symlink_metadata(&path)         .map_err` | [3405](../../src/endpoint_carrier.rs#L3405) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `fs::symlink_metadata` | [3405](../../src/endpoint_carrier.rs#L3405) | external-constructor-callback-or-unresolved |
+| `semantic_line_projection_with_gate` | `Err` | [3410](../../src/endpoint_carrier.rs#L3410), [3418](../../src/endpoint_carrier.rs#L3418) | external-constructor-callback-or-unresolved |
+| `semantic_line_projection_with_gate` | `gate.ensure_durable_bytes(&path).map_err` | [3413](../../src/endpoint_carrier.rs#L3413) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `gate.ensure_durable_bytes` | [3413](../../src/endpoint_carrier.rs#L3413) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `fs::read(path).map_err` | [3414](../../src/endpoint_carrier.rs#L3414) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `fs::read` | [3414](../../src/endpoint_carrier.rs#L3414) | external-constructor-callback-or-unresolved |
+| `semantic_line_projection_with_gate` | `scan_valid_prefix` | [3416](../../src/endpoint_carrier.rs#L3416) | [store::tail::scan_valid_prefix](../../../store/src/tail.rs#L37) |
+| `semantic_line_projection_with_gate` | `scan.needs_repair` | [3417](../../src/endpoint_carrier.rs#L3417) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `HostFailure::Internal` | [3418](../../src/endpoint_carrier.rs#L3418), [3423](../../src/endpoint_carrier.rs#L3423) | external-constructor-callback-or-unresolved |
+| `semantic_line_projection_with_gate` | `"respond semantic ledger requires tail recovery".to_owned` | [3419](../../src/endpoint_carrier.rs#L3419) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `scan.projection         .ok_or_else` | [3422](../../src/endpoint_carrier.rs#L3422) | receiver-type-required |
+| `semantic_line_projection_with_gate` | `"respond semantic ledger is empty".to_owned` | [3423](../../src/endpoint_carrier.rs#L3423) | receiver-type-required |
+| `line_requests` | `Vec::new` | [3434](../../src/endpoint_carrier.rs#L3434) | external-constructor-callback-or-unresolved |
+| `line_requests` | `projection         .events         .iter()         .filter` | [3435](../../src/endpoint_carrier.rs#L3435) | receiver-type-required |
+| `line_requests` | `projection         .events         .iter` | [3435](../../src/endpoint_carrier.rs#L3435) | receiver-type-required |
+| `line_requests` | `e.kind` | [3438](../../src/endpoint_carrier.rs#L3438), [3446](../../src/endpoint_carrier.rs#L3446), [3486](../../src/endpoint_carrier.rs#L3486), [3506](../../src/endpoint_carrier.rs#L3506) | receiver-type-required |
+| `line_requests` | `hold             .string_field("call")             .ok_or_else` | [3440](../../src/endpoint_carrier.rs#L3440) | receiver-type-required |
+| `line_requests` | `hold             .string_field` | [3440](../../src/endpoint_carrier.rs#L3440) | receiver-type-required |
+| `line_requests` | `internal` | [3442](../../src/endpoint_carrier.rs#L3442), [3447](../../src/endpoint_carrier.rs#L3447), [3469](../../src/endpoint_carrier.rs#L3469) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) |
+| `line_requests` | `projection             .events             .iter()             .find(&#124;e&#124; e.kind() == &EventKind::ToolCall && e.string_field("call") == Some(call))             .ok_or_else` | [3443](../../src/endpoint_carrier.rs#L3443) | receiver-type-required |
+| `line_requests` | `projection             .events             .iter()             .find` | [3443](../../src/endpoint_carrier.rs#L3443) | receiver-type-required |
+| `line_requests` | `projection             .events             .iter` | [3443](../../src/endpoint_carrier.rs#L3443) | receiver-type-required |
+| `line_requests` | `e.string_field` | [3446](../../src/endpoint_carrier.rs#L3446), [3487](../../src/endpoint_carrier.rs#L3487), [3507](../../src/endpoint_carrier.rs#L3507) | receiver-type-required |
+| `line_requests` | `Some` | [3446](../../src/endpoint_carrier.rs#L3446), [3448](../../src/endpoint_carrier.rs#L3448), [3471](../../src/endpoint_carrier.rs#L3471), [3487](../../src/endpoint_carrier.rs#L3487), [3507](../../src/endpoint_carrier.rs#L3507) | external-constructor-callback-or-unresolved |
+| `line_requests` | `hold.string_field` | [3448](../../src/endpoint_carrier.rs#L3448), [3472](../../src/endpoint_carrier.rs#L3472) | receiver-type-required |
+| `line_requests` | `hold.has_field` | [3448](../../src/endpoint_carrier.rs#L3448) | receiver-type-required |
+| `line_requests` | `serde_json::to_value(hold.raw()).map_err` | [3450](../../src/endpoint_carrier.rs#L3450) | receiver-type-required |
+| `line_requests` | `serde_json::to_value` | [3450](../../src/endpoint_carrier.rs#L3450), [3490](../../src/endpoint_carrier.rs#L3490), [3508](../../src/endpoint_carrier.rs#L3508) | external-constructor-callback-or-unresolved |
+| `line_requests` | `hold.raw` | [3450](../../src/endpoint_carrier.rs#L3450) | receiver-type-required |
+| `line_requests` | `session_id.to_owned` | [3456](../../src/endpoint_carrier.rs#L3456), [3465](../../src/endpoint_carrier.rs#L3465) | receiver-type-required |
+| `line_requests` | `tool                     .string_field("name")                     .ok_or_else(&#124;&#124; internal("tool lacks name"))?                     .to_owned` | [3467](../../src/endpoint_carrier.rs#L3467) | receiver-type-required |
+| `line_requests` | `tool                     .string_field("name")                     .ok_or_else` | [3467](../../src/endpoint_carrier.rs#L3467) | receiver-type-required |
+| `line_requests` | `tool                     .string_field` | [3467](../../src/endpoint_carrier.rs#L3467) | receiver-type-required |
+| `line_requests` | `call.to_owned` | [3471](../../src/endpoint_carrier.rs#L3471) | receiver-type-required |
+| `line_requests` | `hold.string_field("scope").map` | [3472](../../src/endpoint_carrier.rs#L3472) | receiver-type-required |
+| `line_requests` | `IJsonValue::parse(&serde_json::to_vec(&frame).map_err(internal)?).map_err` | [3476](../../src/endpoint_carrier.rs#L3476) | receiver-type-required |
+| `line_requests` | `IJsonValue::parse` | [3476](../../src/endpoint_carrier.rs#L3476) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
+| `line_requests` | `serde_json::to_vec(&frame).map_err` | [3476](../../src/endpoint_carrier.rs#L3476) | receiver-type-required |
+| `line_requests` | `serde_json::to_vec` | [3476](../../src/endpoint_carrier.rs#L3476) | external-constructor-callback-or-unresolved |
+| `line_requests` | `PendingRequest::derive(session_id, source_line, kind, hold.seq(), payload)             .map_err` | [3482](../../src/endpoint_carrier.rs#L3482) | receiver-type-required |
+| `line_requests` | `PendingRequest::derive` | [3482](../../src/endpoint_carrier.rs#L3482) | [endpoint::requests::PendingRequest::derive](../../../endpoint/src/requests.rs#L62) |
+| `line_requests` | `hold.seq` | [3482](../../src/endpoint_carrier.rs#L3482), [3485](../../src/endpoint_carrier.rs#L3485), [3505](../../src/endpoint_carrier.rs#L3505) | receiver-type-required |
+| `line_requests` | `projection.events.iter().find` | [3484](../../src/endpoint_carrier.rs#L3484), [3504](../../src/endpoint_carrier.rs#L3504) | receiver-type-required |
+| `line_requests` | `projection.events.iter` | [3484](../../src/endpoint_carrier.rs#L3484), [3504](../../src/endpoint_carrier.rs#L3504) | receiver-type-required |
+| `line_requests` | `e.seq` | [3485](../../src/endpoint_carrier.rs#L3485), [3505](../../src/endpoint_carrier.rs#L3505) | receiver-type-required |
+| `line_requests` | `serde_json::to_value(response.raw()).map_err` | [3490](../../src/endpoint_carrier.rs#L3490) | receiver-type-required |
+| `line_requests` | `response.raw` | [3490](../../src/endpoint_carrier.rs#L3490) | receiver-type-required |
+| `line_requests` | `RequestState::resolved(request, response.seq(), outcome).map_err` | [3503](../../src/endpoint_carrier.rs#L3503) | receiver-type-required |
+| `line_requests` | `RequestState::resolved` | [3503](../../src/endpoint_carrier.rs#L3503), [3512](../../src/endpoint_carrier.rs#L3512) | [endpoint::requests::RequestState::resolved](../../../endpoint/src/requests.rs#L97) |
+| `line_requests` | `response.seq` | [3503](../../src/endpoint_carrier.rs#L3503) | receiver-type-required |
+| `line_requests` | `serde_json::to_value(e.raw())                     .ok()                     .is_some_and` | [3508](../../src/endpoint_carrier.rs#L3508) | receiver-type-required |
+| `line_requests` | `serde_json::to_value(e.raw())                     .ok` | [3508](../../src/endpoint_carrier.rs#L3508) | receiver-type-required |
+| `line_requests` | `e.raw` | [3508](../../src/endpoint_carrier.rs#L3508) | receiver-type-required |
+| `line_requests` | `value["outcome"].get("aborted").is_some` | [3510](../../src/endpoint_carrier.rs#L3510) | receiver-type-required |
+| `line_requests` | `value["outcome"].get` | [3510](../../src/endpoint_carrier.rs#L3510) | receiver-type-required |
+| `line_requests` | `RequestState::resolved(                 request,                 aborted.seq(),                 endpoint::ResolutionOutcome::Cancelled,             )             .map_err` | [3512](../../src/endpoint_carrier.rs#L3512) | receiver-type-required |
+| `line_requests` | `aborted.seq` | [3514](../../src/endpoint_carrier.rs#L3514) | receiver-type-required |
+| `line_requests` | `requests.push` | [3524](../../src/endpoint_carrier.rs#L3524) | receiver-type-required |
+| `line_requests` | `Ok` | [3526](../../src/endpoint_carrier.rs#L3526) | external-constructor-callback-or-unresolved |
+| `session_requests_mode` | `Vec::new` | [3537](../../src/endpoint_carrier.rs#L3537) | external-constructor-callback-or-unresolved |
+| `session_requests_mode` | `HashSet::new` | [3539](../../src/endpoint_carrier.rs#L3539) | external-constructor-callback-or-unresolved |
+| `session_requests_mode` | `pending.pop` | [3540](../../src/endpoint_carrier.rs#L3540) | receiver-type-required |
+| `session_requests_mode` | `visited.insert` | [3541](../../src/endpoint_carrier.rs#L3541) | receiver-type-required |
+| `session_requests_mode` | `line.clone` | [3541](../../src/endpoint_carrier.rs#L3541) | receiver-type-required |
+| `session_requests_mode` | `(line != "main.jsonl").then_some` | [3544](../../src/endpoint_carrier.rs#L3544) | receiver-type-required |
+| `session_requests_mode` | `line.as_str` | [3544](../../src/endpoint_carrier.rs#L3544) | receiver-type-required |
+| `session_requests_mode` | `semantic_line_projection_mode` | [3545](../../src/endpoint_carrier.rs#L3545) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_mode](../../src/endpoint_carrier.rs#L3384) |
+| `session_requests_mode` | `states.extend` | [3546](../../src/endpoint_carrier.rs#L3546) | receiver-type-required |
+| `session_requests_mode` | `line_requests(session, source, &projection)?                 .into_iter()                 .map` | [3547](../../src/endpoint_carrier.rs#L3547) | receiver-type-required |
+| `session_requests_mode` | `line_requests(session, source, &projection)?                 .into_iter` | [3547](../../src/endpoint_carrier.rs#L3547) | receiver-type-required |
+| `session_requests_mode` | `line_requests` | [3547](../../src/endpoint_carrier.rs#L3547) | [tekes-supervisor::endpoint_carrier::line_requests](../../src/endpoint_carrier.rs#L3429) |
+| `session_requests_mode` | `projection             .events             .iter()             .filter` | [3551](../../src/endpoint_carrier.rs#L3551) | receiver-type-required |
+| `session_requests_mode` | `projection             .events             .iter` | [3551](../../src/endpoint_carrier.rs#L3551) | receiver-type-required |
+| `session_requests_mode` | `e.kind` | [3554](../../src/endpoint_carrier.rs#L3554) | receiver-type-required |
+| `session_requests_mode` | `spawn                 .string_field("child")                 .ok_or_else` | [3556](../../src/endpoint_carrier.rs#L3556) | receiver-type-required |
+| `session_requests_mode` | `spawn                 .string_field` | [3556](../../src/endpoint_carrier.rs#L3556) | receiver-type-required |
+| `session_requests_mode` | `internal` | [3558](../../src/endpoint_carrier.rs#L3558), [3561](../../src/endpoint_carrier.rs#L3561) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) |
+| `session_requests_mode` | `child                 .strip_suffix(".jsonl")                 .ok_or_else` | [3559](../../src/endpoint_carrier.rs#L3559) | receiver-type-required |
+| `session_requests_mode` | `child                 .strip_suffix` | [3559](../../src/endpoint_carrier.rs#L3559) | receiver-type-required |
+| `session_requests_mode` | `endpoint::validate_session_id(id).map_err` | [3562](../../src/endpoint_carrier.rs#L3562) | receiver-type-required |
+| `session_requests_mode` | `endpoint::validate_session_id` | [3562](../../src/endpoint_carrier.rs#L3562) | [endpoint::types::validate_session_id](../../../endpoint/src/types.rs#L130) |
+| `session_requests_mode` | `folder.join(child).exists` | [3563](../../src/endpoint_carrier.rs#L3563) | receiver-type-required |
+| `session_requests_mode` | `folder.join` | [3563](../../src/endpoint_carrier.rs#L3563) | receiver-type-required |
+| `session_requests_mode` | `pending.push` | [3564](../../src/endpoint_carrier.rs#L3564) | receiver-type-required |
+| `session_requests_mode` | `child.to_owned` | [3564](../../src/endpoint_carrier.rs#L3564) | receiver-type-required |
+| `session_requests_mode` | `states.sort_by_key` | [3568](../../src/endpoint_carrier.rs#L3568) | receiver-type-required |
+| `session_requests_mode` | `Ok` | [3569](../../src/endpoint_carrier.rs#L3569) | external-constructor-callback-or-unresolved |
+| `pending_session_requests_mode` | `Ok` | [3578](../../src/endpoint_carrier.rs#L3578) | external-constructor-callback-or-unresolved |
+| `pending_session_requests_mode` | `session_requests_mode(folder, session, tolerant)?         .into_iter()         .filter(&#124;state&#124; state.resolution.is_none())         .map(&#124;state&#124; state.request)         .collect` | [3578](../../src/endpoint_carrier.rs#L3578) | receiver-type-required |
+| `pending_session_requests_mode` | `session_requests_mode(folder, session, tolerant)?         .into_iter()         .filter(&#124;state&#124; state.resolution.is_none())         .map` | [3578](../../src/endpoint_carrier.rs#L3578) | receiver-type-required |
+| `pending_session_requests_mode` | `session_requests_mode(folder, session, tolerant)?         .into_iter()         .filter` | [3578](../../src/endpoint_carrier.rs#L3578) | receiver-type-required |
+| `pending_session_requests_mode` | `session_requests_mode(folder, session, tolerant)?         .into_iter` | [3578](../../src/endpoint_carrier.rs#L3578) | receiver-type-required |
+| `pending_session_requests_mode` | `session_requests_mode` | [3578](../../src/endpoint_carrier.rs#L3578) | [tekes-supervisor::endpoint_carrier::session_requests_mode](../../src/endpoint_carrier.rs#L3532) |
+| `pending_session_requests_mode` | `state.resolution.is_none` | [3580](../../src/endpoint_carrier.rs#L3580) | receiver-type-required |
+| `actionable_projection` | `actionable_projection_mode` | [3592](../../src/endpoint_carrier.rs#L3592) | [tekes-supervisor::endpoint_carrier::actionable_projection_mode](../../src/endpoint_carrier.rs#L3595) |
+| `actionable_projection_mode` | `source_line.unwrap_or` | [3601](../../src/endpoint_carrier.rs#L3601) | receiver-type-required |
+| `actionable_projection_mode` | `semantic_line_projection_mode` | [3602](../../src/endpoint_carrier.rs#L3602), [3639](../../src/endpoint_carrier.rs#L3639) | [tekes-supervisor::endpoint_carrier::semantic_line_projection_mode](../../src/endpoint_carrier.rs#L3384) |
+| `actionable_projection_mode` | `projection.clone` | [3603](../../src/endpoint_carrier.rs#L3603) | receiver-type-required |
+| `actionable_projection_mode` | `line.to_owned` | [3604](../../src/endpoint_carrier.rs#L3604) | receiver-type-required |
+| `actionable_projection_mode` | `HashSet::new` | [3605](../../src/endpoint_carrier.rs#L3605) | external-constructor-callback-or-unresolved |
+| `actionable_projection_mode` | `visited.insert` | [3608](../../src/endpoint_carrier.rs#L3608) | receiver-type-required |
+| `actionable_projection_mode` | `current_line.clone` | [3608](../../src/endpoint_carrier.rs#L3608) | receiver-type-required |
+| `actionable_projection_mode` | `Err` | [3609](../../src/endpoint_carrier.rs#L3609), [3623](../../src/endpoint_carrier.rs#L3623), [3649](../../src/endpoint_carrier.rs#L3649) | external-constructor-callback-or-unresolved |
+| `actionable_projection_mode` | `internal` | [3609](../../src/endpoint_carrier.rs#L3609), [3614](../../src/endpoint_carrier.rs#L3614), [3623](../../src/endpoint_carrier.rs#L3623), [3632](../../src/endpoint_carrier.rs#L3632), [3635](../../src/endpoint_carrier.rs#L3635), [3638](../../src/endpoint_carrier.rs#L3638), [3644](../../src/endpoint_carrier.rs#L3644), [3649](../../src/endpoint_carrier.rs#L3649) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) |
+| `actionable_projection_mode` | `current             .events             .first()             .ok_or_else` | [3611](../../src/endpoint_carrier.rs#L3611) | receiver-type-required |
+| `actionable_projection_mode` | `current             .events             .first` | [3611](../../src/endpoint_carrier.rs#L3611) | receiver-type-required |
+| `actionable_projection_mode` | `current_line                 .strip_suffix(".jsonl")                 .expect` | [3618](../../src/endpoint_carrier.rs#L3618) | receiver-type-required |
+| `actionable_projection_mode` | `current_line                 .strip_suffix` | [3618](../../src/endpoint_carrier.rs#L3618) | receiver-type-required |
+| `actionable_projection_mode` | `genesis.string_field` | [3622](../../src/endpoint_carrier.rs#L3622) | receiver-type-required |
+| `actionable_projection_mode` | `Some` | [3622](../../src/endpoint_carrier.rs#L3622), [3646](../../src/endpoint_carrier.rs#L3646), [3647](../../src/endpoint_carrier.rs#L3647) | external-constructor-callback-or-unresolved |
+| `actionable_projection_mode` | `serde_json::to_value(genesis.raw()).map_err` | [3628](../../src/endpoint_carrier.rs#L3628) | receiver-type-required |
+| `actionable_projection_mode` | `serde_json::to_value` | [3628](../../src/endpoint_carrier.rs#L3628) | external-constructor-callback-or-unresolved |
+| `actionable_projection_mode` | `genesis.raw` | [3628](../../src/endpoint_carrier.rs#L3628) | receiver-type-required |
+| `actionable_projection_mode` | `parent["file"]             .as_str()             .ok_or_else` | [3630](../../src/endpoint_carrier.rs#L3630) | receiver-type-required |
+| `actionable_projection_mode` | `parent["file"]             .as_str` | [3630](../../src/endpoint_carrier.rs#L3630) | receiver-type-required |
+| `actionable_projection_mode` | `parent["seq"]             .as_u64()             .ok_or_else` | [3633](../../src/endpoint_carrier.rs#L3633) | receiver-type-required |
+| `actionable_projection_mode` | `parent["seq"]             .as_u64` | [3633](../../src/endpoint_carrier.rs#L3633) | receiver-type-required |
+| `actionable_projection_mode` | `parent["spawn_id"]             .as_str()             .ok_or_else` | [3636](../../src/endpoint_carrier.rs#L3636) | receiver-type-required |
+| `actionable_projection_mode` | `parent["spawn_id"]             .as_str` | [3636](../../src/endpoint_carrier.rs#L3636) | receiver-type-required |
+| `actionable_projection_mode` | `parent_projection             .events             .iter()             .find(&#124;e&#124; e.seq() == parent_seq)             .ok_or_else` | [3640](../../src/endpoint_carrier.rs#L3640) | receiver-type-required |
+| `actionable_projection_mode` | `parent_projection             .events             .iter()             .find` | [3640](../../src/endpoint_carrier.rs#L3640) | receiver-type-required |
+| `actionable_projection_mode` | `parent_projection             .events             .iter` | [3640](../../src/endpoint_carrier.rs#L3640) | receiver-type-required |
+| `actionable_projection_mode` | `e.seq` | [3643](../../src/endpoint_carrier.rs#L3643) | receiver-type-required |
+| `actionable_projection_mode` | `spawn.kind` | [3645](../../src/endpoint_carrier.rs#L3645) | receiver-type-required |
+| `actionable_projection_mode` | `spawn.string_field` | [3646](../../src/endpoint_carrier.rs#L3646), [3647](../../src/endpoint_carrier.rs#L3647) | receiver-type-required |
+| `actionable_projection_mode` | `current_line.as_str` | [3646](../../src/endpoint_carrier.rs#L3646) | receiver-type-required |
+| `actionable_projection_mode` | `parent_line.to_owned` | [3652](../../src/endpoint_carrier.rs#L3652) | receiver-type-required |
+| `actionable_projection_mode` | `Ok` | [3655](../../src/endpoint_carrier.rs#L3655) | external-constructor-callback-or-unresolved |
+| `validate_request_binding` | `events         .iter()         .find(&#124;event&#124; event.seq() == causal_seq && event.kind() == &EventKind::ApprovalRequest)         .ok_or_else` | [3664](../../src/endpoint_carrier.rs#L3664) | receiver-type-required |
+| `validate_request_binding` | `events         .iter()         .find` | [3664](../../src/endpoint_carrier.rs#L3664) | receiver-type-required |
+| `validate_request_binding` | `events         .iter` | [3664](../../src/endpoint_carrier.rs#L3664) | receiver-type-required |
+| `validate_request_binding` | `event.seq` | [3666](../../src/endpoint_carrier.rs#L3666) | receiver-type-required |
+| `validate_request_binding` | `event.kind` | [3666](../../src/endpoint_carrier.rs#L3666) | receiver-type-required |
+| `validate_request_binding` | `HostFailure::Internal` | [3667](../../src/endpoint_carrier.rs#L3667), [3670](../../src/endpoint_carrier.rs#L3670), [3680](../../src/endpoint_carrier.rs#L3680), [3684](../../src/endpoint_carrier.rs#L3684) | external-constructor-callback-or-unresolved |
+| `validate_request_binding` | `"ledger lacks the causal approval hold".to_owned` | [3667](../../src/endpoint_carrier.rs#L3667) | receiver-type-required |
+| `validate_request_binding` | `event         .string_field("call")         .ok_or_else` | [3668](../../src/endpoint_carrier.rs#L3668) | receiver-type-required |
+| `validate_request_binding` | `event         .string_field` | [3668](../../src/endpoint_carrier.rs#L3668) | receiver-type-required |
+| `validate_request_binding` | `"causal approval hold lacks its call".to_owned` | [3670](../../src/endpoint_carrier.rs#L3670) | receiver-type-required |
+| `validate_request_binding` | `serde_json::from_slice(&payload.canonical_bytes().map_err(internal)?).map_err` | [3672](../../src/endpoint_carrier.rs#L3672) | receiver-type-required |
+| `validate_request_binding` | `serde_json::from_slice` | [3672](../../src/endpoint_carrier.rs#L3672) | external-constructor-callback-or-unresolved |
+| `validate_request_binding` | `payload.canonical_bytes().map_err` | [3672](../../src/endpoint_carrier.rs#L3672) | receiver-type-required |
+| `validate_request_binding` | `payload.canonical_bytes` | [3672](../../src/endpoint_carrier.rs#L3672) | receiver-type-required |
+| `validate_request_binding` | `event.string_field` | [3675](../../src/endpoint_carrier.rs#L3675) | receiver-type-required |
+| `validate_request_binding` | `Some` | [3675](../../src/endpoint_carrier.rs#L3675), [3678](../../src/endpoint_carrier.rs#L3678), [3687](../../src/endpoint_carrier.rs#L3687) | external-constructor-callback-or-unresolved |
+| `validate_request_binding` | `event.has_field` | [3675](../../src/endpoint_carrier.rs#L3675) | receiver-type-required |
+| `validate_request_binding` | `payload.get("callId").and_then` | [3678](../../src/endpoint_carrier.rs#L3678) | receiver-type-required |
+| `validate_request_binding` | `payload.get` | [3678](../../src/endpoint_carrier.rs#L3678) | receiver-type-required |
+| `validate_request_binding` | `Err` | [3680](../../src/endpoint_carrier.rs#L3680), [3684](../../src/endpoint_carrier.rs#L3684) | external-constructor-callback-or-unresolved |
+| `validate_request_binding` | `"approval request disagrees with its semantic hold".to_owned` | [3681](../../src/endpoint_carrier.rs#L3681) | receiver-type-required |
+| `validate_request_binding` | `"question request disagrees with its semantic hold".to_owned` | [3685](../../src/endpoint_carrier.rs#L3685) | receiver-type-required |
+| `validate_request_binding` | `Ok` | [3687](../../src/endpoint_carrier.rs#L3687), [3688](../../src/endpoint_carrier.rs#L3688) | external-constructor-callback-or-unresolved |
+| `validate_request_binding` | `call.to_owned` | [3687](../../src/endpoint_carrier.rs#L3687) | receiver-type-required |
+| `unresolved_hold_turn` | `events         .iter()         .rev()         .find(&#124;event&#124; {             event.kind() == &EventKind::ApprovalRequest && event.string_field("call") == Some(call)         })         .ok_or_else` | [3693](../../src/endpoint_carrier.rs#L3693) | receiver-type-required |
+| `unresolved_hold_turn` | `events         .iter()         .rev()         .find` | [3693](../../src/endpoint_carrier.rs#L3693) | receiver-type-required |
+| `unresolved_hold_turn` | `events         .iter()         .rev` | [3693](../../src/endpoint_carrier.rs#L3693) | receiver-type-required |
+| `unresolved_hold_turn` | `events         .iter` | [3693](../../src/endpoint_carrier.rs#L3693) | receiver-type-required |
+| `unresolved_hold_turn` | `event.kind` | [3697](../../src/endpoint_carrier.rs#L3697) | receiver-type-required |
+| `unresolved_hold_turn` | `event.string_field` | [3697](../../src/endpoint_carrier.rs#L3697), [3706](../../src/endpoint_carrier.rs#L3706) | receiver-type-required |
+| `unresolved_hold_turn` | `Some` | [3697](../../src/endpoint_carrier.rs#L3697), [3706](../../src/endpoint_carrier.rs#L3706) | external-constructor-callback-or-unresolved |
+| `unresolved_hold_turn` | `StoreError::Corruption` | [3699](../../src/endpoint_carrier.rs#L3699), [3708](../../src/endpoint_carrier.rs#L3708), [3714](../../src/endpoint_carrier.rs#L3714) | external-constructor-callback-or-unresolved |
+| `unresolved_hold_turn` | `"respond hold is missing".to_owned` | [3699](../../src/endpoint_carrier.rs#L3699) | receiver-type-required |
+| `unresolved_hold_turn` | `events.iter().any` | [3700](../../src/endpoint_carrier.rs#L3700) | receiver-type-required |
+| `unresolved_hold_turn` | `events.iter` | [3700](../../src/endpoint_carrier.rs#L3700) | receiver-type-required |
+| `unresolved_hold_turn` | `event.seq` | [3701](../../src/endpoint_carrier.rs#L3701) | receiver-type-required |
+| `unresolved_hold_turn` | `request.seq` | [3701](../../src/endpoint_carrier.rs#L3701) | receiver-type-required |
+| `unresolved_hold_turn` | `Err` | [3708](../../src/endpoint_carrier.rs#L3708) | external-constructor-callback-or-unresolved |
+| `unresolved_hold_turn` | `"respond hold is already resolved".to_owned` | [3709](../../src/endpoint_carrier.rs#L3709) | receiver-type-required |
+| `unresolved_hold_turn` | `request         .turn()         .ok_or_else` | [3712](../../src/endpoint_carrier.rs#L3712) | receiver-type-required |
+| `unresolved_hold_turn` | `request         .turn` | [3712](../../src/endpoint_carrier.rs#L3712) | receiver-type-required |
+| `unresolved_hold_turn` | `"respond hold has no turn".to_owned` | [3714](../../src/endpoint_carrier.rs#L3714) | receiver-type-required |
+| `payload_session_id` | `serde_json::from_slice::<Value>(&payload.canonical_bytes().ok()?)         .ok()?         .get("sessionId")?         .as_str()         .map` | [3718](../../src/endpoint_carrier.rs#L3718) | receiver-type-required |
+| `payload_session_id` | `serde_json::from_slice::<Value>(&payload.canonical_bytes().ok()?)         .ok()?         .get("sessionId")?         .as_str` | [3718](../../src/endpoint_carrier.rs#L3718) | receiver-type-required |
+| `payload_session_id` | `serde_json::from_slice::<Value>(&payload.canonical_bytes().ok()?)         .ok()?         .get` | [3718](../../src/endpoint_carrier.rs#L3718) | receiver-type-required |
+| `payload_session_id` | `serde_json::from_slice::<Value>(&payload.canonical_bytes().ok()?)         .ok` | [3718](../../src/endpoint_carrier.rs#L3718) | receiver-type-required |
+| `payload_session_id` | `serde_json::from_slice::<Value>` | [3718](../../src/endpoint_carrier.rs#L3718) | external-constructor-callback-or-unresolved |
+| `payload_session_id` | `payload.canonical_bytes().ok` | [3718](../../src/endpoint_carrier.rs#L3718) | receiver-type-required |
+| `payload_session_id` | `payload.canonical_bytes` | [3718](../../src/endpoint_carrier.rs#L3718) | receiver-type-required |
+| `result_session_id` | `serde_json::from_slice::<Value>(&value.canonical_bytes().ok()?)         .ok()?         .get("sessionId")?         .as_str()         .map` | [3726](../../src/endpoint_carrier.rs#L3726) | receiver-type-required |
+| `result_session_id` | `serde_json::from_slice::<Value>(&value.canonical_bytes().ok()?)         .ok()?         .get("sessionId")?         .as_str` | [3726](../../src/endpoint_carrier.rs#L3726) | receiver-type-required |
+| `result_session_id` | `serde_json::from_slice::<Value>(&value.canonical_bytes().ok()?)         .ok()?         .get` | [3726](../../src/endpoint_carrier.rs#L3726) | receiver-type-required |
+| `result_session_id` | `serde_json::from_slice::<Value>(&value.canonical_bytes().ok()?)         .ok` | [3726](../../src/endpoint_carrier.rs#L3726) | receiver-type-required |
+| `result_session_id` | `serde_json::from_slice::<Value>` | [3726](../../src/endpoint_carrier.rs#L3726) | external-constructor-callback-or-unresolved |
+| `result_session_id` | `value.canonical_bytes().ok` | [3726](../../src/endpoint_carrier.rs#L3726) | receiver-type-required |
+| `result_session_id` | `value.canonical_bytes` | [3726](../../src/endpoint_carrier.rs#L3726) | receiver-type-required |
+| `route_failure` | `HostFailure::Internal` | [3734](../../src/endpoint_carrier.rs#L3734) | external-constructor-callback-or-unresolved |
+| `public_question` | `invocation["question"]         .as_str()         .ok_or_else` | [3746](../../src/endpoint_carrier.rs#L3746) | receiver-type-required |
+| `public_question` | `invocation["question"]         .as_str` | [3746](../../src/endpoint_carrier.rs#L3746) | receiver-type-required |
+| `public_question` | `internal` | [3748](../../src/endpoint_carrier.rs#L3748) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) |
+| `public_question` | `invocation["options"]         .as_array()         .map(&#124;options&#124; {             options                 .iter()                 .filter_map(Value::as_str)                 .map(&#124;label&#124; json!({ "label": label }))                 .collect::<Vec<_>>()         })         .unwrap_or_default` | [3749](../../src/endpoint_carrier.rs#L3749) | receiver-type-required |
+| `public_question` | `invocation["options"]         .as_array()         .map` | [3749](../../src/endpoint_carrier.rs#L3749) | receiver-type-required |
+| `public_question` | `invocation["options"]         .as_array` | [3749](../../src/endpoint_carrier.rs#L3749) | receiver-type-required |
+| `public_question` | `options                 .iter()                 .filter_map(Value::as_str)                 .map(&#124;label&#124; json!({ "label": label }))                 .collect::<Vec<_>>` | [3752](../../src/endpoint_carrier.rs#L3752) | receiver-type-required |
+| `public_question` | `options                 .iter()                 .filter_map(Value::as_str)                 .map` | [3752](../../src/endpoint_carrier.rs#L3752) | receiver-type-required |
+| `public_question` | `options                 .iter()                 .filter_map` | [3752](../../src/endpoint_carrier.rs#L3752) | receiver-type-required |
+| `public_question` | `options                 .iter` | [3752](../../src/endpoint_carrier.rs#L3752) | receiver-type-required |
+| `public_question` | `IJsonValue::parse(&serde_json::to_vec(&row).map_err(internal)?).map_err` | [3766](../../src/endpoint_carrier.rs#L3766) | receiver-type-required |
+| `public_question` | `IJsonValue::parse` | [3766](../../src/endpoint_carrier.rs#L3766) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
+| `public_question` | `serde_json::to_vec(&row).map_err` | [3766](../../src/endpoint_carrier.rs#L3766) | receiver-type-required |
+| `public_question` | `serde_json::to_vec` | [3766](../../src/endpoint_carrier.rs#L3766) | external-constructor-callback-or-unresolved |
+| `internal` | `HostFailure::Internal` | [3770](../../src/endpoint_carrier.rs#L3770) | external-constructor-callback-or-unresolved |
+| `internal` | `error.to_string` | [3770](../../src/endpoint_carrier.rs#L3770) | receiver-type-required |
+| `carrier_failure` | `HostFailure::Quarantined` | [3779](../../src/endpoint_carrier.rs#L3779) | external-constructor-callback-or-unresolved |
+| `carrier_failure` | `internal` | [3780](../../src/endpoint_carrier.rs#L3780) | [tekes-supervisor::endpoint_carrier::internal](../../src/endpoint_carrier.rs#L3769) |
+| `internal_carrier` | `ProductionCarrierError::Lifecycle` | [3785](../../src/endpoint_carrier.rs#L3785) | external-constructor-callback-or-unresolved |
+| `internal_carrier` | `error.to_string` | [3785](../../src/endpoint_carrier.rs#L3785) | receiver-type-required |
+| `poisoned` | `ProductionCarrierError::Lifecycle` | [3789](../../src/endpoint_carrier.rs#L3789) | external-constructor-callback-or-unresolved |
+| `poisoned` | `"carrier generation mutex poisoned".to_owned` | [3789](../../src/endpoint_carrier.rs#L3789) | receiver-type-required |
+| `system_timestamp` | `SystemTime::now()         .duration_since(UNIX_EPOCH)         .map_err` | [3793](../../src/endpoint_carrier.rs#L3793) | receiver-type-required |
+| `system_timestamp` | `SystemTime::now()         .duration_since` | [3793](../../src/endpoint_carrier.rs#L3793) | receiver-type-required |
+| `system_timestamp` | `SystemTime::now` | [3793](../../src/endpoint_carrier.rs#L3793) | external-constructor-callback-or-unresolved |
+| `system_timestamp` | `now.as_secs` | [3796](../../src/endpoint_carrier.rs#L3796) | receiver-type-required |
+| `system_timestamp` | `now.subsec_millis` | [3797](../../src/endpoint_carrier.rs#L3797) | receiver-type-required |
+| `system_timestamp` | `i64::try_from(seconds / 86_400).map_err` | [3802](../../src/endpoint_carrier.rs#L3802) | receiver-type-required |
+| `system_timestamp` | `i64::try_from` | [3802](../../src/endpoint_carrier.rs#L3802) | external-constructor-callback-or-unresolved |
+| `system_timestamp` | `i64::from` | [3814](../../src/endpoint_carrier.rs#L3814) | external-constructor-callback-or-unresolved |
+| `system_timestamp` | `Ok` | [3815](../../src/endpoint_carrier.rs#L3815) | external-constructor-callback-or-unresolved |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `request.clone` | [3877](../../src/endpoint_carrier.rs#L3877) | receiver-type-required |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `Vec::new` | [3887](../../src/endpoint_carrier.rs#L3887) | external-constructor-callback-or-unresolved |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `bytes.extend` | [3889](../../src/endpoint_carrier.rs#L3889) | receiver-type-required |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `serde_json_canonicalizer::to_vec(&event).expect` | [3889](../../src/endpoint_carrier.rs#L3889) | receiver-type-required |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `serde_json_canonicalizer::to_vec` | [3889](../../src/endpoint_carrier.rs#L3889) | external-constructor-callback-or-unresolved |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `bytes.push` | [3890](../../src/endpoint_carrier.rs#L3890) | receiver-type-required |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `schema::validate_ledger(&bytes, schema::READER_VERSION).expect` | [3892](../../src/endpoint_carrier.rs#L3892) | receiver-type-required |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `schema::validate_ledger` | [3892](../../src/endpoint_carrier.rs#L3892) | [schema::fold::validate_ledger](../../../schema/src/fold.rs#L1101) |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `ledger` | [3894](../../src/endpoint_carrier.rs#L3894), [3903](../../src/endpoint_carrier.rs#L3903) | external-constructor-callback-or-unresolved |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `line_requests(thread, None, &cancelled).expect` | [3897](../../src/endpoint_carrier.rs#L3897) | receiver-type-required |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `line_requests` | [3897](../../src/endpoint_carrier.rs#L3897), [3906](../../src/endpoint_carrier.rs#L3906) | external-constructor-callback-or-unresolved |
+| `question_denial_projects_as_cancelled_and_answer_as_answered` | `line_requests(thread, None, &answered).expect` | [3906](../../src/endpoint_carrier.rs#L3906) | receiver-type-required |
+| `blank_thread` | `ThreadStore::open(root).expect` | [3925](../../src/endpoint_carrier.rs#L3925) | receiver-type-required |
+| `blank_thread` | `ThreadStore::open` | [3925](../../src/endpoint_carrier.rs#L3925) | external-constructor-callback-or-unresolved |
+| `blank_thread` | `root.join("threads").join` | [3926](../../src/endpoint_carrier.rs#L3926) | receiver-type-required |
+| `blank_thread` | `root.join` | [3926](../../src/endpoint_carrier.rs#L3926) | receiver-type-required |
+| `blank_thread` | `fs::create_dir_all(folder.join("assets")).expect` | [3927](../../src/endpoint_carrier.rs#L3927) | receiver-type-required |
+| `blank_thread` | `fs::create_dir_all` | [3927](../../src/endpoint_carrier.rs#L3927) | external-constructor-callback-or-unresolved |
+| `blank_thread` | `folder.join` | [3927](../../src/endpoint_carrier.rs#L3927), [3928](../../src/endpoint_carrier.rs#L3928) | receiver-type-required |
+| `blank_thread` | `fs::write(folder.join("main.jsonl"), genesis + "\n").expect` | [3928](../../src/endpoint_carrier.rs#L3928) | receiver-type-required |
+| `blank_thread` | `fs::write` | [3928](../../src/endpoint_carrier.rs#L3928) | external-constructor-callback-or-unresolved |
+| `registered` | `streams.inner.generations.lock().expect` | [3936](../../src/endpoint_carrier.rs#L3936) | receiver-type-required |
+| `registered` | `streams.inner.generations.lock` | [3936](../../src/endpoint_carrier.rs#L3936) | receiver-type-required |
+| `registered` | `BTreeSet::new` | [3938](../../src/endpoint_carrier.rs#L3938) | external-constructor-callback-or-unresolved |
+| `registered` | `generation.handle.baselines().expect` | [3940](../../src/endpoint_carrier.rs#L3940) | receiver-type-required |
+| `registered` | `generation.handle.baselines` | [3940](../../src/endpoint_carrier.rs#L3940) | receiver-type-required |
+| `registered` | `all.insert` | [3941](../../src/endpoint_carrier.rs#L3941) | receiver-type-required |
+| `registered` | `all.len` | [3944](../../src/endpoint_carrier.rs#L3944) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `tempfile::tempdir().expect` | [3953](../../src/endpoint_carrier.rs#L3953) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `tempfile::tempdir` | [3953](../../src/endpoint_carrier.rs#L3953) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `id` | [3954](../../src/endpoint_carrier.rs#L3954) | [tekes-supervisor::endpoint_carrier::lazy_registration_tests::id](../../src/endpoint_carrier.rs#L3931) |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `blank_thread` | [3956](../../src/endpoint_carrier.rs#L3956) | [tekes-supervisor::endpoint_carrier::lazy_registration_tests::blank_thread](../../src/endpoint_carrier.rs#L3921) |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `root.path` | [3956](../../src/endpoint_carrier.rs#L3956), [3958](../../src/endpoint_carrier.rs#L3958) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `ProductionCarrierStreams::new` | [3958](../../src/endpoint_carrier.rs#L3958) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams.open_legacy_mux().expect` | [3959](../../src/endpoint_carrier.rs#L3959) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams.open_legacy_mux` | [3959](../../src/endpoint_carrier.rs#L3959) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams             .attach_everywhere(&live)             .expect` | [3960](../../src/endpoint_carrier.rs#L3960) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams             .attach_everywhere` | [3960](../../src/endpoint_carrier.rs#L3960) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::sync::atomic::AtomicUsize::new` | [3964](../../src/endpoint_carrier.rs#L3964) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::thread::scope` | [3965](../../src/endpoint_carrier.rs#L3965), [3992](../../src/endpoint_carrier.rs#L3992) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `scope.spawn` | [3968](../../src/endpoint_carrier.rs#L3968), [3994](../../src/endpoint_carrier.rs#L3994) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `arrived.fetch_add` | [3970](../../src/endpoint_carrier.rs#L3970) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::time::Instant::now` | [3972](../../src/endpoint_carrier.rs#L3972), [3997](../../src/endpoint_carrier.rs#L3997), [4007](../../src/endpoint_carrier.rs#L4007) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::time::Duration::from_secs` | [3972](../../src/endpoint_carrier.rs#L3972), [3997](../../src/endpoint_carrier.rs#L3997), [4007](../../src/endpoint_carrier.rs#L4007) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `arrived.load` | [3973](../../src/endpoint_carrier.rs#L3973) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::thread::sleep` | [3978](../../src/endpoint_carrier.rs#L3978), [4000](../../src/endpoint_carrier.rs#L4000), [4013](../../src/endpoint_carrier.rs#L4013) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `std::time::Duration::from_millis` | [3978](../../src/endpoint_carrier.rs#L3978), [4000](../../src/endpoint_carrier.rs#L4000), [4013](../../src/endpoint_carrier.rs#L4013) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams                         .attach_everywhere_with(session, Some(&rendezvous))                         .expect` | [3981](../../src/endpoint_carrier.rs#L3981) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams                         .attach_everywhere_with` | [3981](../../src/endpoint_carrier.rs#L3981) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `Some` | [3982](../../src/endpoint_carrier.rs#L3982), [4004](../../src/endpoint_carrier.rs#L4004) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `AtomicBool::new` | [3990](../../src/endpoint_carrier.rs#L3990), [3991](../../src/endpoint_carrier.rs#L3991) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `holding.store` | [3996](../../src/endpoint_carrier.rs#L3996) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `release.load` | [3998](../../src/endpoint_carrier.rs#L3998) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams_ref                     .attach_everywhere_with(c_ref, Some(&hold))                     .expect` | [4003](../../src/endpoint_carrier.rs#L4003) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams_ref                     .attach_everywhere_with` | [4003](../../src/endpoint_carrier.rs#L4003) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `holding.load` | [4008](../../src/endpoint_carrier.rs#L4008) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams                 .publish_session_frame(                     &live,                     endpoint::MuxFrame::Queue {                         session_id: live.clone(),                         items: Vec::new(),                     },                 )                 .expect` | [4015](../../src/endpoint_carrier.rs#L4015) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `streams                 .publish_session_frame` | [4015](../../src/endpoint_carrier.rs#L4015) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `live.clone` | [4019](../../src/endpoint_carrier.rs#L4019) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `Vec::new` | [4020](../../src/endpoint_carrier.rs#L4020) | external-constructor-callback-or-unresolved |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `release.store` | [4024](../../src/endpoint_carrier.rs#L4024) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `slow.join().expect` | [4025](../../src/endpoint_carrier.rs#L4025) | receiver-type-required |
+| `first_touches_load_in_parallel_and_do_not_hold_up_live_frames` | `slow.join` | [4025](../../src/endpoint_carrier.rs#L4025) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `tempfile::tempdir().expect` | [4034](../../src/endpoint_carrier.rs#L4034) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `tempfile::tempdir` | [4034](../../src/endpoint_carrier.rs#L4034) | external-constructor-callback-or-unresolved |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `(10..70).map(id).collect::<Vec<_>>` | [4035](../../src/endpoint_carrier.rs#L4035) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `(10..70).map` | [4035](../../src/endpoint_carrier.rs#L4035) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `blank_thread` | [4037](../../src/endpoint_carrier.rs#L4037) | [tekes-supervisor::endpoint_carrier::lazy_registration_tests::blank_thread](../../src/endpoint_carrier.rs#L3921) |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `root.path` | [4037](../../src/endpoint_carrier.rs#L4037), [4039](../../src/endpoint_carrier.rs#L4039), [4044](../../src/endpoint_carrier.rs#L4044) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `ProductionCarrierStreams::new` | [4039](../../src/endpoint_carrier.rs#L4039) | external-constructor-callback-or-unresolved |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams.open_legacy_mux().expect` | [4040](../../src/endpoint_carrier.rs#L4040) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams.open_legacy_mux` | [4040](../../src/endpoint_carrier.rs#L4040) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams.claim_journal(open).expect` | [4042](../../src/endpoint_carrier.rs#L4042) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams.claim_journal` | [4042](../../src/endpoint_carrier.rs#L4042) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `root.path()                 .join("threads")                 .join(session)                 .join` | [4044](../../src/endpoint_carrier.rs#L4044) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `root.path()                 .join("threads")                 .join` | [4044](../../src/endpoint_carrier.rs#L4044) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `root.path()                 .join` | [4044](../../src/endpoint_carrier.rs#L4044) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams             .refresh_all_context_projections()             .expect` | [4050](../../src/endpoint_carrier.rs#L4050) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `streams             .refresh_all_context_projections` | [4050](../../src/endpoint_carrier.rs#L4050) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `std::time::Instant::now` | [4059](../../src/endpoint_carrier.rs#L4059) | external-constructor-callback-or-unresolved |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `std::time::Duration::from_secs` | [4059](../../src/endpoint_carrier.rs#L4059) | external-constructor-callback-or-unresolved |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `sessions.iter().all` | [4060](../../src/endpoint_carrier.rs#L4060) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `sessions.iter` | [4060](../../src/endpoint_carrier.rs#L4060) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `projection(session).exists` | [4060](../../src/endpoint_carrier.rs#L4060) | receiver-type-required |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `projection` | [4060](../../src/endpoint_carrier.rs#L4060) | external-constructor-callback-or-unresolved |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `std::thread::sleep` | [4065](../../src/endpoint_carrier.rs#L4065) | external-constructor-callback-or-unresolved |
+| `a_context_refresh_serves_the_open_thread_first_and_registers_no_idle_session` | `std::time::Duration::from_millis` | [4065](../../src/endpoint_carrier.rs#L4065) | external-constructor-callback-or-unresolved |

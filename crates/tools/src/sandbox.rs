@@ -561,7 +561,12 @@ pub(crate) fn sandbox_command(
         let profile = String::from_utf8(compile_darwin_profile(policy)?)
             .map_err(|_| SandboxError::Encoding("profile is not UTF-8".to_owned()))?;
         let mut command = Command::new("/usr/bin/sandbox-exec");
-        command.arg("-p").arg(profile).arg(executable);
+        // Seatbelt cannot traverse a symlink outside the allowed roots after
+        // confinement. Resolve only the trusted runner, without expanding the policy.
+        command
+            .arg("-p")
+            .arg(profile)
+            .arg(executable.canonicalize()?);
         Ok(command)
     }
     #[cfg(all(
@@ -1129,6 +1134,40 @@ mod tests {
             fs::read(canonical_user.join("original")).unwrap(),
             b"original"
         );
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn seatbelt_launches_through_a_symlink_without_granting_access_to_its_directory() {
+        let root = tempfile::tempdir().unwrap();
+        let base = root.path().canonicalize().unwrap();
+        let workspace = base.join("project");
+        fs::create_dir(&workspace).unwrap();
+        fs::write(workspace.join("inside"), "allowed").unwrap();
+        fs::write(base.join("outside"), "private").unwrap();
+        std::os::unix::fs::symlink("/bin", base.join("target")).unwrap();
+        let policy = SandboxPolicy {
+            format: 1,
+            read_roots: vec![workspace.to_string_lossy().into_owned()],
+            write_roots: vec![],
+            network: NetworkPolicy::Deny,
+            allow_process: true,
+            scratch: None,
+            protected_roots: vec![],
+        };
+        let output = sandbox_command(
+            &policy,
+            &available("darwin-seatbelt"),
+            &base.join("target/cat"),
+        )
+        .unwrap()
+        .args(["inside", "../outside"])
+        .current_dir(workspace)
+        .env_clear()
+        .output()
+        .unwrap();
+        assert_eq!(output.stdout, b"allowed", "{output:?}");
+        assert!(!output.status.success());
     }
 
     #[cfg(target_os = "macos")]
