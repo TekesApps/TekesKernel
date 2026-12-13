@@ -1,0 +1,32 @@
+name: Linux release archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Workspace version without the v prefix
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Build and verify Linux x86_64 archive
+        env:
+          VERSION: ${{ inputs.version }}
+        run: python3 scripts/package-kernel.py "$VERSION" "$GITHUB_SHA" "$RUNNER_TEMP/kernel-archive"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TekesKernel-linux-x86_64-${{ github.sha }}
+          path: ${{ runner.temp }}/kernel-archive/*
+          if-no-files-found: error
