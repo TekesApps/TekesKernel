@@ -641,6 +641,13 @@ baselines; an open, a respond or a worker spawn verifies it at once. Opening a
 `session-journal` stream, answering a request and spawning a worker verify
 their thread first.
 
+The inventory stream subscribes to host invalidations before collecting its
+baseline. It sends the baseline first, then reconciles queued changes against
+the rows it sent. Named status, add and remove notifications update just the
+affected row when the catalog supports it. Unchanged rows emit no frame.
+Broad invalidations and sources without targeted lookup use a fresh baseline
+for comparison.
+
 The actionables baseline lists every unanswered approval or question on every
 line of every thread, as a full scan of all lines does. Verification folds the
 child lines together with the main line. After a doorbell fold of the main

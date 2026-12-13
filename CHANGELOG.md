@@ -6,6 +6,14 @@ workspace version in `Cargo.toml`.
 
 ## Unreleased
 
+## 0.9.25 - 2026-12-13
+
+### Fixed
+
+- Launch sandboxed tools on macOS when the Kernel binary directory is reached through a symlink, preserving the same filesystem policy (#177).
+- Keep V4 inventory updates that arrive while the initial snapshot is being built, so clients see workers settle even during startup (#176).
+- Update only the affected inventory row for targeted notifications, avoiding a full copy and comparison of all thread summaries on every worker status change (#175).
+
 ## 0.9.24 - 2026-11-27
 
 ### Fixed

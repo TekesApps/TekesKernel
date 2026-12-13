@@ -194,6 +194,10 @@ live in `fixtures/sandbox/`.
 
 ## Probe and fail-closed launch
 
+On macOS the launcher resolves the trusted runner executable before starting
+`sandbox-exec`. A symlinked installation needs no extra read roots. A failure
+to resolve the executable prevents launch.
+
 At boot and after an executable/platform change, the Platform seam compiles
 the golden probe policy and runs a confined probe which must prove both an
 allowed read, an allowed content write, and a denied write outside the policy.

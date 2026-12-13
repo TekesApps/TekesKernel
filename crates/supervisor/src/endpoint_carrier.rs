@@ -2531,6 +2531,9 @@ impl ProductionCarrierStreams {
                 "workspace streams are not supported".into(),
             )),
             SessionStreamTarget::SessionInventory => {
+                // A worker may settle while we are still collecting other rows. Queue
+                // invalidations first, then reconcile them against the delivered snapshot.
+                let source = self.open_host()?;
                 let baseline = self.inventory_baseline(generation)?;
                 let SessionSyncFrame::InventoryBaseline { items, .. } = &baseline else {
                     unreachable!()
@@ -2547,7 +2550,7 @@ impl ProductionCarrierStreams {
                             .collect(),
                     },
                     pending: [baseline].into_iter().collect(),
-                    source: Some(self.open_host()?),
+                    source: Some(source),
                 }))
             }
             SessionStreamTarget::SessionControl => Ok(Box::new(ProductionStream {
@@ -2675,53 +2678,50 @@ impl ProductionStream {
                         | "host/agent-error"
                         | "host/workspace-changed"
                 ) {
-                    // A status/added/removed frame names one session: recompute only that row
-                    // (O(1) catalog work). Anything else relists from the catalog.
-                    let named = matches!(
+                    if matches!(
                         kind,
                         "host/session-added" | "host/session-status" | "host/session-removed"
-                    )
-                    .then(|| {
-                        value
-                            .get("sessionId")
-                            .and_then(Value::as_str)
-                            .map(str::to_owned)
-                    })
-                    .flatten();
-                    let targeted = match &named {
-                        Some(id) if kind == "host/session-removed" => {
-                            let mut next = items.clone();
-                            next.remove(id);
-                            Some(next)
-                        }
-                        Some(id) => self.owner.inventory_row(id)?.map(|row| {
-                            let mut next = items.clone();
-                            match row {
-                                Some(row) => {
-                                    next.insert(id.clone(), row);
+                    ) && let Some(id) = value.get("sessionId").and_then(Value::as_str)
+                    {
+                        let targeted = if kind == "host/session-removed" {
+                            Some(None)
+                        } else {
+                            self.owner.inventory_row(id)?
+                        };
+                        if let Some(row) = targeted {
+                            if items.get(id) == row.as_ref() {
+                                return Ok(None);
+                            }
+                            let generation = self.generation;
+                            return Ok(Some(match row {
+                                Some(session) => {
+                                    items.insert(id.to_owned(), session.clone());
+                                    SessionSyncFrame::InventoryUpsert {
+                                        generation,
+                                        session,
+                                    }
                                 }
                                 None => {
-                                    next.remove(id);
+                                    items.remove(id);
+                                    SessionSyncFrame::InventoryRemove {
+                                        generation,
+                                        session_id: id.to_owned(),
+                                    }
                                 }
-                            }
-                            next
-                        }),
-                        None => None,
+                            }));
+                        }
+                    }
+                    // Broad invalidation or no per-session source: diff a fresh baseline.
+                    let SessionSyncFrame::InventoryBaseline {
+                        items: next_items, ..
+                    } = self.owner.inventory_baseline(self.generation)?
+                    else {
+                        unreachable!()
                     };
-                    let next_items = if let Some(next) = targeted {
-                        next
-                    } else {
-                        let SessionSyncFrame::InventoryBaseline {
-                            items: next_items, ..
-                        } = self.owner.inventory_baseline(self.generation)?
-                        else {
-                            unreachable!()
-                        };
-                        next_items
-                            .into_iter()
-                            .map(|item| (item.session_id.clone(), item))
-                            .collect::<BTreeMap<_, _>>()
-                    };
+                    let next_items = next_items
+                        .into_iter()
+                        .map(|item| (item.session_id.clone(), item))
+                        .collect::<BTreeMap<_, _>>();
                     let mut deltas = VecDeque::new();
                     for id in items.keys().filter(|id| !next_items.contains_key(*id)) {
                         deltas.push_back(SessionSyncFrame::InventoryRemove {
@@ -3255,9 +3255,78 @@ fn inventory_row(
 mod folder_inventory_tests {
     use super::*;
 
+    struct SettlingCatalog(ProductionCarrierStreams);
+
+    impl SupervisorSessionAuthority for SettlingCatalog {
+        fn live_sessions(&self) -> HashSet<String> {
+            HashSet::new()
+        }
+        fn reconcile_projection(&self, _: &str) -> Result<(), String> {
+            Ok(())
+        }
+        fn inventory_items(
+            &self,
+            _: bool,
+        ) -> Option<Result<Vec<endpoint::SessionInventoryItem>, String>> {
+            let mut busy = session_item();
+            busy.running = true;
+            let mut other = session_item();
+            other.session_id = "other".into();
+            // Worker exits after its row was sampled, before the snapshot returns.
+            self.0.publish_session_status("session", false).unwrap();
+            Some(Ok(vec![busy, other]))
+        }
+        fn inventory_item(
+            &self,
+            id: &str,
+        ) -> Option<Result<Option<endpoint::SessionInventoryItem>, String>> {
+            assert_eq!(id, "session");
+            Some(Ok(Some(session_item())))
+        }
+    }
+
     #[test]
-    fn inventory_uses_only_its_own_recorded_execution_cwd() {
-        let session = endpoint::SessionInventoryItem {
+    fn inventory_keeps_worker_exit_during_snapshot_and_coalesces_repeated_status() {
+        use std::task::{Context, Poll, Waker};
+        let root = tempfile::tempdir().unwrap();
+        let streams = ProductionCarrierStreams::new(root.path());
+        let catalog: Arc<dyn SupervisorSessionAuthority> =
+            Arc::new(SettlingCatalog(streams.clone()));
+        streams.attach_session_authority(Arc::downgrade(&catalog));
+        let mut stream = streams
+            .open_mux(1, SessionStreamTarget::SessionInventory)
+            .unwrap();
+        let mut next = || {
+            stream
+                .recv()
+                .as_mut()
+                .poll(&mut Context::from_waker(Waker::noop()))
+        };
+        assert!(
+            matches!(next(), Poll::Ready(Some(Ok(SessionSyncFrame::InventoryBaseline { items, .. })))
+            if items.len() == 2 && items.iter().any(|item| item.session_id == "session" && item.running))
+        );
+        assert!(
+            matches!(next(), Poll::Ready(Some(Ok(SessionSyncFrame::InventoryUpsert { session, .. })))
+            if session.session_id == "session" && !session.running)
+        );
+        streams.publish_session_status("session", false).unwrap();
+        streams.detach_for_archive("session").unwrap();
+        streams.detach_for_archive("session").unwrap();
+        streams.publish_session_status("session", false).unwrap();
+        assert!(
+            matches!(next(), Poll::Ready(Some(Ok(SessionSyncFrame::InventoryRemove { session_id, .. })))
+            if session_id == "session")
+        );
+        assert!(
+            matches!(next(), Poll::Ready(Some(Ok(SessionSyncFrame::InventoryUpsert { session, .. })))
+            if session.session_id == "session" && !session.running)
+        );
+        assert!(next().is_pending());
+    }
+
+    fn session_item() -> endpoint::SessionInventoryItem {
+        endpoint::SessionInventoryItem {
             session_id: "session".into(),
             cwd: "/recorded/second".into(),
             title: None,
@@ -3287,7 +3356,12 @@ mod folder_inventory_tests {
             identity_profile: None,
             preset: None,
             ephemeral: false,
-        };
+        }
+    }
+
+    #[test]
+    fn inventory_uses_only_its_own_recorded_execution_cwd() {
+        let session = session_item();
         let lineage = Default::default();
         assert_eq!(
             inventory_row(session, &lineage).unwrap().cwd,

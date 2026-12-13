@@ -123,3 +123,20 @@ These call real provider APIs. They never run in CI.
 
 Compare at least six interleaved runs per arm; single runs of the same
 configuration differ by up to 2x.
+
+## Kernel release archives
+
+Use Python 3.11+ from a clean checkout of the intended release commit. On
+Apple Silicon, run the following with an empty output directory outside the
+checkout. Linux x86_64 uses the same command with Docker installed.
+
+```bash
+python3 scripts/package-kernel.py 0.9.25 "$(git rev-parse HEAD)" "$HOME/Downloads/kernel-0.9.25"
+```
+
+For Linux, dispatch **Linux release archive** from main with the workspace
+version (for example, `0.9.25`). The workflow builds the dispatch SHA using
+`rust:1.95.0-bullseye`. Download the workflow artifact and check the revision
+in `BuiltInKernel/BuildProvenance.json` against the intended tag before
+publishing the archive and its `.sha256` sidecar. The workflow cannot publish
+a release.
