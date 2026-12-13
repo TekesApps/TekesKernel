@@ -35,7 +35,7 @@ def main(version, revision, destination):
         target, suffix, arch = "x86_64-unknown-linux-gnu", "linux-x86_64", "ELF 64-bit"
         prefix = ["docker", "run", "--rm", "-v", f"{ROOT}:/src", "-w", "/src",
                   "-e", "TEKES_SOURCE_REVISION", "-e", "TEKES_SELECTED_BUILD",
-                  "rust:1.95.0-bullseye"]
+                  "-e", "RUSTUP_TOOLCHAIN=1.95.0", "rust:1.95.0-bullseye"]
     else:
         sys.exit(f"Unsupported build host {host}")
     if output(*prefix, "rustc", "--version").split()[1] != rust:
@@ -62,7 +62,7 @@ def main(version, revision, destination):
     if identity["version"] != version or identity["source_revision"] != revision:
         sys.exit("Supervisor build identity mismatch")
     kernel = {"format": 1, "repository": REPOSITORY, "tag": f"v{version}",
-              "version": version, "revision": revision}
+              "version": version, "revision": revision, "protocolVersion": 4}
     provenance = {"format": 1, "kernel": kernel, "binaries": manifest, "build": build}
     payload = (json.dumps(provenance, indent=2) + "\n").encode()
     destination.mkdir(parents=True, exist_ok=True)
