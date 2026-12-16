@@ -3,6 +3,7 @@
 pub mod git;
 pub mod observation;
 pub mod process;
+mod search;
 pub mod turn;
 pub mod write;
 use std::fs;
@@ -313,36 +314,8 @@ pub fn files(root: &Path, method: &str, request: FilesRequest) -> Result<Value, 
             if needle.is_empty() || needle.chars().count() > 256 {
                 return Err(fail("invalid-request", "Expected bounded path search"));
             }
-            let mut pending = vec![root.clone()];
-            let mut entries = Vec::new();
-            let mut visited = 0;
-            let mut truncated = false;
-            'search: while let Some(directory) = pending.pop() {
-                for value in directory_entries(&root, &directory)? {
-                    visited += 1;
-                    if visited > 50000 || entries.len() >= limit {
-                        truncated = true;
-                        break 'search;
-                    }
-                    let subdirectory = (value["kind"] == "directory")
-                        .then(|| root.join(value["path"].as_str().unwrap()));
-                    if value["path"]
-                        .as_str()
-                        .unwrap()
-                        .to_lowercase()
-                        .contains(&needle)
-                    {
-                        entries.push(value);
-                    }
-                    if let Some(path) = subdirectory {
-                        pending.push(path);
-                    }
-                }
-            }
-            entries.sort_by(|a, b| a["path"].as_str().cmp(&b["path"].as_str()));
-            Ok(
-                json!({"workspaceId":request.workspace_id,"path":"","entries":entries,"truncated":truncated}),
-            )
+            let _ = target;
+            search::search_files(&root, &request.workspace_id, &needle, limit)
         }
         "filesRead" => {
             // Zero explicitly requests a complete file; existing preview callers stay bounded.

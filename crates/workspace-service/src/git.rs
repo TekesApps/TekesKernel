@@ -232,6 +232,10 @@ pub async fn query(root: &Path, method: &str, request: Query) -> Result<Value, F
 }
 
 async fn status(root: &Path) -> Result<Value, Failure> {
+    status_with_metadata(root, true).await
+}
+
+async fn status_with_metadata(root: &Path, include_metadata: bool) -> Result<Value, Failure> {
     let raw = checked(
         run(
             root,
@@ -311,19 +315,21 @@ async fn status(root: &Path) -> Result<Value, Failure> {
         }
     }
     value["changes"] = json!(changes);
-    value["remotes"] = json!(
-        checked(run(root, &["remote"]).await?)?
-            .lines()
-            .collect::<Vec<_>>()
-    );
-    if let Some(head) = value["head"].as_str() {
-        let metadata = checked(run(root, &["show", "-s", "--format=%h%x00%s", head]).await?)?;
-        let (short, subject) = metadata
-            .trim_end_matches('\n')
-            .split_once('\0')
-            .ok_or_else(|| fail("invalid-output", "Missing commit metadata"))?;
-        value["lastCommitShort"] = json!(short);
-        value["lastCommitSubject"] = json!(subject);
+    if include_metadata {
+        value["remotes"] = json!(
+            checked(run(root, &["remote"]).await?)?
+                .lines()
+                .collect::<Vec<_>>()
+        );
+        if let Some(head) = value["head"].as_str() {
+            let metadata = checked(run(root, &["show", "-s", "--format=%h%x00%s", head]).await?)?;
+            let (short, subject) = metadata
+                .trim_end_matches('\n')
+                .split_once('\0')
+                .ok_or_else(|| fail("invalid-output", "Missing commit metadata"))?;
+            value["lastCommitShort"] = json!(short);
+            value["lastCommitSubject"] = json!(subject);
+        }
     }
     Ok(value)
 }
@@ -520,6 +526,12 @@ async fn diff(root: &Path, request: &Query) -> Result<Value, Failure> {
 
 fn counts(raw: &str) -> Result<std::collections::BTreeMap<String, Value>, Failure> {
     let mut records = raw.split('\0');
+    counts_from_records(&mut records)
+}
+
+fn counts_from_records<'a>(
+    records: &mut impl Iterator<Item = &'a str>,
+) -> Result<std::collections::BTreeMap<String, Value>, Failure> {
     let mut result = std::collections::BTreeMap::new();
     while let Some(row) = records.next() {
         if row.is_empty() {
@@ -601,6 +613,78 @@ fn repository_paths(root: &Path) -> Result<Vec<PathBuf>, Failure> {
     Ok(paths)
 }
 
+const OUTGOING_COMMIT_MARKER: &str = "\x1eTEKES_COMMIT\x1f\0";
+
+fn parse_outgoing_log(raw: &str) -> Result<Vec<Value>, Failure> {
+    if raw.is_empty() {
+        return Ok(Vec::new());
+    }
+    let body = raw
+        .strip_prefix(OUTGOING_COMMIT_MARKER)
+        .ok_or_else(|| fail("invalid-output", "Missing commit header"))?;
+    let mut outgoing = Vec::new();
+    for chunk in body.split(OUTGOING_COMMIT_MARKER) {
+        let (commit, rest) = chunk
+            .split_once('\0')
+            .ok_or_else(|| fail("invalid-output", "Missing commit header"))?;
+        let (short, rest) = rest
+            .split_once('\0')
+            .ok_or_else(|| fail("invalid-output", "Missing commit header"))?;
+        let (subject, rest) = rest
+            .split_once('\0')
+            .ok_or_else(|| fail("invalid-output", "Missing commit header"))?;
+        let diff_body = rest.strip_prefix('\n').unwrap_or(rest);
+        let files = if diff_body.is_empty() {
+            Vec::new()
+        } else {
+            let mut records = diff_body.split('\0').peekable();
+            let mut raw_entries = Vec::new();
+            while let Some(&rec) = records.peek() {
+                if rec.is_empty() {
+                    records.next();
+                    continue;
+                }
+                if !rec.starts_with(':') {
+                    break;
+                }
+                let rec = records.next().unwrap();
+                let mut fields = rec.split(' ');
+                let _src_mode = fields.next();
+                let _dst_mode = fields.next();
+                let _src_oid = fields.next();
+                let _dst_oid = fields.next();
+                let status = fields
+                    .next()
+                    .filter(|s| !s.is_empty() && fields.next().is_none())
+                    .ok_or_else(|| fail("invalid-output", "Malformed raw diff record"))?;
+                let source = records
+                    .next()
+                    .filter(|s| !s.is_empty())
+                    .ok_or_else(|| fail("invalid-output", "Missing changed path"))?;
+                let renamed = status.starts_with('R') || status.starts_with('C');
+                let target = if renamed {
+                    records
+                        .next()
+                        .filter(|s| !s.is_empty())
+                        .ok_or_else(|| fail("invalid-output", "Missing changed target"))?
+                } else {
+                    source
+                };
+                raw_entries.push((target, renamed.then_some(source), &status[..1]));
+            }
+            let commit_counts = counts_from_records(&mut records)?;
+            raw_entries
+                .into_iter()
+                .map(|(target, original, status)| {
+                    navigator_file(target, original, status, &commit_counts)
+                })
+                .collect()
+        };
+        outgoing.push(json!({"commit":commit,"shortCommit":short,"subject":subject,"files":files}));
+    }
+    Ok(outgoing)
+}
+
 async fn navigator(workspace: &Path, include_clean: bool) -> Result<Value, Failure> {
     let root = workspace.canonicalize()?;
     let paths = repository_paths(&root)?;
@@ -611,7 +695,7 @@ async fn navigator(workspace: &Path, include_clean: bool) -> Result<Value, Failu
         let path = repository(&root, &request)
             .await?
             .ok_or_else(|| fail("not-repository", "Repository disappeared"))?;
-        let state = status(&path).await?;
+        let state = status_with_metadata(&path, false).await?;
         let base = if state["head"].is_null() {
             "--cached"
         } else {
@@ -654,69 +738,34 @@ async fn navigator(workspace: &Path, include_clean: bool) -> Result<Value, Failu
                 )
             })
             .collect::<Vec<_>>();
-        let mut outgoing = Vec::new();
-        if state["upstream"].is_string() && state["ahead"].as_u64().unwrap_or(0) > 0 {
+        let outgoing = if state["upstream"].is_string() && state["ahead"].as_u64().unwrap_or(0) > 0
+        {
             let upstream = checked(run(&path, &["rev-parse", "--verify", "@{upstream}"]).await?)?;
             let range = format!("{}..{}", upstream.trim(), state["head"].as_str().unwrap());
-            let commits = checked(run(&path, &["rev-list", "--max-count=20", &range]).await?)?;
-            for commit in commits.lines() {
-                let header =
-                    checked(run(&path, &["show", "-s", "--format=%h%x00%s", commit]).await?)?;
-                let (short, subject) = header
-                    .trim_end_matches('\n')
-                    .split_once('\0')
-                    .ok_or_else(|| fail("invalid-output", "Missing commit header"))?;
-                let parents =
-                    checked(run(&path, &["rev-list", "--parents", "-n", "1", commit]).await?)?;
-                let mut args = vec![
-                    "diff-tree",
-                    "--root",
-                    "--no-commit-id",
-                    "-r",
-                    "--no-ext-diff",
-                    "--no-textconv",
-                    "-M",
-                ];
-                if let Some(parent) = parents.split_whitespace().nth(1) {
-                    args.push(parent);
-                }
-                args.push(commit);
-                let mut count_args = args.clone();
-                count_args.extend(["--numstat", "-z"]);
-                let commit_counts = self::counts(&checked(run(&path, &count_args).await?)?)?;
-                args.extend(["--name-status", "-z"]);
-                let raw = checked(run(&path, &args).await?)?;
-                let mut records = raw.split('\0');
-                let mut files = Vec::new();
-                while let Some(status) = records.next() {
-                    if status.is_empty() {
-                        continue;
-                    }
-                    let source = records
-                        .next()
-                        .filter(|s| !s.is_empty())
-                        .ok_or_else(|| fail("invalid-output", "Missing changed path"))?;
-                    let renamed = status.starts_with('R') || status.starts_with('C');
-                    let target = if renamed {
-                        records
-                            .next()
-                            .filter(|s| !s.is_empty())
-                            .ok_or_else(|| fail("invalid-output", "Missing changed target"))?
-                    } else {
-                        source
-                    };
-                    files.push(navigator_file(
-                        target,
-                        renamed.then_some(source),
-                        &status[..1],
-                        &commit_counts,
-                    ));
-                }
-                outgoing.push(
-                    json!({"commit":commit,"shortCommit":short,"subject":subject,"files":files}),
-                );
-            }
-        }
+            let raw = checked(
+                run(
+                    &path,
+                    &[
+                        "log",
+                        "-z",
+                        "--format=%x1eTEKES_COMMIT%x1f%x00%H%x00%h%x00%s",
+                        "--diff-merges=first-parent",
+                        "--raw",
+                        "--numstat",
+                        "--no-ext-diff",
+                        "--no-textconv",
+                        "-M",
+                        "--max-count=20",
+                        &range,
+                        "--",
+                    ],
+                )
+                .await?,
+            )?;
+            parse_outgoing_log(&raw)?
+        } else {
+            Vec::new()
+        };
         if include_clean || !uncommitted.is_empty() || !outgoing.is_empty() {
             repositories.push(json!({"repositoryRoot":path,"name":path.file_name().unwrap_or_default().to_string_lossy(),"branch":state["branch"],"head":state["head"],
                 "detached":state["detached"],"upstream":state["upstream"],"uncommitted":uncommitted,"unpushedCommits":outgoing,"unpushedCommitsTruncated":state["ahead"].as_u64().unwrap_or(0)>20}));
