@@ -587,7 +587,7 @@ fn repair_terminal_tool_arguments(
 
 fn is_context_overflow(value: &Value) -> bool {
     let error = value.get("error").unwrap_or(value);
-    ["code", "type", "status"]
+    let structured = ["code", "type", "status"]
         .into_iter()
         .filter_map(|field| error.get(field).and_then(Value::as_str))
         .any(|value| {
@@ -599,7 +599,70 @@ fn is_context_overflow(value: &Value) -> bool {
                     | "model_context_window_exceeded"
                     | "CONTEXT_LENGTH_EXCEEDED"
             )
-        })
+        });
+    if structured {
+        return true;
+    }
+    let is_google_invalid_arg = error
+        .get("status")
+        .and_then(Value::as_str)
+        .is_some_and(|status| status.eq_ignore_ascii_case("INVALID_ARGUMENT"))
+        || error
+            .get("code")
+            .and_then(Value::as_str)
+            .is_some_and(|code| code.eq_ignore_ascii_case("invalid_argument"))
+        || (error.get("code").and_then(Value::as_u64) == Some(400)
+            && error.get("status").is_none());
+    is_google_invalid_arg
+        && error
+            .get("message")
+            .and_then(Value::as_str)
+            .is_some_and(|message| {
+                let lower = message.to_ascii_lowercase();
+                lower.contains("exceeds the maximum number of tokens allowed")
+                    || lower.contains("input token count")
+                    || lower.contains("exceeds the maximum context")
+                    || lower.contains("token count exceeds")
+            })
+}
+
+fn interactions_status_outcome(
+    container: &Value,
+    outer: Option<&Value>,
+    status: Option<&str>,
+    has_calls: bool,
+) -> Result<(FinishReason, Option<String>, Option<Value>), String> {
+    match status {
+        Some("failed") => {
+            let error = container
+                .get("error")
+                .or_else(|| outer.and_then(|value| value.get("error")))
+                .filter(|error| !error.is_null())
+                .cloned();
+            let finish = if error.as_ref().is_some_and(is_context_overflow) {
+                FinishReason::ContextOverflow
+            } else {
+                FinishReason::ProviderError
+            };
+            Ok((finish, None, error))
+        }
+        Some("incomplete") => {
+            let reason = container
+                .get("incomplete_details")
+                .and_then(|details| details.get("reason"))
+                .or_else(|| container.get("incomplete_reason"))
+                .or_else(|| container.get("reason"))
+                .and_then(Value::as_str)
+                .map(str::to_owned);
+            let finish = reason
+                .as_deref()
+                .and_then(|value| finish_from_reason(Some(value), has_calls).ok())
+                .unwrap_or(FinishReason::ProviderError);
+            Ok((finish, reason, None))
+        }
+        Some("in_progress") => Ok((FinishReason::Paused, None, None)),
+        other => Ok((finish_from_reason(other, has_calls)?, None, None)),
+    }
 }
 
 fn responses_incomplete_finish_reason(response: &Value) -> Result<(String, FinishReason), String> {
@@ -901,9 +964,8 @@ impl StreamAccumulator {
         let items = match adapter {
             AdapterId::Responses => &self.response_items,
             AdapterId::Anthropic => &self.anthropic_blocks,
-            AdapterId::GoogleInteractions
-            | AdapterId::ChatCompletion
-            | AdapterId::GoogleGeneration => {
+            AdapterId::GoogleInteractions => &self.interaction_steps,
+            AdapterId::ChatCompletion | AdapterId::GoogleGeneration => {
                 return None;
             }
         };
@@ -924,6 +986,8 @@ impl StreamAccumulator {
                     );
                     object.insert("call_id".to_owned(), Value::String(call.id.clone()));
                     object.insert("name".to_owned(), Value::String(call.name.clone()));
+                } else if adapter == AdapterId::GoogleInteractions {
+                    object.insert("arguments".to_owned(), arguments);
                 } else {
                     object.insert("input".to_owned(), arguments);
                 }
@@ -969,11 +1033,13 @@ impl StreamAccumulator {
                 value.get("response").and_then(|v| v.get("usage"))
             }
             AdapterId::GoogleInteractions
-                if value
-                    .get("event_type")
-                    .or_else(|| value.get("type"))
-                    .and_then(Value::as_str)
-                    == Some("interaction.completed") =>
+                if matches!(
+                    value
+                        .get("event_type")
+                        .or_else(|| value.get("type"))
+                        .and_then(Value::as_str),
+                    Some("interaction.completed" | "interaction.complete")
+                ) =>
             {
                 value.get("interaction").and_then(|v| v.get("usage"))
             }
@@ -1232,7 +1298,7 @@ impl StreamAccumulator {
             .or_else(|| value.get("type"))
             .and_then(Value::as_str)
         {
-            Some("interaction.created") => {
+            Some("interaction.created" | "interaction.start") => {
                 let interaction = value
                     .get("interaction")
                     .ok_or("interaction.created lacks interaction")?;
@@ -1249,21 +1315,38 @@ impl StreamAccumulator {
                 let status = required_string(value, "status")?;
                 self.frames.push(ProviderFrame::Status(status));
             }
-            Some("step.start") => {
+            Some("step.start" | "content.start") => {
                 let index = required_index(value)?;
-                let step = value.get("step").ok_or("step.start lacks step")?;
-                if !step.is_object() || step.get("type").and_then(Value::as_str).is_none() {
+                let step = value
+                    .get("step")
+                    .or_else(|| value.get("content"))
+                    .ok_or("step.start lacks step")?;
+                let Some(step_type) = step.get("type").and_then(Value::as_str) else {
                     return Err("step.start has an invalid step".to_owned());
+                };
+                if step_type == "text" {
+                    let mut normalized = serde_json::json!({"content":[],"type":"model_output"});
+                    if let Some(text) = step.get("text").and_then(Value::as_str)
+                        && !text.is_empty()
+                    {
+                        append_interaction_content(
+                            &mut normalized,
+                            serde_json::json!({"text":text,"type":"text"}),
+                        )?;
+                        self.push_text(text.to_owned());
+                    }
+                    self.interaction_steps.insert(index, normalized);
+                } else {
+                    self.interaction_steps.insert(index, step.clone());
                 }
-                self.interaction_steps.insert(index, step.clone());
-                if step.get("type").and_then(Value::as_str) == Some("function_call") {
+                if step_type == "function_call" {
                     let call = self.calls.entry(index).or_default();
                     call.id = required_string(step, "id")?;
                     call.name = required_string(step, "name")?;
                     call.value_arguments = step.get("arguments").cloned();
                 }
             }
-            Some("step.delta") => {
+            Some("step.delta" | "content.delta") => {
                 let index = required_index(value)?;
                 let delta = value.get("delta").ok_or("step.delta lacks delta")?;
                 match delta.get("type").and_then(Value::as_str) {
@@ -1277,27 +1360,35 @@ impl StreamAccumulator {
                         )?;
                         self.push_text(text);
                     }
-                    Some("thought") | Some("thinking") => {
+                    Some("thought" | "thinking") => {
                         let text = delta_string(delta, "text")?;
                         append_interaction_content(
                             self.interaction_steps.entry(index).or_insert_with(
-                                || serde_json::json!({"content":[],"type":"thought"}),
+                                || serde_json::json!({"summary":[],"type":"thought"}),
                             ),
                             serde_json::json!({"text":text,"type":"text"}),
                         )?;
                         self.push_reasoning(text);
                     }
                     Some("thought_summary") => {
-                        let content = delta
-                            .get("content")
-                            .ok_or("thought_summary delta lacks content")?;
-                        if content.get("type").and_then(Value::as_str) == Some("text") {
-                            let text = required_string(content, "text")?;
+                        if let Some(content) = delta.get("content") {
+                            if content.get("type").and_then(Value::as_str) == Some("text") {
+                                let text = required_string(content, "text")?;
+                                append_interaction_content(
+                                    self.interaction_steps.entry(index).or_insert_with(
+                                        || serde_json::json!({"summary":[],"type":"thought"}),
+                                    ),
+                                    content.clone(),
+                                )?;
+                                self.push_reasoning(text);
+                            }
+                        } else {
+                            let text = delta_string(delta, "text")?;
                             append_interaction_content(
                                 self.interaction_steps.entry(index).or_insert_with(
                                     || serde_json::json!({"summary":[],"type":"thought"}),
                                 ),
-                                content.clone(),
+                                serde_json::json!({"text":text,"type":"text"}),
                             )?;
                             self.push_reasoning(text);
                         }
@@ -1356,11 +1447,12 @@ impl StreamAccumulator {
                     None => return Err("interactions delta lacks type".to_owned()),
                 }
             }
-            Some("step.stop") => {
+            Some("step.stop" | "content.stop") => {
                 let index = required_index(value)?;
                 self.mark_call_ready(index, None)?;
+                self.completed_items.insert(index);
             }
-            Some("interaction.completed") => {
+            Some("interaction.completed" | "interaction.complete") => {
                 if self.done {
                     return Err("duplicate provider terminal".to_owned());
                 }
@@ -1379,10 +1471,15 @@ impl StreamAccumulator {
                     self.terminal_fragments = Some(steps.clone());
                 }
                 self.usage = usage_from_any(interaction.get("usage"));
-                self.finish_reason = Some(finish_from_reason(
+                let (finish, incomplete_reason, provider_error) = interactions_status_outcome(
+                    interaction,
+                    Some(value),
                     interaction.get("status").and_then(Value::as_str),
                     !self.calls.is_empty(),
-                )?);
+                )?;
+                self.finish_reason = Some(finish);
+                self.incomplete_reason = incomplete_reason;
+                self.provider_error = provider_error;
                 self.done = true;
             }
             Some("error") => self.record_stream_error(value),
@@ -1983,7 +2080,7 @@ fn sealed_from_normalized(
         }),
         AdapterId::GoogleInteractions => Value::Array(
             reasoning_parts
-                .map(|text| serde_json::json!({"content":[{"text":text,"type":"thought"}],"type":"model_output"}))
+                .map(|text| serde_json::json!({"summary":[{"text":text,"type":"text"}],"type":"thought"}))
                 .chain(text_parts.map(|text| serde_json::json!({"content":[{"text":text,"type":"text"}],"type":"model_output"})))
                 .chain(calls.iter().map(|call| serde_json::json!({"arguments":call.arguments,"id":call.call_id,"name":call.name,"type":"function_call"})))
                 .collect(),
@@ -2553,14 +2650,40 @@ fn normalize_interactions(bytes: &[u8], value: &Value) -> Result<ProviderTermina
     if value.get("object").and_then(Value::as_str) != Some("interaction") {
         return Err("interactions response lacks object=interaction".to_owned());
     }
+    let status = value.get("status").and_then(Value::as_str);
+    let steps = match value.get("steps").and_then(Value::as_array) {
+        Some(steps) => steps.as_slice(),
+        None if matches!(status, Some("failed" | "incomplete" | "in_progress")) => &[],
+        None => return Err("interactions response lacks steps".to_owned()),
+    };
     let mut content = Vec::new();
     let mut calls = Vec::new();
-    for step in value
-        .get("steps")
-        .and_then(Value::as_array)
-        .ok_or_else(|| "interactions response lacks steps".to_owned())?
-    {
+    for step in steps {
         match step.get("type").and_then(Value::as_str) {
+            Some("thought") => {
+                for field in ["summary", "content"] {
+                    match step.get(field) {
+                        Some(Value::String(text)) if !text.is_empty() => {
+                            content.push(ContentBlock::Reasoning(text.clone()));
+                        }
+                        Some(Value::Array(parts)) => {
+                            for part in parts {
+                                if !part.is_object()
+                                    || part.get("type").and_then(Value::as_str).is_none()
+                                {
+                                    return Err("interactions thought part lacks type".to_owned());
+                                }
+                                if let Some(text) = part.get("text").and_then(Value::as_str)
+                                    && !text.is_empty()
+                                {
+                                    content.push(ContentBlock::Reasoning(text.to_owned()));
+                                }
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+            }
             Some("model_output") => {
                 for part in step
                     .get("content")
@@ -2589,7 +2712,9 @@ fn normalize_interactions(bytes: &[u8], value: &Value) -> Result<ProviderTermina
             None => return Err("interactions step lacks type".to_owned()),
         }
     }
-    terminal(
+    let (finish_reason, incomplete_reason, provider_error) =
+        interactions_status_outcome(value, None, status, !calls.is_empty())?;
+    let mut term = terminal(
         bytes,
         content,
         calls,
@@ -2599,8 +2724,12 @@ fn normalize_interactions(bytes: &[u8], value: &Value) -> Result<ProviderTermina
             .unwrap_or(Value::Array(Vec::new())),
         value.get("id").and_then(Value::as_str),
         value.get("usage"),
-        value.get("status").and_then(Value::as_str),
-    )
+        Some("completed"),
+    )?;
+    term.finish_reason = finish_reason;
+    term.incomplete_reason = incomplete_reason;
+    term.provider_error = provider_error;
+    Ok(term)
 }
 
 fn normalize_anthropic(bytes: &[u8], value: &Value) -> Result<ProviderTerminal, String> {
