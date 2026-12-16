@@ -28,7 +28,7 @@ const INDEX_NAME: &str = ".thread-search.json";
 const LEGACY_INDEX_NAME: &str = ".thread-search-v1.json";
 const MAX_QUERY_BYTES: usize = 512;
 const MAX_SESSION_FILTER_BYTES: usize = 128;
-const MAX_PAGE_SIZE: usize = 50;
+pub const MAX_PAGE_SIZE: usize = 50;
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -45,6 +45,41 @@ pub struct SearchRequest {
     pub limit: usize,
     pub visibility: ArchiveVisibility,
     pub after: Option<String>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ListThreadsRequest {
+    pub session_filter: Option<String>,
+    pub limit: usize,
+    pub visibility: ArchiveVisibility,
+    pub cursor: Option<String>,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ThreadSummary {
+    pub session_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    pub updated_at: String,
+    pub archived: bool,
+    pub as_of_seq: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ListThreadsPage {
+    pub items: Vec<ThreadSummary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_cursor: Option<String>,
+}
+
+/// Lists active/archived threads from authoritative ledgers/index without requiring a search query.
+pub fn list_threads(
+    root: impl AsRef<Path>,
+    request: &ListThreadsRequest,
+) -> Result<ListThreadsPage, SearchError> {
+    ThreadSearchAuthority::open(root)?.list_threads(request)
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -214,6 +249,85 @@ impl ThreadSearchAuthority {
             catalog_digest,
             index_use,
         })
+    }
+
+    /// Lists sessions from one authoritative catalog snapshot ordered by
+    /// `updated_at` descending, then `session_id` UTF-8 ascending.
+    pub fn list_threads(
+        &self,
+        request: &ListThreadsRequest,
+    ) -> Result<ListThreadsPage, SearchError> {
+        validate_filter_and_limit(request.session_filter.as_deref(), request.limit)?;
+        let _search = NamedLock::exclusive(self.store.root().join(".thread-search.lock"))?;
+        let _rewrite = NamedLock::shared(self.store.root().join(".rewrite.lock"))?;
+        let _membership = NamedLock::shared(self.store.root().join(".thread-catalog.lock"))?;
+        let (entries, _index_use) = self.scan_and_repair_indices()?;
+        let mut scoped = entries
+            .into_iter()
+            .filter(|entry| {
+                request
+                    .session_filter
+                    .as_ref()
+                    .is_none_or(|filter| &entry.session_id == filter)
+            })
+            .filter(|entry| visibility_includes(request.visibility, entry.archived))
+            .collect::<Vec<_>>();
+        let catalog_digest = digest_entries(&scoped)?;
+
+        scoped.sort_by(|left, right| {
+            right
+                .updated_at
+                .cmp(&left.updated_at)
+                .then_with(|| left.session_id.as_bytes().cmp(right.session_id.as_bytes()))
+        });
+
+        let start = if let Some(cursor) = &request.cursor {
+            let cursor = decode_list_cursor(cursor)?;
+            if cursor.session_filter != request.session_filter
+                || cursor.visibility != request.visibility
+            {
+                return Err(SearchError::CursorScope);
+            }
+            if cursor.catalog_digest != catalog_digest {
+                return Err(SearchError::CursorStale);
+            }
+            let position = scoped
+                .iter()
+                .position(|candidate| {
+                    candidate.session_id == cursor.session_id
+                        && candidate.updated_at == cursor.updated_at
+                })
+                .ok_or(SearchError::CursorPosition)?;
+            position + 1
+        } else {
+            0
+        };
+
+        let end = start.saturating_add(request.limit).min(scoped.len());
+        let items = scoped[start..end]
+            .iter()
+            .map(|entry| ThreadSummary {
+                session_id: entry.session_id.clone(),
+                title: entry.title.clone(),
+                updated_at: entry.updated_at.clone(),
+                archived: entry.archived,
+                as_of_seq: entry.as_of_seq,
+            })
+            .collect::<Vec<_>>();
+        let next_cursor = (end < scoped.len())
+            .then(|| {
+                let last = items.last().ok_or(SearchError::CursorPosition)?;
+                encode_cursor(&ListCursorBody {
+                    v: FORMAT,
+                    session_filter: request.session_filter.clone(),
+                    visibility: request.visibility,
+                    catalog_digest: catalog_digest.clone(),
+                    updated_at: last.updated_at.clone(),
+                    session_id: last.session_id.clone(),
+                })
+            })
+            .transpose()?;
+        Ok(ListThreadsPage { items, next_cursor })
     }
 
     /// Rebuilds every per-thread cache from the semantic ledgers. The returned
@@ -410,14 +524,32 @@ struct CursorBody {
     session_id: String,
 }
 
-fn validate_request(request: &SearchRequest) -> Result<(), SearchError> {
-    if request
-        .session_filter
-        .as_deref()
-        .is_some_and(|value| !valid_session_filter(value))
-    {
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct ListCursorBody {
+    v: u64,
+    session_filter: Option<String>,
+    visibility: ArchiveVisibility,
+    catalog_digest: String,
+    updated_at: String,
+    session_id: String,
+}
+
+fn validate_filter_and_limit(
+    session_filter: Option<&str>,
+    limit: usize,
+) -> Result<(), SearchError> {
+    if session_filter.is_some_and(|value| !valid_session_filter(value)) {
         return Err(SearchError::InvalidSessionFilter);
     }
+    if !(1..=MAX_PAGE_SIZE).contains(&limit) {
+        return Err(SearchError::InvalidLimit);
+    }
+    Ok(())
+}
+
+fn validate_request(request: &SearchRequest) -> Result<(), SearchError> {
+    validate_filter_and_limit(request.session_filter.as_deref(), request.limit)?;
     if request.query.len() > MAX_QUERY_BYTES
         || request
             .query
@@ -426,9 +558,6 @@ fn validate_request(request: &SearchRequest) -> Result<(), SearchError> {
         || normalize(&request.query).is_empty()
     {
         return Err(SearchError::InvalidQuery);
-    }
-    if !(1..=MAX_PAGE_SIZE).contains(&request.limit) {
-        return Err(SearchError::InvalidLimit);
     }
     Ok(())
 }
@@ -674,7 +803,7 @@ fn digest_entries(entries: &[IndexEntry]) -> Result<String, SearchError> {
     Ok(format!("sha256-{:x}", Sha256::digest(bytes)))
 }
 
-fn encode_cursor(cursor: &CursorBody) -> Result<String, SearchError> {
+fn encode_cursor<T: Serialize>(cursor: &T) -> Result<String, SearchError> {
     let bytes = serde_json_canonicalizer::to_vec(cursor)
         .map_err(|error| SearchError::Canonical(error.to_string()))?;
     Ok(format!(
@@ -684,7 +813,9 @@ fn encode_cursor(cursor: &CursorBody) -> Result<String, SearchError> {
     ))
 }
 
-fn decode_cursor(value: &str) -> Result<CursorBody, SearchError> {
+fn decode_signed_cursor<T: for<'de> Deserialize<'de> + Serialize>(
+    value: &str,
+) -> Result<T, SearchError> {
     let mut fields = value.split('.');
     let encoded = fields.next().ok_or(SearchError::MalformedCursor)?;
     let digest = fields.next().ok_or(SearchError::MalformedCursor)?;
@@ -702,12 +833,18 @@ fn decode_cursor(value: &str) -> Result<CursorBody, SearchError> {
     if URL_SAFE_NO_PAD.encode(&bytes) != encoded || hex_digest(&bytes) != digest {
         return Err(SearchError::MalformedCursor);
     }
-    let cursor: CursorBody =
-        serde_json::from_slice(&bytes).map_err(|_| SearchError::MalformedCursor)?;
+    let cursor: T = serde_json::from_slice(&bytes).map_err(|_| SearchError::MalformedCursor)?;
     let canonical =
         serde_json_canonicalizer::to_vec(&cursor).map_err(|_| SearchError::MalformedCursor)?;
-    if canonical != bytes
-        || cursor.v != FORMAT
+    if canonical != bytes {
+        return Err(SearchError::MalformedCursor);
+    }
+    Ok(cursor)
+}
+
+fn decode_cursor(value: &str) -> Result<CursorBody, SearchError> {
+    let cursor: CursorBody = decode_signed_cursor(value)?;
+    if cursor.v != FORMAT
         || !matches!(cursor.score, 1_000 | 2_000 | 3_000)
         || validate_session_id(&cursor.session_id).is_err()
         || cursor
@@ -716,6 +853,22 @@ fn decode_cursor(value: &str) -> Result<CursorBody, SearchError> {
             .is_some_and(|value| !valid_session_filter(value))
         || cursor.normalized_query.is_empty()
         || normalize(&cursor.normalized_query) != cursor.normalized_query
+        || !valid_sha256_label(&cursor.catalog_digest)
+    {
+        return Err(SearchError::MalformedCursor);
+    }
+    Ok(cursor)
+}
+
+fn decode_list_cursor(value: &str) -> Result<ListCursorBody, SearchError> {
+    let cursor: ListCursorBody = decode_signed_cursor(value)?;
+    if cursor.v != FORMAT
+        || validate_session_id(&cursor.session_id).is_err()
+        || cursor
+            .session_filter
+            .as_deref()
+            .is_some_and(|value| !valid_session_filter(value))
+        || cursor.updated_at.is_empty()
         || !valid_sha256_label(&cursor.catalog_digest)
     {
         return Err(SearchError::MalformedCursor);

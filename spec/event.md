@@ -253,7 +253,10 @@ Its absence in historical records is not retroactively reinterpreted.
 
 ### tool_call (barrier when side-effectful)
 `{call: str, name: str, args: JsonValue | spilled, source: "provider",
-attempt: str, execution_tracked?: bool, provider_call?: str}`
+attempt: str, execution_tracked?: bool, provider_call?: str, category?: str}`
+`category`, when present, is a language-neutral lowercase machine token
+(`^[a-z][a-z0-9_-]*$`, 1...128 bytes) classifying the tool call without
+localized prose.
 `call` is the unique durable identity. `provider_call`, when present, retains
 its original provider wire identity. Provider IDs are response-scoped: a fresh
 response may reuse an earlier completed call's wire identity, with or without
@@ -280,8 +283,12 @@ remains an ambiguous side effect and must not be blindly replayed.
 ### tool_result
 `{call: str, outcome: "ok" | "error" | {aborted: "crash" | "recovered"} |
 {denied: str} | {withheld: "scan_failed" | "quarantined"},
-content?: [Block] | spilled, meta?: JsonValue}` — exactly one terminal
-result per call.
+content?: [Block] | spilled, meta?: JsonValue, category?: str,
+progress?: {completed: int, total: int, phase?: str, unit?: str}}` —
+exactly one terminal result per call. Optional `category`, `progress.phase`,
+and `progress.unit` are language-neutral lowercase machine tokens
+(`^[a-z][a-z0-9_-]*$`, 1...128 bytes); `progress.completed` and
+`progress.total` are nonnegative safe integers with `completed <= total`.
 
 ### approval_request (barrier — the hold marker)
 `{call: str, scope: str, question?: JsonValue}`
@@ -330,11 +337,13 @@ not add a public DTO field.
 ### error (barrier when it settles an attempt)
 `{recoverable: bool, classification: "provider_terminal" |
 "unresolved_dispatch" | "transport" | "rate_limit" | "tool" |
-"internal", attempt?: str, usage?: Usage, detail?: str, sealed?: {version:
-int, adapter: str, fragments: str | spilled}}` — `usage` is
-required exactly when `attempt` is present (the error settles that attempt)
-and forbidden otherwise. `unresolved_dispatch` is an attempt classification
-ONLY; it is never a settle reason (R11-4).
+"internal", attempt?: str, usage?: Usage, detail?: str, code?: str,
+remediation?: str, sealed?: {version: int, adapter: str, fragments: str |
+spilled}}` — `usage` is required exactly when `attempt` is present (the error
+settles that attempt) and forbidden otherwise. `unresolved_dispatch` is an
+attempt classification ONLY; it is never a settle reason (R11-4). Optional
+`code` and `remediation` are language-neutral lowercase machine tokens
+(`^[a-z][a-z0-9_-]*$`, 1...128 bytes) rather than localized prose.
 
 `sealed` is the **partial carrier**: allowed only on a recoverable
 `transport` error that settles an attempt, and written only when that

@@ -187,11 +187,160 @@ fn compact_title_source(value: &str) -> String {
     value.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+fn is_cjk_scalar(ch: char) -> bool {
+    matches!(
+        ch as u32,
+        0x3040..=0x30FF
+            | 0x3400..=0x4DBF
+            | 0x4E00..=0x9FFF
+            | 0xF900..=0xFAFF
+            | 0xAC00..=0xD7AF
+            | 0x20000..=0x2EBEF
+    )
+}
+
+fn is_combining_or_joiner(ch: char) -> bool {
+    matches!(
+        ch as u32,
+        0x0300..=0x036F
+            | 0x1AB0..=0x1AFF
+            | 0x1DC0..=0x1DFF
+            | 0x200D
+            | 0x20D0..=0x20FF
+            | 0xFE00..=0xFE0F
+            | 0xFE20..=0xFE2F
+    )
+}
+
+fn is_spaced_word_char(ch: char) -> bool {
+    ch.is_alphanumeric() && !is_cjk_scalar(ch)
+}
+
+fn is_token_separator(ch: char) -> bool {
+    matches!(ch, '-' | '_' | '/' | '.' | ':')
+}
+
+fn is_dangling_title_trailing(ch: char) -> bool {
+    ch.is_whitespace()
+        || matches!(
+            ch,
+            '-' | '–'
+                | '—'
+                | '_'
+                | '/'
+                | '\\'
+                | ','
+                | ';'
+                | ':'
+                | '.'
+                | '!'
+                | '?'
+                | '('
+                | '['
+                | '{'
+                | '<'
+                | '"'
+                | '\''
+                | '`'
+                | '“'
+                | '‘'
+                | '、'
+                | '，'
+                | '。'
+                | '：'
+                | '；'
+                | '！'
+                | '？'
+                | '（'
+                | '【'
+                | '《'
+                | '·'
+                | '&'
+                | '+'
+                | '='
+                | '|'
+        )
+}
+
+fn step_back_unicode_cluster(chars: &[(usize, char)], mut len: usize) -> usize {
+    while len > 0 {
+        let next = chars.get(len).map(|(_, ch)| *ch);
+        let prev = chars[len - 1].1;
+        if prev == '\u{200D}' || next.is_some_and(is_combining_or_joiner) {
+            len -= 1;
+        } else {
+            break;
+        }
+    }
+    len
+}
+
 fn bounded_title(value: &str) -> String {
-    value
-        .chars()
-        .take(AUTOMATIC_THREAD_TITLE_MAX_CHARS)
-        .collect()
+    let chars: Vec<(usize, char)> = value.char_indices().collect();
+    if chars.len() <= AUTOMATIC_THREAD_TITLE_MAX_CHARS {
+        return value.to_owned();
+    }
+    let max_prefix_chars = AUTOMATIC_THREAD_TITLE_MAX_CHARS - 1;
+    let min_boundary_chars = 12usize;
+
+    let safe_limit = step_back_unicode_cluster(&chars, max_prefix_chars);
+    let effective_limit = if safe_limit == 0 {
+        max_prefix_chars
+    } else {
+        safe_limit
+    };
+
+    let next_char = chars.get(effective_limit).map(|(_, ch)| *ch);
+    let prev_char = effective_limit.checked_sub(1).map(|idx| chars[idx].1);
+    let chopped_mid_word =
+        prev_char.is_some_and(is_spaced_word_char) && next_char.is_some_and(is_spaced_word_char);
+
+    let trim_candidate = |len: usize| -> &str {
+        let end_byte = chars.get(len).map_or(value.len(), |(idx, _)| *idx);
+        value[..end_byte].trim_end_matches(is_dangling_title_trailing)
+    };
+
+    let candidate = if !chopped_mid_word {
+        trim_candidate(effective_limit)
+    } else {
+        // Prefer a whitespace boundary when it preserves a meaningful prefix;
+        // otherwise fall back to a token separator before keeping the 39-char prefix.
+        let mut chosen = None;
+        for idx in (1..effective_limit).rev() {
+            if chars[idx].1.is_whitespace() {
+                let trimmed = trim_candidate(idx);
+                if trimmed.chars().count() >= min_boundary_chars {
+                    chosen = Some(trimmed);
+                    break;
+                }
+            }
+        }
+        if let Some(trimmed) = chosen {
+            trimmed
+        } else {
+            let mut sep_chosen = None;
+            for idx in (1..effective_limit).rev() {
+                if is_token_separator(chars[idx].1) {
+                    let trimmed = trim_candidate(idx);
+                    if trimmed.chars().count() >= min_boundary_chars {
+                        sep_chosen = Some(trimmed);
+                        break;
+                    }
+                }
+            }
+            sep_chosen.unwrap_or_else(|| trim_candidate(effective_limit))
+        }
+    };
+
+    let prefix = if candidate.is_empty() {
+        let end_byte = chars
+            .get(effective_limit)
+            .map_or(value.len(), |(idx, _)| *idx);
+        value[..end_byte].trim_end()
+    } else {
+        candidate
+    };
+    format!("{prefix}…")
 }
 
 fn deterministic_automatic_thread_title(input: &str) -> String {
@@ -7564,6 +7713,71 @@ mod tests {
                 .count(),
             AUTOMATIC_THREAD_TITLE_MAX_CHARS
         );
+    }
+
+    #[test]
+    fn bounded_title_respects_word_and_unicode_boundaries() {
+        let exact_40 = "Fix bug: auth fails when token expires!!";
+        assert_eq!(exact_40.chars().count(), 40);
+        assert_eq!(bounded_title(exact_40), exact_40);
+
+        // English sentence: avoids chopping "during" or "authentication" mid-word
+        // and trims dangling trailing punctuation/hyphens/whitespace.
+        let english = "Investigate why authentication fails - during cold startup";
+        let english_bounded = bounded_title(english);
+        assert!(english_bounded.chars().count() <= AUTOMATIC_THREAD_TITLE_MAX_CHARS);
+        assert_eq!(english_bounded, "Investigate why authentication fails…");
+
+        let english_exact_word_end = "Fix authentication token refresh policy on login";
+        assert_eq!(
+            bounded_title(english_exact_word_end),
+            "Fix authentication token refresh policy…"
+        );
+
+        // UUID / hyphenated IDs: avoids chopping a hex segment mid-token and trims dangling '-'.
+        let uuid_prefixed = "Debug 018f0000-0000-7000-8000-000000000001 failure";
+        let uuid_bounded = bounded_title(uuid_prefixed);
+        assert!(uuid_bounded.chars().count() <= AUTOMATIC_THREAD_TITLE_MAX_CHARS);
+        assert_eq!(uuid_bounded, "Debug 018f0000-0000-7000-8000…");
+
+        let hyphen_slug = "Review PR feat-tk-182-supervisor-schemas-update";
+        assert_eq!(
+            bounded_title(hyphen_slug),
+            "Review PR feat-tk-182-supervisor…"
+        );
+
+        // Single unbroken long token preserves a 39-char prefix + ellipsis.
+        let single_token = "SupercalifragilisticexpialidociousAuthenticationHandler";
+        let single_bounded = bounded_title(single_token);
+        assert_eq!(
+            single_bounded.chars().count(),
+            AUTOMATIC_THREAD_TITLE_MAX_CHARS
+        );
+        assert!(single_bounded.ends_with('…'));
+
+        // CJK <= 40 chars stays intact; > 40 chars preserves 39 characters + ellipsis.
+        let cjk_short =
+            "优化会话列表归档状态同步以及标题截断逻辑避免中文和英文混排被错误截断的问题";
+        assert_eq!(bounded_title(cjk_short), cjk_short);
+        let cjk = "优化会话列表归档状态同步以及标题截断逻辑避免中文和英文混排在各种边界处被错误截断的问题";
+        assert!(cjk.chars().count() > AUTOMATIC_THREAD_TITLE_MAX_CHARS);
+        let cjk_bounded = bounded_title(cjk);
+        assert_eq!(
+            cjk_bounded.chars().count(),
+            AUTOMATIC_THREAD_TITLE_MAX_CHARS
+        );
+        assert!(cjk_bounded.ends_with('…'));
+
+        // Mixed CJK + English avoids chopping trailing English word mid-token.
+        let mixed = "请帮我检查一下登录流程为什么会报 authentication_token_error";
+        let mixed_bounded = bounded_title(mixed);
+        assert!(mixed_bounded.chars().count() <= AUTOMATIC_THREAD_TITLE_MAX_CHARS);
+        assert_eq!(mixed_bounded, "请帮我检查一下登录流程为什么会报…");
+
+        let mixed_long_ident = "修复 authentication_token_expiration_handler_v2";
+        let mixed_ident_bounded = bounded_title(mixed_long_ident);
+        assert!(mixed_ident_bounded.chars().count() <= AUTOMATIC_THREAD_TITLE_MAX_CHARS);
+        assert_eq!(mixed_ident_bounded, "修复 authentication_token_expiration…");
     }
 
     #[test]
