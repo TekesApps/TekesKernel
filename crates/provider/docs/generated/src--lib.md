@@ -91,6 +91,7 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | `ToolChoice` | `request::ToolChoice` | `pub` |
 | `endpoint_origin` | `request::endpoint_origin` | `pub` |
 | `prepare` | `request::prepare` | `pub` |
+| `prepare_interaction_poll` | `request::prepare_interaction_poll` | `pub` |
 | `prepare_with_native_deferred_tools` | `request::prepare_with_native_deferred_tools` | `pub` |
 | `prepare_with_tool_choice` | `request::prepare_with_tool_choice` | `pub` |
 | `provider_query_key` | `request::provider_query_key` | `pub` |

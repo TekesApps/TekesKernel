@@ -18,15 +18,19 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | [workspace-service::git::require_repository](../../src/git.rs#L124) | function_item | `private` |  |
 | [workspace-service::git::query](../../src/git.rs#L151) | function_item | `pub` |  |
 | [workspace-service::git::status](../../src/git.rs#L234) | function_item | `private` |  |
-| [workspace-service::git::branches](../../src/git.rs#L331) | function_item | `private` |  |
-| [workspace-service::git::diff](../../src/git.rs#L390) | function_item | `private` |  |
-| [workspace-service::git::counts](../../src/git.rs#L521) | function_item | `private` |  |
-| [workspace-service::git::navigator_file](../../src/git.rs#L560) | function_item | `private` |  |
-| [workspace-service::git::repository_paths](../../src/git.rs#L575) | function_item | `private` |  |
-| [workspace-service::git::navigator](../../src/git.rs#L604) | function_item | `private` |  |
-| [workspace-service::git::MutationAuthority](../../src/git.rs#L731) | struct_item | `pub` |  |
-| [workspace-service::git::mutation_lock](../../src/git.rs#L741) | function_item | `private` |  |
-| [workspace-service::git::mutate](../../src/git.rs#L796) | function_item | `pub` |  |
+| [workspace-service::git::status_with_metadata](../../src/git.rs#L238) | function_item | `private` |  |
+| [workspace-service::git::branches](../../src/git.rs#L337) | function_item | `private` |  |
+| [workspace-service::git::diff](../../src/git.rs#L396) | function_item | `private` |  |
+| [workspace-service::git::counts](../../src/git.rs#L527) | function_item | `private` |  |
+| [workspace-service::git::counts_from_records](../../src/git.rs#L532) | function_item | `private` |  |
+| [workspace-service::git::navigator_file](../../src/git.rs#L572) | function_item | `private` |  |
+| [workspace-service::git::repository_paths](../../src/git.rs#L587) | function_item | `private` |  |
+| [workspace-service::git::OUTGOING_COMMIT_MARKER](../../src/git.rs#L616) | const_item | `private` |  |
+| [workspace-service::git::parse_outgoing_log](../../src/git.rs#L618) | function_item | `private` |  |
+| [workspace-service::git::navigator](../../src/git.rs#L688) | function_item | `private` |  |
+| [workspace-service::git::MutationAuthority](../../src/git.rs#L780) | struct_item | `pub` |  |
+| [workspace-service::git::mutation_lock](../../src/git.rs#L790) | function_item | `private` |  |
+| [workspace-service::git::mutate](../../src/git.rs#L845) | function_item | `pub` |  |
 
 ## Imports / reexports
 
@@ -55,7 +59,7 @@ Visibility is the declaration spelling; trait members and reexports require thei
 
 Edges below are syntactically resolved calls only, including private functions. Graphs partition callers into groups of 20; they are not execution order. All unresolved sites are listed below and in the JSON inventory.
 
-<details><summary>Functions 1–16: 48 direct edges</summary>
+<details><summary>Functions 1–19: 54 direct edges</summary>
 
 ```mermaid
 flowchart TD
@@ -63,69 +67,78 @@ flowchart TD
   n1["workspace-service::git::require_repository"]
   n2["workspace-service::git::query"]
   n3["workspace-service::git::status"]
-  n4["workspace-service::git::branches"]
-  n5["workspace-service::git::read"]
-  n6["workspace-service::git::diff"]
-  n7["workspace-service::git::run"]
-  n8["workspace-service::git::counts"]
-  n9["workspace-service::git::run_deadline"]
-  n10["workspace-service::git::navigator_file"]
-  n11["workspace-service::git::repository_paths"]
-  n12["workspace-service::git::navigator"]
-  n13["workspace-service::git::mutation_lock"]
-  n14["workspace-service::git::mutate"]
-  n15["workspace-service::git::checked"]
-  n16["workspace-service::fail"]
-  n17["workspace-service::locate"]
-  n18["workspace-service::bounded"]
-  n0 --> n7
-  n0 --> n15
-  n0 --> n16
-  n0 --> n17
+  n4["workspace-service::git::status_with_metadata"]
+  n5["workspace-service::git::branches"]
+  n6["workspace-service::git::read"]
+  n7["workspace-service::git::diff"]
+  n8["workspace-service::git::run"]
+  n9["workspace-service::git::counts"]
+  n10["workspace-service::git::counts_from_records"]
+  n11["workspace-service::git::run_deadline"]
+  n12["workspace-service::git::navigator_file"]
+  n13["workspace-service::git::repository_paths"]
+  n14["workspace-service::git::parse_outgoing_log"]
+  n15["workspace-service::git::navigator"]
+  n16["workspace-service::git::mutation_lock"]
+  n17["workspace-service::git::mutate"]
+  n18["workspace-service::git::checked"]
+  n19["workspace-service::fail"]
+  n20["workspace-service::locate"]
+  n21["workspace-service::bounded"]
+  n0 --> n8
+  n0 --> n18
+  n0 --> n19
+  n0 --> n20
   n1 --> n0
-  n1 --> n11
-  n1 --> n16
+  n1 --> n13
+  n1 --> n19
   n2 --> n1
   n2 --> n3
-  n2 --> n4
-  n2 --> n6
+  n2 --> n5
   n2 --> n7
-  n2 --> n12
+  n2 --> n8
   n2 --> n15
-  n2 --> n16
   n2 --> n18
-  n3 --> n7
-  n3 --> n15
-  n3 --> n16
-  n4 --> n7
-  n4 --> n15
-  n4 --> n16
-  n5 --> n16
-  n6 --> n3
-  n6 --> n7
-  n6 --> n15
-  n6 --> n16
-  n6 --> n17
-  n7 --> n9
-  n8 --> n16
-  n9 --> n16
-  n11 --> n16
-  n12 --> n0
-  n12 --> n7
-  n12 --> n8
-  n12 --> n10
-  n12 --> n11
-  n12 --> n15
-  n12 --> n16
-  n13 --> n16
-  n14 --> n1
-  n14 --> n3
-  n14 --> n7
-  n14 --> n9
-  n14 --> n13
-  n14 --> n15
-  n14 --> n16
-  n15 --> n16
+  n2 --> n19
+  n2 --> n21
+  n3 --> n4
+  n4 --> n8
+  n4 --> n18
+  n4 --> n19
+  n5 --> n8
+  n5 --> n18
+  n5 --> n19
+  n6 --> n19
+  n7 --> n3
+  n7 --> n8
+  n7 --> n18
+  n7 --> n19
+  n7 --> n20
+  n8 --> n11
+  n9 --> n10
+  n10 --> n19
+  n11 --> n19
+  n13 --> n19
+  n14 --> n10
+  n14 --> n12
+  n14 --> n19
+  n15 --> n0
+  n15 --> n4
+  n15 --> n8
+  n15 --> n12
+  n15 --> n13
+  n15 --> n14
+  n15 --> n18
+  n15 --> n19
+  n16 --> n19
+  n17 --> n1
+  n17 --> n3
+  n17 --> n8
+  n17 --> n11
+  n17 --> n16
+  n17 --> n18
+  n17 --> n19
+  n18 --> n19
 ```
 
 </details>
@@ -141,7 +154,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `read` | `(&mut reader)         .take` | [39](../../src/git.rs#L39) | receiver-type-required |
 | `read` | `bytes.len` | [43](../../src/git.rs#L43) | receiver-type-required |
 | `read` | `Err` | [44](../../src/git.rs#L44) | external-constructor-callback-or-unresolved |
-| `read` | `fail` | [44](../../src/git.rs#L44) | [workspace-service::fail](../../src/lib.rs#L23) |
+| `read` | `fail` | [44](../../src/git.rs#L44) | [workspace-service::fail](../../src/lib.rs#L24) |
 | `read` | `Ok` | [46](../../src/git.rs#L46) | external-constructor-callback-or-unresolved |
 | `run` | `run_deadline` | [50](../../src/git.rs#L50) | [workspace-service::git::run_deadline](../../src/git.rs#L53) |
 | `run` | `Duration::from_secs` | [50](../../src/git.rs#L50) | external-constructor-callback-or-unresolved |
@@ -174,14 +187,14 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run_deadline` | `child.kill` | [89](../../src/git.rs#L89) | receiver-type-required |
 | `run_deadline` | `child.wait` | [90](../../src/git.rs#L90) | receiver-type-required |
 | `run_deadline` | `Err` | [91](../../src/git.rs#L91) | external-constructor-callback-or-unresolved |
-| `run_deadline` | `fail` | [93](../../src/git.rs#L93) | [workspace-service::fail](../../src/lib.rs#L23) |
+| `run_deadline` | `fail` | [93](../../src/git.rs#L93) | [workspace-service::fail](../../src/lib.rs#L24) |
 | `checked` | `Some` | [100](../../src/git.rs#L100) | external-constructor-callback-or-unresolved |
 | `checked` | `Err` | [101](../../src/git.rs#L101) | external-constructor-callback-or-unresolved |
-| `checked` | `fail` | [101](../../src/git.rs#L101), [103](../../src/git.rs#L103) | [workspace-service::fail](../../src/lib.rs#L23) |
+| `checked` | `fail` | [101](../../src/git.rs#L101), [103](../../src/git.rs#L103) | [workspace-service::fail](../../src/lib.rs#L24) |
 | `checked` | `String::from_utf8_lossy` | [101](../../src/git.rs#L101) | external-constructor-callback-or-unresolved |
 | `checked` | `String::from_utf8(output.stdout).map_err` | [103](../../src/git.rs#L103) | receiver-type-required |
 | `checked` | `String::from_utf8` | [103](../../src/git.rs#L103) | external-constructor-callback-or-unresolved |
-| `repository` | `locate` | [107](../../src/git.rs#L107) | [workspace-service::locate](../../src/lib.rs#L54) |
+| `repository` | `locate` | [107](../../src/git.rs#L107) | [workspace-service::locate](../../src/lib.rs#L55) |
 | `repository` | `request.repository_path.as_deref().unwrap_or` | [107](../../src/git.rs#L107) | receiver-type-required |
 | `repository` | `request.repository_path.as_deref` | [107](../../src/git.rs#L107) | receiver-type-required |
 | `repository` | `run` | [108](../../src/git.rs#L108) | [workspace-service::git::run](../../src/git.rs#L49) |
@@ -195,30 +208,30 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `repository` | `checked` | [114](../../src/git.rs#L114) | [workspace-service::git::checked](../../src/git.rs#L99) |
 | `repository` | `path.starts_with` | [115](../../src/git.rs#L115) | receiver-type-required |
 | `repository` | `Err` | [116](../../src/git.rs#L116) | external-constructor-callback-or-unresolved |
-| `repository` | `fail` | [116](../../src/git.rs#L116) | [workspace-service::fail](../../src/lib.rs#L23) |
+| `repository` | `fail` | [116](../../src/git.rs#L116) | [workspace-service::fail](../../src/lib.rs#L24) |
 | `require_repository` | `repository` | [125](../../src/git.rs#L125), [143](../../src/git.rs#L143) | [workspace-service::git::repository](../../src/git.rs#L106) |
 | `require_repository` | `Ok` | [126](../../src/git.rs#L126), [144](../../src/git.rs#L144) | external-constructor-callback-or-unresolved |
 | `require_repository` | `request.repository_path.is_none` | [128](../../src/git.rs#L128) | receiver-type-required |
 | `require_repository` | `root.canonicalize` | [129](../../src/git.rs#L129) | receiver-type-required |
-| `require_repository` | `repository_paths` | [130](../../src/git.rs#L130) | [workspace-service::git::repository_paths](../../src/git.rs#L575) |
+| `require_repository` | `repository_paths` | [130](../../src/git.rs#L130) | [workspace-service::git::repository_paths](../../src/git.rs#L587) |
 | `require_repository` | `candidates.len` | [131](../../src/git.rs#L131) | receiver-type-required |
 | `require_repository` | `Err` | [132](../../src/git.rs#L132), [148](../../src/git.rs#L148) | external-constructor-callback-or-unresolved |
-| `require_repository` | `fail` | [132](../../src/git.rs#L132), [148](../../src/git.rs#L148) | [workspace-service::fail](../../src/lib.rs#L23) |
+| `require_repository` | `fail` | [132](../../src/git.rs#L132), [148](../../src/git.rs#L148) | [workspace-service::fail](../../src/lib.rs#L24) |
 | `require_repository` | `candidates.first` | [137](../../src/git.rs#L137) | receiver-type-required |
 | `require_repository` | `serde_json::from_value(json!({                 "workspaceId": request.workspace_id,                 "repositoryPath": path.strip_prefix(&root).unwrap().to_string_lossy()             }))             .unwrap` | [138](../../src/git.rs#L138) | receiver-type-required |
 | `require_repository` | `serde_json::from_value` | [138](../../src/git.rs#L138) | external-constructor-callback-or-unresolved |
 | `query` | `request.workspace_id.is_empty` | [152](../../src/git.rs#L152) | receiver-type-required |
 | `query` | `Err` | [153](../../src/git.rs#L153), [180](../../src/git.rs#L180), [219](../../src/git.rs#L219), [230](../../src/git.rs#L230) | external-constructor-callback-or-unresolved |
-| `query` | `fail` | [153](../../src/git.rs#L153), [180](../../src/git.rs#L180), [219](../../src/git.rs#L219), [230](../../src/git.rs#L230) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `query` | `navigator` | [156](../../src/git.rs#L156) | [workspace-service::git::navigator](../../src/git.rs#L604) |
+| `query` | `fail` | [153](../../src/git.rs#L153), [180](../../src/git.rs#L180), [219](../../src/git.rs#L219), [230](../../src/git.rs#L230) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `query` | `navigator` | [156](../../src/git.rs#L156) | [workspace-service::git::navigator](../../src/git.rs#L688) |
 | `query` | `request.include_clean.unwrap_or` | [156](../../src/git.rs#L156) | receiver-type-required |
 | `query` | `repository` | [159](../../src/git.rs#L159) | external-constructor-callback-or-unresolved |
 | `query` | `Ok` | [160](../../src/git.rs#L160), [194](../../src/git.rs#L194), [228](../../src/git.rs#L228) | external-constructor-callback-or-unresolved |
 | `query` | `require_repository` | [164](../../src/git.rs#L164) | [workspace-service::git::require_repository](../../src/git.rs#L124) |
 | `query` | `status` | [166](../../src/git.rs#L166) | [workspace-service::git::status](../../src/git.rs#L234) |
-| `query` | `branches` | [167](../../src/git.rs#L167) | [workspace-service::git::branches](../../src/git.rs#L331) |
-| `query` | `diff` | [168](../../src/git.rs#L168) | [workspace-service::git::diff](../../src/git.rs#L390) |
-| `query` | `bounded` | [170](../../src/git.rs#L170) | [workspace-service::bounded](../../src/lib.rs#L73) |
+| `query` | `branches` | [167](../../src/git.rs#L167) | [workspace-service::git::branches](../../src/git.rs#L337) |
+| `query` | `diff` | [168](../../src/git.rs#L168) | [workspace-service::git::diff](../../src/git.rs#L396) |
+| `query` | `bounded` | [170](../../src/git.rs#L170) | [workspace-service::bounded](../../src/lib.rs#L74) |
 | `query` | `request.offset.unwrap_or` | [171](../../src/git.rs#L171) | receiver-type-required |
 | `query` | `request.head.as_ref().is_some_and` | [173](../../src/git.rs#L173) | receiver-type-required |
 | `query` | `request.head.as_ref` | [173](../../src/git.rs#L173) | receiver-type-required |
@@ -245,310 +258,331 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `query` | `(commits.len() > limit).then_some` | [226](../../src/git.rs#L226) | receiver-type-required |
 | `query` | `commits.len` | [226](../../src/git.rs#L226) | receiver-type-required |
 | `query` | `commits.truncate` | [227](../../src/git.rs#L227) | receiver-type-required |
-| `status` | `checked` | [235](../../src/git.rs#L235), [320](../../src/git.rs#L320) | [workspace-service::git::checked](../../src/git.rs#L99) |
-| `status` | `run` | [236](../../src/git.rs#L236), [320](../../src/git.rs#L320) | [workspace-service::git::run](../../src/git.rs#L49) |
-| `status` | `raw.split` | [251](../../src/git.rs#L251) | receiver-type-required |
-| `status` | `Vec::new` | [252](../../src/git.rs#L252) | external-constructor-callback-or-unresolved |
-| `status` | `records.next` | [253](../../src/git.rs#L253) | receiver-type-required |
-| `status` | `row.is_empty` | [254](../../src/git.rs#L254) | receiver-type-required |
-| `status` | `row.strip_prefix` | [257](../../src/git.rs#L257), [261](../../src/git.rs#L261), [266](../../src/git.rs#L266), [268](../../src/git.rs#L268), [285](../../src/git.rs#L285) | receiver-type-required |
-| `status` | `ab.split(' ').collect::<Vec<_>>` | [269](../../src/git.rs#L269) | receiver-type-required |
-| `status` | `ab.split` | [269](../../src/git.rs#L269) | receiver-type-required |
-| `status` | `parts.len` | [270](../../src/git.rs#L270) | receiver-type-required |
-| `status` | `Err` | [271](../../src/git.rs#L271), [296](../../src/git.rs#L296), [310](../../src/git.rs#L310) | external-constructor-callback-or-unresolved |
-| `status` | `fail` | [271](../../src/git.rs#L271), [296](../../src/git.rs#L296), [305](../../src/git.rs#L305), [310](../../src/git.rs#L310), [324](../../src/git.rs#L324) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `status` | `changes.push` | [286](../../src/git.rs#L286), [308](../../src/git.rs#L308) | receiver-type-required |
-| `status` | `row.starts_with` | [287](../../src/git.rs#L287), [309](../../src/git.rs#L309) | receiver-type-required |
-| `status` | `row.as_bytes` | [288](../../src/git.rs#L288) | receiver-type-required |
-| `status` | `row.splitn(count + 1, ' ').collect::<Vec<_>>` | [294](../../src/git.rs#L294) | receiver-type-required |
-| `status` | `row.splitn` | [294](../../src/git.rs#L294) | receiver-type-required |
-| `status` | `fields.len` | [295](../../src/git.rs#L295) | receiver-type-required |
-| `status` | `fields[1].len` | [295](../../src/git.rs#L295) | receiver-type-required |
-| `status` | `fields[1].is_ascii` | [295](../../src/git.rs#L295) | receiver-type-required |
-| `status` | `records                     .next()                     .filter(&#124;s&#124; !s.is_empty())                     .ok_or_else` | [302](../../src/git.rs#L302) | receiver-type-required |
-| `status` | `records                     .next()                     .filter` | [302](../../src/git.rs#L302) | receiver-type-required |
-| `status` | `records                     .next` | [302](../../src/git.rs#L302) | receiver-type-required |
-| `status` | `s.is_empty` | [304](../../src/git.rs#L304) | receiver-type-required |
-| `status` | `value["head"].as_str` | [319](../../src/git.rs#L319) | receiver-type-required |
-| `status` | `metadata             .trim_end_matches('\n')             .split_once('\0')             .ok_or_else` | [321](../../src/git.rs#L321) | receiver-type-required |
-| `status` | `metadata             .trim_end_matches('\n')             .split_once` | [321](../../src/git.rs#L321) | receiver-type-required |
-| `status` | `metadata             .trim_end_matches` | [321](../../src/git.rs#L321) | receiver-type-required |
-| `status` | `Ok` | [328](../../src/git.rs#L328) | external-constructor-callback-or-unresolved |
-| `branches` | `checked` | [332](../../src/git.rs#L332), [361](../../src/git.rs#L361), [371](../../src/git.rs#L371) | [workspace-service::git::checked](../../src/git.rs#L99) |
-| `branches` | `run` | [332](../../src/git.rs#L332), [350](../../src/git.rs#L350), [372](../../src/git.rs#L372) | [workspace-service::git::run](../../src/git.rs#L49) |
-| `branches` | `raw.split('\0').collect::<Vec<_>>` | [333](../../src/git.rs#L333) | receiver-type-required |
-| `branches` | `raw.split` | [333](../../src/git.rs#L333) | receiver-type-required |
-| `branches` | `Vec::new` | [334](../../src/git.rs#L334) | external-constructor-callback-or-unresolved |
-| `branches` | `fields.chunks_exact` | [335](../../src/git.rs#L335) | receiver-type-required |
-| `branches` | `row[0].strip_prefix('\n').unwrap_or` | [336](../../src/git.rs#L336) | receiver-type-required |
-| `branches` | `row[0].strip_prefix` | [336](../../src/git.rs#L336) | receiver-type-required |
-| `branches` | `tracking                 .split_once(key)                 .and_then(&#124;(_, tail)&#124; tail.split(&#124;c: char&#124; !c.is_ascii_digit()).next())                 .and_then(&#124;n&#124; n.parse().ok())                 .unwrap_or` | [339](../../src/git.rs#L339) | receiver-type-required |
-| `branches` | `tracking                 .split_once(key)                 .and_then(&#124;(_, tail)&#124; tail.split(&#124;c: char&#124; !c.is_ascii_digit()).next())                 .and_then` | [339](../../src/git.rs#L339) | receiver-type-required |
-| `branches` | `tracking                 .split_once(key)                 .and_then` | [339](../../src/git.rs#L339) | receiver-type-required |
-| `branches` | `tracking                 .split_once` | [339](../../src/git.rs#L339) | receiver-type-required |
-| `branches` | `tail.split(&#124;c: char&#124; !c.is_ascii_digit()).next` | [341](../../src/git.rs#L341) | receiver-type-required |
-| `branches` | `tail.split` | [341](../../src/git.rs#L341) | receiver-type-required |
-| `branches` | `c.is_ascii_digit` | [341](../../src/git.rs#L341) | receiver-type-required |
-| `branches` | `n.parse().ok` | [342](../../src/git.rs#L342) | receiver-type-required |
-| `branches` | `n.parse` | [342](../../src/git.rs#L342) | receiver-type-required |
-| `branches` | `row[2].is_empty` | [345](../../src/git.rs#L345) | receiver-type-required |
-| `branches` | `branches.push` | [346](../../src/git.rs#L346) | receiver-type-required |
-| `branches` | `Some` | [360](../../src/git.rs#L360), [361](../../src/git.rs#L361), [362](../../src/git.rs#L362) | external-constructor-callback-or-unresolved |
-| `branches` | `checked(remote)?.trim().to_owned` | [361](../../src/git.rs#L361) | receiver-type-required |
-| `branches` | `checked(remote)?.trim` | [361](../../src/git.rs#L361) | receiver-type-required |
-| `branches` | `["main", "master"]             .iter()             .find(&#124;name&#124; branches.iter().any(&#124;b&#124; b["name"] == **name))             .map` | [363](../../src/git.rs#L363) | receiver-type-required |
-| `branches` | `["main", "master"]             .iter()             .find` | [363](../../src/git.rs#L363) | receiver-type-required |
-| `branches` | `["main", "master"]             .iter` | [363](../../src/git.rs#L363) | receiver-type-required |
-| `branches` | `branches.iter().any` | [365](../../src/git.rs#L365) | receiver-type-required |
-| `branches` | `branches.iter` | [365](../../src/git.rs#L365) | receiver-type-required |
-| `branches` | `s.to_string` | [366](../../src/git.rs#L366) | receiver-type-required |
-| `branches` | `Err` | [368](../../src/git.rs#L368) | external-constructor-callback-or-unresolved |
-| `branches` | `fail` | [368](../../src/git.rs#L368) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `branches` | `String::from_utf8_lossy` | [368](../../src/git.rs#L368) | external-constructor-callback-or-unresolved |
-| `branches` | `Ok` | [387](../../src/git.rs#L387) | external-constructor-callback-or-unresolved |
-| `diff` | `request.paths.as_deref().unwrap_or` | [391](../../src/git.rs#L391) | receiver-type-required |
-| `diff` | `request.paths.as_deref` | [391](../../src/git.rs#L391) | receiver-type-required |
-| `diff` | `path.is_empty` | [393](../../src/git.rs#L393) | receiver-type-required |
-| `diff` | `path.contains` | [394](../../src/git.rs#L394) | receiver-type-required |
-| `diff` | `Path::new(path).is_absolute` | [395](../../src/git.rs#L395) | receiver-type-required |
-| `diff` | `Path::new` | [395](../../src/git.rs#L395) | external-constructor-callback-or-unresolved |
-| `diff` | `path.split(['/', '\\']).any` | [396](../../src/git.rs#L396) | receiver-type-required |
-| `diff` | `path.split` | [396](../../src/git.rs#L396) | receiver-type-required |
-| `diff` | `Err` | [398](../../src/git.rs#L398), [425](../../src/git.rs#L425), [469](../../src/git.rs#L469), [489](../../src/git.rs#L489), [511](../../src/git.rs#L511) | external-constructor-callback-or-unresolved |
-| `diff` | `fail` | [398](../../src/git.rs#L398), [425](../../src/git.rs#L425), [469](../../src/git.rs#L469), [489](../../src/git.rs#L489), [511](../../src/git.rs#L511) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `diff` | `request.scope.as_deref().unwrap_or` | [404](../../src/git.rs#L404) | receiver-type-required |
-| `diff` | `request.scope.as_deref` | [404](../../src/git.rs#L404) | receiver-type-required |
-| `diff` | `request                 .revision                 .as_deref()                 .unwrap_or` | [416](../../src/git.rs#L416) | receiver-type-required |
-| `diff` | `request                 .revision                 .as_deref` | [416](../../src/git.rs#L416) | receiver-type-required |
-| `diff` | `revision.is_empty` | [424](../../src/git.rs#L424) | receiver-type-required |
-| `diff` | `revision.contains` | [424](../../src/git.rs#L424) | receiver-type-required |
-| `diff` | `revision.len` | [424](../../src/git.rs#L424) | receiver-type-required |
-| `diff` | `checked` | [427](../../src/git.rs#L427), [453](../../src/git.rs#L453), [466](../../src/git.rs#L466), [473](../../src/git.rs#L473), [509](../../src/git.rs#L509) | [workspace-service::git::checked](../../src/git.rs#L99) |
-| `diff` | `run` | [428](../../src/git.rs#L428), [453](../../src/git.rs#L453), [460](../../src/git.rs#L460), [473](../../src/git.rs#L473), [491](../../src/git.rs#L491) | [workspace-service::git::run](../../src/git.rs#L49) |
-| `diff` | `resolved_revision.trim` | [453](../../src/git.rs#L453) | receiver-type-required |
-| `diff` | `args.push` | [454](../../src/git.rs#L454), [457](../../src/git.rs#L457), [462](../../src/git.rs#L462), [464](../../src/git.rs#L464), [471](../../src/git.rs#L471) | receiver-type-required |
-| `diff` | `ancestor.trim` | [454](../../src/git.rs#L454) | receiver-type-required |
-| `diff` | `Some` | [461](../../src/git.rs#L461), [463](../../src/git.rs#L463), [506](../../src/git.rs#L506), [507](../../src/git.rs#L507) | external-constructor-callback-or-unresolved |
-| `diff` | `args.extend` | [472](../../src/git.rs#L472) | receiver-type-required |
-| `diff` | `paths.iter().map` | [472](../../src/git.rs#L472) | receiver-type-required |
-| `diff` | `paths.iter` | [472](../../src/git.rs#L472) | receiver-type-required |
-| `diff` | `paths.is_empty` | [474](../../src/git.rs#L474) | receiver-type-required |
-| `diff` | `status` | [475](../../src/git.rs#L475) | [workspace-service::git::status](../../src/git.rs#L234) |
-| `diff` | `std::collections::BTreeSet::new` | [476](../../src/git.rs#L476) | external-constructor-callback-or-unresolved |
-| `diff` | `seen.insert` | [478](../../src/git.rs#L478) | receiver-type-required |
-| `diff` | `state["changes"]                     .as_array()                     .unwrap()                     .iter()                     .any` | [479](../../src/git.rs#L479) | receiver-type-required |
-| `diff` | `state["changes"]                     .as_array()                     .unwrap()                     .iter` | [479](../../src/git.rs#L479) | receiver-type-required |
-| `diff` | `state["changes"]                     .as_array()                     .unwrap` | [479](../../src/git.rs#L479) | receiver-type-required |
-| `diff` | `state["changes"]                     .as_array` | [479](../../src/git.rs#L479) | receiver-type-required |
-| `diff` | `locate` | [487](../../src/git.rs#L487) | [workspace-service::locate](../../src/lib.rs#L54) |
-| `diff` | `target.metadata()?.is_file` | [488](../../src/git.rs#L488) | receiver-type-required |
-| `diff` | `target.metadata` | [488](../../src/git.rs#L488) | receiver-type-required |
-| `diff` | `unified.push_str` | [509](../../src/git.rs#L509) | receiver-type-required |
-| `diff` | `unified.len` | [510](../../src/git.rs#L510) | receiver-type-required |
-| `diff` | `Ok` | [515](../../src/git.rs#L515) | external-constructor-callback-or-unresolved |
-| `counts` | `raw.split` | [522](../../src/git.rs#L522) | receiver-type-required |
-| `counts` | `std::collections::BTreeMap::new` | [523](../../src/git.rs#L523) | external-constructor-callback-or-unresolved |
-| `counts` | `records.next` | [524](../../src/git.rs#L524) | receiver-type-required |
-| `counts` | `row.is_empty` | [525](../../src/git.rs#L525) | receiver-type-required |
-| `counts` | `row.splitn(3, '\t').collect::<Vec<_>>` | [528](../../src/git.rs#L528) | receiver-type-required |
-| `counts` | `row.splitn` | [528](../../src/git.rs#L528) | receiver-type-required |
-| `counts` | `fields.len` | [529](../../src/git.rs#L529) | receiver-type-required |
-| `counts` | `Err` | [530](../../src/git.rs#L530) | external-constructor-callback-or-unresolved |
-| `counts` | `fail` | [530](../../src/git.rs#L530), [538](../../src/git.rs#L538), [547](../../src/git.rs#L547), [551](../../src/git.rs#L551) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `counts` | `Ok` | [534](../../src/git.rs#L534), [557](../../src/git.rs#L557) | external-constructor-callback-or-unresolved |
-| `counts` | `s.parse()                     .map(Some)                     .map_err` | [536](../../src/git.rs#L536) | receiver-type-required |
-| `counts` | `s.parse()                     .map` | [536](../../src/git.rs#L536) | receiver-type-required |
-| `counts` | `s.parse` | [536](../../src/git.rs#L536) | receiver-type-required |
-| `counts` | `parse` | [541](../../src/git.rs#L541), [542](../../src/git.rs#L542) | external-constructor-callback-or-unresolved |
-| `counts` | `fields[2].is_empty` | [543](../../src/git.rs#L543) | receiver-type-required |
-| `counts` | `records                 .next()                 .filter(&#124;s&#124; !s.is_empty())                 .ok_or_else` | [544](../../src/git.rs#L544), [548](../../src/git.rs#L548) | receiver-type-required |
-| `counts` | `records                 .next()                 .filter` | [544](../../src/git.rs#L544), [548](../../src/git.rs#L548) | receiver-type-required |
-| `counts` | `records                 .next` | [544](../../src/git.rs#L544), [548](../../src/git.rs#L548) | receiver-type-required |
-| `counts` | `s.is_empty` | [546](../../src/git.rs#L546), [550](../../src/git.rs#L550) | receiver-type-required |
-| `counts` | `result.insert` | [555](../../src/git.rs#L555) | receiver-type-required |
-| `counts` | `path.to_owned` | [555](../../src/git.rs#L555) | receiver-type-required |
-| `navigator_file` | `counts.get` | [567](../../src/git.rs#L567) | receiver-type-required |
-| `navigator_file` | `count[key].clone` | [569](../../src/git.rs#L569) | receiver-type-required |
-| `repository_paths` | `Vec::new` | [576](../../src/git.rs#L576) | external-constructor-callback-or-unresolved |
-| `repository_paths` | `std::fs::symlink_metadata` | [578](../../src/git.rs#L578) | external-constructor-callback-or-unresolved |
-| `repository_paths` | `path.join` | [578](../../src/git.rs#L578) | receiver-type-required |
-| `repository_paths` | `Ok` | [579](../../src/git.rs#L579), [580](../../src/git.rs#L580), [601](../../src/git.rs#L601) | external-constructor-callback-or-unresolved |
-| `repository_paths` | `e.kind` | [580](../../src/git.rs#L580) | receiver-type-required |
-| `repository_paths` | `Err` | [581](../../src/git.rs#L581), [593](../../src/git.rs#L593) | external-constructor-callback-or-unresolved |
-| `repository_paths` | `e.into` | [581](../../src/git.rs#L581) | receiver-type-required |
-| `repository_paths` | `marker` | [584](../../src/git.rs#L584), [595](../../src/git.rs#L595) | external-constructor-callback-or-unresolved |
-| `repository_paths` | `paths.push` | [585](../../src/git.rs#L585), [596](../../src/git.rs#L596) | receiver-type-required |
-| `repository_paths` | `root.to_path_buf` | [585](../../src/git.rs#L585) | receiver-type-required |
-| `repository_paths` | `std::fs::read_dir` | [588](../../src/git.rs#L588) | external-constructor-callback-or-unresolved |
-| `repository_paths` | `child.file_type()?.is_dir` | [590](../../src/git.rs#L590) | receiver-type-required |
-| `repository_paths` | `child.file_type` | [590](../../src/git.rs#L590) | receiver-type-required |
-| `repository_paths` | `child.file_name().to_string_lossy().starts_with` | [590](../../src/git.rs#L590) | receiver-type-required |
-| `repository_paths` | `child.file_name().to_string_lossy` | [590](../../src/git.rs#L590) | receiver-type-required |
-| `repository_paths` | `child.file_name` | [590](../../src/git.rs#L590) | receiver-type-required |
-| `repository_paths` | `fail` | [593](../../src/git.rs#L593) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `repository_paths` | `child.path` | [595](../../src/git.rs#L595), [596](../../src/git.rs#L596) | receiver-type-required |
-| `repository_paths` | `paths.sort` | [600](../../src/git.rs#L600) | receiver-type-required |
-| `navigator` | `workspace.canonicalize` | [605](../../src/git.rs#L605) | receiver-type-required |
-| `navigator` | `repository_paths` | [606](../../src/git.rs#L606) | [workspace-service::git::repository_paths](../../src/git.rs#L575) |
-| `navigator` | `Vec::new` | [607](../../src/git.rs#L607), [657](../../src/git.rs#L657), [690](../../src/git.rs#L690) | external-constructor-callback-or-unresolved |
-| `navigator` | `serde_json::from_value(json!({"workspaceId":"internal", "repositoryPath":path.strip_prefix(&root).unwrap().to_string_lossy()})).unwrap` | [610](../../src/git.rs#L610) | receiver-type-required |
-| `navigator` | `serde_json::from_value` | [610](../../src/git.rs#L610) | external-constructor-callback-or-unresolved |
-| `navigator` | `repository(&root, &request)             .await?             .ok_or_else` | [611](../../src/git.rs#L611) | receiver-type-required |
-| `navigator` | `repository` | [611](../../src/git.rs#L611) | [workspace-service::git::repository](../../src/git.rs#L106) |
-| `navigator` | `fail` | [613](../../src/git.rs#L613), [668](../../src/git.rs#L668), [698](../../src/git.rs#L698), [704](../../src/git.rs#L704) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `navigator` | `status` | [614](../../src/git.rs#L614) | external-constructor-callback-or-unresolved |
-| `navigator` | `state["head"].is_null` | [615](../../src/git.rs#L615) | receiver-type-required |
-| `navigator` | `counts` | [620](../../src/git.rs#L620) | external-constructor-callback-or-unresolved |
-| `navigator` | `checked` | [620](../../src/git.rs#L620), [659](../../src/git.rs#L659), [661](../../src/git.rs#L661), [664](../../src/git.rs#L664), [670](../../src/git.rs#L670), [686](../../src/git.rs#L686), [688](../../src/git.rs#L688) | [workspace-service::git::checked](../../src/git.rs#L99) |
-| `navigator` | `run` | [621](../../src/git.rs#L621), [659](../../src/git.rs#L659), [661](../../src/git.rs#L661), [664](../../src/git.rs#L664), [670](../../src/git.rs#L670), [686](../../src/git.rs#L686), [688](../../src/git.rs#L688) | [workspace-service::git::run](../../src/git.rs#L49) |
-| `navigator` | `state["changes"]             .as_array()             .unwrap()             .iter()             .map(&#124;change&#124; {                 let status = if change["isConflict"] == true {                     "U"                 } else if change["kind"] == "untracked" {                     "?"                 } else if change["workTreeStatus"] != "." {                     change["workTreeStatus"].as_str().unwrap()                 } else {                     change["indexStatus"].as_str().unwrap()                 };                 navigator_file(                     change["path"].as_str().unwrap(),                     change["originalPath"].as_str(),                     status,                     &counts,                 )             })             .collect::<Vec<_>>` | [635](../../src/git.rs#L635) | receiver-type-required |
-| `navigator` | `state["changes"]             .as_array()             .unwrap()             .iter()             .map` | [635](../../src/git.rs#L635) | receiver-type-required |
-| `navigator` | `state["changes"]             .as_array()             .unwrap()             .iter` | [635](../../src/git.rs#L635) | receiver-type-required |
-| `navigator` | `state["changes"]             .as_array()             .unwrap` | [635](../../src/git.rs#L635) | receiver-type-required |
-| `navigator` | `state["changes"]             .as_array` | [635](../../src/git.rs#L635) | receiver-type-required |
-| `navigator` | `change["workTreeStatus"].as_str().unwrap` | [645](../../src/git.rs#L645) | receiver-type-required |
-| `navigator` | `change["workTreeStatus"].as_str` | [645](../../src/git.rs#L645) | receiver-type-required |
-| `navigator` | `change["indexStatus"].as_str().unwrap` | [647](../../src/git.rs#L647) | receiver-type-required |
-| `navigator` | `change["indexStatus"].as_str` | [647](../../src/git.rs#L647) | receiver-type-required |
-| `navigator` | `navigator_file` | [649](../../src/git.rs#L649), [708](../../src/git.rs#L708) | [workspace-service::git::navigator_file](../../src/git.rs#L560) |
-| `navigator` | `change["path"].as_str().unwrap` | [650](../../src/git.rs#L650) | receiver-type-required |
-| `navigator` | `change["path"].as_str` | [650](../../src/git.rs#L650) | receiver-type-required |
-| `navigator` | `change["originalPath"].as_str` | [651](../../src/git.rs#L651) | receiver-type-required |
-| `navigator` | `state["upstream"].is_string` | [658](../../src/git.rs#L658) | receiver-type-required |
-| `navigator` | `state["ahead"].as_u64().unwrap_or` | [658](../../src/git.rs#L658) | receiver-type-required |
-| `navigator` | `state["ahead"].as_u64` | [658](../../src/git.rs#L658) | receiver-type-required |
-| `navigator` | `commits.lines` | [662](../../src/git.rs#L662) | receiver-type-required |
-| `navigator` | `header                     .trim_end_matches('\n')                     .split_once('\0')                     .ok_or_else` | [665](../../src/git.rs#L665) | receiver-type-required |
-| `navigator` | `header                     .trim_end_matches('\n')                     .split_once` | [665](../../src/git.rs#L665) | receiver-type-required |
-| `navigator` | `header                     .trim_end_matches` | [665](../../src/git.rs#L665) | receiver-type-required |
-| `navigator` | `parents.split_whitespace().nth` | [680](../../src/git.rs#L680) | receiver-type-required |
-| `navigator` | `parents.split_whitespace` | [680](../../src/git.rs#L680) | receiver-type-required |
-| `navigator` | `args.push` | [681](../../src/git.rs#L681), [683](../../src/git.rs#L683) | receiver-type-required |
-| `navigator` | `args.clone` | [684](../../src/git.rs#L684) | receiver-type-required |
-| `navigator` | `count_args.extend` | [685](../../src/git.rs#L685) | receiver-type-required |
-| `navigator` | `self::counts` | [686](../../src/git.rs#L686) | [workspace-service::git::counts](../../src/git.rs#L521) |
-| `navigator` | `args.extend` | [687](../../src/git.rs#L687) | receiver-type-required |
-| `navigator` | `raw.split` | [689](../../src/git.rs#L689) | receiver-type-required |
-| `navigator` | `records.next` | [691](../../src/git.rs#L691) | receiver-type-required |
-| `navigator` | `status.is_empty` | [692](../../src/git.rs#L692) | receiver-type-required |
-| `navigator` | `records                         .next()                         .filter(&#124;s&#124; !s.is_empty())                         .ok_or_else` | [695](../../src/git.rs#L695) | receiver-type-required |
-| `navigator` | `records                         .next()                         .filter` | [695](../../src/git.rs#L695) | receiver-type-required |
-| `navigator` | `records                         .next` | [695](../../src/git.rs#L695) | receiver-type-required |
-| `navigator` | `s.is_empty` | [697](../../src/git.rs#L697), [703](../../src/git.rs#L703) | receiver-type-required |
-| `navigator` | `status.starts_with` | [699](../../src/git.rs#L699) | receiver-type-required |
-| `navigator` | `records                             .next()                             .filter(&#124;s&#124; !s.is_empty())                             .ok_or_else` | [701](../../src/git.rs#L701) | receiver-type-required |
-| `navigator` | `records                             .next()                             .filter` | [701](../../src/git.rs#L701) | receiver-type-required |
-| `navigator` | `records                             .next` | [701](../../src/git.rs#L701) | receiver-type-required |
-| `navigator` | `files.push` | [708](../../src/git.rs#L708) | receiver-type-required |
-| `navigator` | `renamed.then_some` | [710](../../src/git.rs#L710) | receiver-type-required |
-| `navigator` | `outgoing.push` | [715](../../src/git.rs#L715) | receiver-type-required |
-| `navigator` | `uncommitted.is_empty` | [720](../../src/git.rs#L720) | receiver-type-required |
-| `navigator` | `outgoing.is_empty` | [720](../../src/git.rs#L720) | receiver-type-required |
-| `navigator` | `repositories.push` | [721](../../src/git.rs#L721) | receiver-type-required |
-| `navigator` | `Ok` | [725](../../src/git.rs#L725) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `authority         .allowed_operations         .iter()         .any` | [746](../../src/git.rs#L746) | receiver-type-required |
-| `mutation_lock` | `authority         .allowed_operations         .iter` | [746](../../src/git.rs#L746) | receiver-type-required |
-| `mutation_lock` | `Err` | [751](../../src/git.rs#L751), [760](../../src/git.rs#L760), [763](../../src/git.rs#L763), [787](../../src/git.rs#L787), [791](../../src/git.rs#L791) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `fail` | [751](../../src/git.rs#L751), [760](../../src/git.rs#L760), [763](../../src/git.rs#L763), [787](../../src/git.rs#L787) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `mutation_lock` | `candidate.is_absolute` | [755](../../src/git.rs#L755) | receiver-type-required |
-| `mutation_lock` | `candidate.canonicalize` | [755](../../src/git.rs#L755) | receiver-type-required |
-| `mutation_lock` | `authority.state_root.is_absolute` | [762](../../src/git.rs#L762) | receiver-type-required |
-| `mutation_lock` | `authority.state_root.join` | [769](../../src/git.rs#L769) | receiver-type-required |
-| `mutation_lock` | `std::fs::create_dir_all` | [770](../../src/git.rs#L770) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `std::fs::OpenOptions::new()         .create(true)         .truncate(false)         .read(true)         .write(true)         .open` | [775](../../src/git.rs#L775) | receiver-type-required |
-| `mutation_lock` | `std::fs::OpenOptions::new()         .create(true)         .truncate(false)         .read(true)         .write` | [775](../../src/git.rs#L775) | receiver-type-required |
-| `mutation_lock` | `std::fs::OpenOptions::new()         .create(true)         .truncate(false)         .read` | [775](../../src/git.rs#L775) | receiver-type-required |
-| `mutation_lock` | `std::fs::OpenOptions::new()         .create(true)         .truncate` | [775](../../src/git.rs#L775) | receiver-type-required |
-| `mutation_lock` | `std::fs::OpenOptions::new()         .create` | [775](../../src/git.rs#L775) | receiver-type-required |
-| `mutation_lock` | `std::fs::OpenOptions::new` | [775](../../src/git.rs#L775) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `directory.join` | [780](../../src/git.rs#L780) | receiver-type-required |
-| `mutation_lock` | `std::time::Instant::now` | [781](../../src/git.rs#L781) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `rustix::fs::flock` | [783](../../src/git.rs#L783) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `Ok` | [784](../../src/git.rs#L784) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `start.elapsed` | [786](../../src/git.rs#L786) | receiver-type-required |
-| `mutation_lock` | `Duration::from_secs` | [786](../../src/git.rs#L786) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `tokio::time::sleep` | [789](../../src/git.rs#L789) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `Duration::from_millis` | [789](../../src/git.rs#L789) | external-constructor-callback-or-unresolved |
-| `mutation_lock` | `std::io::Error::from(error).into` | [791](../../src/git.rs#L791) | receiver-type-required |
-| `mutation_lock` | `std::io::Error::from` | [791](../../src/git.rs#L791) | external-constructor-callback-or-unresolved |
-| `mutate` | `authority.ok_or_else` | [803](../../src/git.rs#L803) | receiver-type-required |
-| `mutate` | `fail` | [803](../../src/git.rs#L803), [805](../../src/git.rs#L805), [814](../../src/git.rs#L814), [816](../../src/git.rs#L816), [825](../../src/git.rs#L825), [841](../../src/git.rs#L841), [846](../../src/git.rs#L846), [853](../../src/git.rs#L853), [859](../../src/git.rs#L859), [867](../../src/git.rs#L867), [911](../../src/git.rs#L911), [921](../../src/git.rs#L921), [929](../../src/git.rs#L929), [933](../../src/git.rs#L933), [936](../../src/git.rs#L936), [943](../../src/git.rs#L943), [947](../../src/git.rs#L947) | [workspace-service::fail](../../src/lib.rs#L23) |
-| `mutate` | `request.workspace_id.is_empty` | [804](../../src/git.rs#L804) | receiver-type-required |
-| `mutate` | `Err` | [805](../../src/git.rs#L805), [814](../../src/git.rs#L814), [816](../../src/git.rs#L816), [853](../../src/git.rs#L853), [859](../../src/git.rs#L859), [929](../../src/git.rs#L929), [943](../../src/git.rs#L943), [947](../../src/git.rs#L947) | external-constructor-callback-or-unresolved |
-| `mutate` | `require_repository` | [807](../../src/git.rs#L807) | [workspace-service::git::require_repository](../../src/git.rs#L124) |
-| `mutate` | `request.operation.as_deref` | [811](../../src/git.rs#L811) | receiver-type-required |
-| `mutate` | `mutation_lock` | [818](../../src/git.rs#L818) | [workspace-service::git::mutation_lock](../../src/git.rs#L741) |
-| `mutate` | `request                 .name                 .as_deref()                 .filter(&#124;name&#124; !name.is_empty() && !name.starts_with('-') && !name.contains('\0'))                 .ok_or_else` | [821](../../src/git.rs#L821) | receiver-type-required |
-| `mutate` | `request                 .name                 .as_deref()                 .filter` | [821](../../src/git.rs#L821) | receiver-type-required |
-| `mutate` | `request                 .name                 .as_deref` | [821](../../src/git.rs#L821) | receiver-type-required |
-| `mutate` | `name.is_empty` | [824](../../src/git.rs#L824) | receiver-type-required |
-| `mutate` | `name.starts_with` | [824](../../src/git.rs#L824) | receiver-type-required |
-| `mutate` | `name.contains` | [824](../../src/git.rs#L824) | receiver-type-required |
-| `mutate` | `checked` | [826](../../src/git.rs#L826), [833](../../src/git.rs#L833), [879](../../src/git.rs#L879), [900](../../src/git.rs#L900), [902](../../src/git.rs#L902), [903](../../src/git.rs#L903), [907](../../src/git.rs#L907), [952](../../src/git.rs#L952), [973](../../src/git.rs#L973), [980](../../src/git.rs#L980) | [workspace-service::git::checked](../../src/git.rs#L99) |
-| `mutate` | `run` | [826](../../src/git.rs#L826), [833](../../src/git.rs#L833), [879](../../src/git.rs#L879), [891](../../src/git.rs#L891), [900](../../src/git.rs#L900), [903](../../src/git.rs#L903), [907](../../src/git.rs#L907), [974](../../src/git.rs#L974), [981](../../src/git.rs#L981) | [workspace-service::git::run](../../src/git.rs#L49) |
-| `mutate` | `Ok` | [834](../../src/git.rs#L834), [912](../../src/git.rs#L912), [992](../../src/git.rs#L992) | external-constructor-callback-or-unresolved |
-| `mutate` | `request                 .message                 .as_deref()                 .filter(&#124;m&#124; !m.trim().is_empty() && m.len() <= 10000 && !m.contains('\0'))                 .ok_or_else` | [837](../../src/git.rs#L837) | receiver-type-required |
-| `mutate` | `request                 .message                 .as_deref()                 .filter` | [837](../../src/git.rs#L837) | receiver-type-required |
-| `mutate` | `request                 .message                 .as_deref` | [837](../../src/git.rs#L837) | receiver-type-required |
-| `mutate` | `m.trim().is_empty` | [840](../../src/git.rs#L840) | receiver-type-required |
-| `mutate` | `m.trim` | [840](../../src/git.rs#L840) | receiver-type-required |
-| `mutate` | `m.len` | [840](../../src/git.rs#L840) | receiver-type-required |
-| `mutate` | `m.contains` | [840](../../src/git.rs#L840) | receiver-type-required |
-| `mutate` | `request                 .paths                 .as_deref()                 .filter(&#124;p&#124; !p.is_empty())                 .ok_or_else` | [842](../../src/git.rs#L842) | receiver-type-required |
-| `mutate` | `request                 .paths                 .as_deref()                 .filter` | [842](../../src/git.rs#L842) | receiver-type-required |
-| `mutate` | `request                 .paths                 .as_deref` | [842](../../src/git.rs#L842) | receiver-type-required |
-| `mutate` | `p.is_empty` | [845](../../src/git.rs#L845) | receiver-type-required |
-| `mutate` | `path.is_empty` | [848](../../src/git.rs#L848) | receiver-type-required |
-| `mutate` | `path.contains` | [849](../../src/git.rs#L849) | receiver-type-required |
-| `mutate` | `Path::new(path).is_absolute` | [850](../../src/git.rs#L850) | receiver-type-required |
-| `mutate` | `Path::new` | [850](../../src/git.rs#L850) | external-constructor-callback-or-unresolved |
-| `mutate` | `path.split(['/', '\\']).any` | [851](../../src/git.rs#L851) | receiver-type-required |
-| `mutate` | `path.split` | [851](../../src/git.rs#L851) | receiver-type-required |
-| `mutate` | `status` | [856](../../src/git.rs#L856), [922](../../src/git.rs#L922) | [workspace-service::git::status](../../src/git.rs#L234) |
-| `mutate` | `state["changes"].as_array().unwrap` | [857](../../src/git.rs#L857) | receiver-type-required |
-| `mutate` | `state["changes"].as_array` | [857](../../src/git.rs#L857) | receiver-type-required |
-| `mutate` | `changes.iter().any` | [858](../../src/git.rs#L858) | receiver-type-required |
-| `mutate` | `changes.iter` | [858](../../src/git.rs#L858) | receiver-type-required |
-| `mutate` | `std::collections::BTreeSet::new` | [861](../../src/git.rs#L861) | external-constructor-callback-or-unresolved |
-| `mutate` | `Vec::new` | [862](../../src/git.rs#L862) | external-constructor-callback-or-unresolved |
-| `mutate` | `changes                     .iter()                     .find(&#124;c&#124; c["path"] == *path)                     .ok_or_else` | [864](../../src/git.rs#L864) | receiver-type-required |
-| `mutate` | `changes                     .iter()                     .find` | [864](../../src/git.rs#L864) | receiver-type-required |
-| `mutate` | `changes                     .iter` | [864](../../src/git.rs#L864) | receiver-type-required |
-| `mutate` | `effective.insert` | [868](../../src/git.rs#L868), [870](../../src/git.rs#L870) | receiver-type-required |
-| `mutate` | `path.as_str` | [868](../../src/git.rs#L868), [873](../../src/git.rs#L873) | receiver-type-required |
-| `mutate` | `change["originalPath"].as_str` | [869](../../src/git.rs#L869) | receiver-type-required |
-| `mutate` | `untracked.push` | [873](../../src/git.rs#L873) | receiver-type-required |
-| `mutate` | `untracked.is_empty` | [876](../../src/git.rs#L876), [892](../../src/git.rs#L892) | receiver-type-required |
-| `mutate` | `args.extend` | [878](../../src/git.rs#L878), [889](../../src/git.rs#L889) | receiver-type-required |
-| `mutate` | `untracked.iter().copied` | [878](../../src/git.rs#L878) | receiver-type-required |
-| `mutate` | `untracked.iter` | [878](../../src/git.rs#L878) | receiver-type-required |
-| `mutate` | `Some` | [892](../../src/git.rs#L892) | external-constructor-callback-or-unresolved |
-| `mutate` | `cleanup.extend` | [899](../../src/git.rs#L899) | receiver-type-required |
-| `mutate` | `checked(run(&root, &["rev-parse", "HEAD"]).await?)?                 .trim()                 .to_owned` | [903](../../src/git.rs#L903) | receiver-type-required |
-| `mutate` | `checked(run(&root, &["rev-parse", "HEAD"]).await?)?                 .trim` | [903](../../src/git.rs#L903) | receiver-type-required |
-| `mutate` | `metadata                 .trim_end_matches('\n')                 .split_once('\0')                 .ok_or_else` | [908](../../src/git.rs#L908) | receiver-type-required |
-| `mutate` | `metadata                 .trim_end_matches('\n')                 .split_once` | [908](../../src/git.rs#L908) | receiver-type-required |
-| `mutate` | `metadata                 .trim_end_matches` | [908](../../src/git.rs#L908) | receiver-type-required |
-| `mutate` | `request                 .remote                 .as_deref()                 .filter(&#124;r&#124; !r.is_empty() && !r.starts_with('-') && !r.contains('\0'))                 .ok_or_else` | [917](../../src/git.rs#L917) | receiver-type-required |
-| `mutate` | `request                 .remote                 .as_deref()                 .filter` | [917](../../src/git.rs#L917) | receiver-type-required |
-| `mutate` | `request                 .remote                 .as_deref` | [917](../../src/git.rs#L917) | receiver-type-required |
-| `mutate` | `r.is_empty` | [920](../../src/git.rs#L920) | receiver-type-required |
-| `mutate` | `r.starts_with` | [920](../../src/git.rs#L920) | receiver-type-required |
-| `mutate` | `r.contains` | [920](../../src/git.rs#L920) | receiver-type-required |
-| `mutate` | `state["remotes"]                 .as_array()                 .unwrap()                 .iter()                 .any` | [923](../../src/git.rs#L923) | receiver-type-required |
-| `mutate` | `state["remotes"]                 .as_array()                 .unwrap()                 .iter` | [923](../../src/git.rs#L923) | receiver-type-required |
-| `mutate` | `state["remotes"]                 .as_array()                 .unwrap` | [923](../../src/git.rs#L923) | receiver-type-required |
-| `mutate` | `state["remotes"]                 .as_array` | [923](../../src/git.rs#L923) | receiver-type-required |
-| `mutate` | `state["branch"]                 .as_str()                 .ok_or_else` | [931](../../src/git.rs#L931) | receiver-type-required |
-| `mutate` | `state["branch"]                 .as_str` | [931](../../src/git.rs#L931) | receiver-type-required |
-| `mutate` | `state["head"]                 .as_str()                 .ok_or_else` | [934](../../src/git.rs#L934) | receiver-type-required |
-| `mutate` | `state["head"]                 .as_str` | [934](../../src/git.rs#L934) | receiver-type-required |
-| `mutate` | `state["changes"]                 .as_array()                 .unwrap()                 .iter()                 .any` | [937](../../src/git.rs#L937) | receiver-type-required |
-| `mutate` | `state["changes"]                 .as_array()                 .unwrap()                 .iter` | [937](../../src/git.rs#L937) | receiver-type-required |
-| `mutate` | `state["changes"]                 .as_array()                 .unwrap` | [937](../../src/git.rs#L937) | receiver-type-required |
-| `mutate` | `state["changes"]                 .as_array` | [937](../../src/git.rs#L937) | receiver-type-required |
-| `mutate` | `state["upstream"].as_str().is_some_and` | [946](../../src/git.rs#L946) | receiver-type-required |
-| `mutate` | `state["upstream"].as_str` | [946](../../src/git.rs#L946) | receiver-type-required |
-| `mutate` | `run_deadline` | [953](../../src/git.rs#L953) | [workspace-service::git::run_deadline](../../src/git.rs#L53) |
-| `mutate` | `Duration::from_secs` | [967](../../src/git.rs#L967) | external-constructor-callback-or-unresolved |
-| `mutate` | `state["upstream"].is_null` | [971](../../src/git.rs#L971) | receiver-type-required |
+| `status` | `status_with_metadata` | [235](../../src/git.rs#L235) | [workspace-service::git::status_with_metadata](../../src/git.rs#L238) |
+| `status_with_metadata` | `checked` | [239](../../src/git.rs#L239), [325](../../src/git.rs#L325) | [workspace-service::git::checked](../../src/git.rs#L99) |
+| `status_with_metadata` | `run` | [240](../../src/git.rs#L240), [325](../../src/git.rs#L325) | [workspace-service::git::run](../../src/git.rs#L49) |
+| `status_with_metadata` | `raw.split` | [255](../../src/git.rs#L255) | receiver-type-required |
+| `status_with_metadata` | `Vec::new` | [256](../../src/git.rs#L256) | external-constructor-callback-or-unresolved |
+| `status_with_metadata` | `records.next` | [257](../../src/git.rs#L257) | receiver-type-required |
+| `status_with_metadata` | `row.is_empty` | [258](../../src/git.rs#L258) | receiver-type-required |
+| `status_with_metadata` | `row.strip_prefix` | [261](../../src/git.rs#L261), [265](../../src/git.rs#L265), [270](../../src/git.rs#L270), [272](../../src/git.rs#L272), [289](../../src/git.rs#L289) | receiver-type-required |
+| `status_with_metadata` | `ab.split(' ').collect::<Vec<_>>` | [273](../../src/git.rs#L273) | receiver-type-required |
+| `status_with_metadata` | `ab.split` | [273](../../src/git.rs#L273) | receiver-type-required |
+| `status_with_metadata` | `parts.len` | [274](../../src/git.rs#L274) | receiver-type-required |
+| `status_with_metadata` | `Err` | [275](../../src/git.rs#L275), [300](../../src/git.rs#L300), [314](../../src/git.rs#L314) | external-constructor-callback-or-unresolved |
+| `status_with_metadata` | `fail` | [275](../../src/git.rs#L275), [300](../../src/git.rs#L300), [309](../../src/git.rs#L309), [314](../../src/git.rs#L314), [329](../../src/git.rs#L329) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `status_with_metadata` | `changes.push` | [290](../../src/git.rs#L290), [312](../../src/git.rs#L312) | receiver-type-required |
+| `status_with_metadata` | `row.starts_with` | [291](../../src/git.rs#L291), [313](../../src/git.rs#L313) | receiver-type-required |
+| `status_with_metadata` | `row.as_bytes` | [292](../../src/git.rs#L292) | receiver-type-required |
+| `status_with_metadata` | `row.splitn(count + 1, ' ').collect::<Vec<_>>` | [298](../../src/git.rs#L298) | receiver-type-required |
+| `status_with_metadata` | `row.splitn` | [298](../../src/git.rs#L298) | receiver-type-required |
+| `status_with_metadata` | `fields.len` | [299](../../src/git.rs#L299) | receiver-type-required |
+| `status_with_metadata` | `fields[1].len` | [299](../../src/git.rs#L299) | receiver-type-required |
+| `status_with_metadata` | `fields[1].is_ascii` | [299](../../src/git.rs#L299) | receiver-type-required |
+| `status_with_metadata` | `records                     .next()                     .filter(&#124;s&#124; !s.is_empty())                     .ok_or_else` | [306](../../src/git.rs#L306) | receiver-type-required |
+| `status_with_metadata` | `records                     .next()                     .filter` | [306](../../src/git.rs#L306) | receiver-type-required |
+| `status_with_metadata` | `records                     .next` | [306](../../src/git.rs#L306) | receiver-type-required |
+| `status_with_metadata` | `s.is_empty` | [308](../../src/git.rs#L308) | receiver-type-required |
+| `status_with_metadata` | `value["head"].as_str` | [324](../../src/git.rs#L324) | receiver-type-required |
+| `status_with_metadata` | `metadata                 .trim_end_matches('\n')                 .split_once('\0')                 .ok_or_else` | [326](../../src/git.rs#L326) | receiver-type-required |
+| `status_with_metadata` | `metadata                 .trim_end_matches('\n')                 .split_once` | [326](../../src/git.rs#L326) | receiver-type-required |
+| `status_with_metadata` | `metadata                 .trim_end_matches` | [326](../../src/git.rs#L326) | receiver-type-required |
+| `status_with_metadata` | `Ok` | [334](../../src/git.rs#L334) | external-constructor-callback-or-unresolved |
+| `branches` | `checked` | [338](../../src/git.rs#L338), [367](../../src/git.rs#L367), [377](../../src/git.rs#L377) | [workspace-service::git::checked](../../src/git.rs#L99) |
+| `branches` | `run` | [338](../../src/git.rs#L338), [356](../../src/git.rs#L356), [378](../../src/git.rs#L378) | [workspace-service::git::run](../../src/git.rs#L49) |
+| `branches` | `raw.split('\0').collect::<Vec<_>>` | [339](../../src/git.rs#L339) | receiver-type-required |
+| `branches` | `raw.split` | [339](../../src/git.rs#L339) | receiver-type-required |
+| `branches` | `Vec::new` | [340](../../src/git.rs#L340) | external-constructor-callback-or-unresolved |
+| `branches` | `fields.chunks_exact` | [341](../../src/git.rs#L341) | receiver-type-required |
+| `branches` | `row[0].strip_prefix('\n').unwrap_or` | [342](../../src/git.rs#L342) | receiver-type-required |
+| `branches` | `row[0].strip_prefix` | [342](../../src/git.rs#L342) | receiver-type-required |
+| `branches` | `tracking                 .split_once(key)                 .and_then(&#124;(_, tail)&#124; tail.split(&#124;c: char&#124; !c.is_ascii_digit()).next())                 .and_then(&#124;n&#124; n.parse().ok())                 .unwrap_or` | [345](../../src/git.rs#L345) | receiver-type-required |
+| `branches` | `tracking                 .split_once(key)                 .and_then(&#124;(_, tail)&#124; tail.split(&#124;c: char&#124; !c.is_ascii_digit()).next())                 .and_then` | [345](../../src/git.rs#L345) | receiver-type-required |
+| `branches` | `tracking                 .split_once(key)                 .and_then` | [345](../../src/git.rs#L345) | receiver-type-required |
+| `branches` | `tracking                 .split_once` | [345](../../src/git.rs#L345) | receiver-type-required |
+| `branches` | `tail.split(&#124;c: char&#124; !c.is_ascii_digit()).next` | [347](../../src/git.rs#L347) | receiver-type-required |
+| `branches` | `tail.split` | [347](../../src/git.rs#L347) | receiver-type-required |
+| `branches` | `c.is_ascii_digit` | [347](../../src/git.rs#L347) | receiver-type-required |
+| `branches` | `n.parse().ok` | [348](../../src/git.rs#L348) | receiver-type-required |
+| `branches` | `n.parse` | [348](../../src/git.rs#L348) | receiver-type-required |
+| `branches` | `row[2].is_empty` | [351](../../src/git.rs#L351) | receiver-type-required |
+| `branches` | `branches.push` | [352](../../src/git.rs#L352) | receiver-type-required |
+| `branches` | `Some` | [366](../../src/git.rs#L366), [367](../../src/git.rs#L367), [368](../../src/git.rs#L368) | external-constructor-callback-or-unresolved |
+| `branches` | `checked(remote)?.trim().to_owned` | [367](../../src/git.rs#L367) | receiver-type-required |
+| `branches` | `checked(remote)?.trim` | [367](../../src/git.rs#L367) | receiver-type-required |
+| `branches` | `["main", "master"]             .iter()             .find(&#124;name&#124; branches.iter().any(&#124;b&#124; b["name"] == **name))             .map` | [369](../../src/git.rs#L369) | receiver-type-required |
+| `branches` | `["main", "master"]             .iter()             .find` | [369](../../src/git.rs#L369) | receiver-type-required |
+| `branches` | `["main", "master"]             .iter` | [369](../../src/git.rs#L369) | receiver-type-required |
+| `branches` | `branches.iter().any` | [371](../../src/git.rs#L371) | receiver-type-required |
+| `branches` | `branches.iter` | [371](../../src/git.rs#L371) | receiver-type-required |
+| `branches` | `s.to_string` | [372](../../src/git.rs#L372) | receiver-type-required |
+| `branches` | `Err` | [374](../../src/git.rs#L374) | external-constructor-callback-or-unresolved |
+| `branches` | `fail` | [374](../../src/git.rs#L374) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `branches` | `String::from_utf8_lossy` | [374](../../src/git.rs#L374) | external-constructor-callback-or-unresolved |
+| `branches` | `Ok` | [393](../../src/git.rs#L393) | external-constructor-callback-or-unresolved |
+| `diff` | `request.paths.as_deref().unwrap_or` | [397](../../src/git.rs#L397) | receiver-type-required |
+| `diff` | `request.paths.as_deref` | [397](../../src/git.rs#L397) | receiver-type-required |
+| `diff` | `path.is_empty` | [399](../../src/git.rs#L399) | receiver-type-required |
+| `diff` | `path.contains` | [400](../../src/git.rs#L400) | receiver-type-required |
+| `diff` | `Path::new(path).is_absolute` | [401](../../src/git.rs#L401) | receiver-type-required |
+| `diff` | `Path::new` | [401](../../src/git.rs#L401) | external-constructor-callback-or-unresolved |
+| `diff` | `path.split(['/', '\\']).any` | [402](../../src/git.rs#L402) | receiver-type-required |
+| `diff` | `path.split` | [402](../../src/git.rs#L402) | receiver-type-required |
+| `diff` | `Err` | [404](../../src/git.rs#L404), [431](../../src/git.rs#L431), [475](../../src/git.rs#L475), [495](../../src/git.rs#L495), [517](../../src/git.rs#L517) | external-constructor-callback-or-unresolved |
+| `diff` | `fail` | [404](../../src/git.rs#L404), [431](../../src/git.rs#L431), [475](../../src/git.rs#L475), [495](../../src/git.rs#L495), [517](../../src/git.rs#L517) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `diff` | `request.scope.as_deref().unwrap_or` | [410](../../src/git.rs#L410) | receiver-type-required |
+| `diff` | `request.scope.as_deref` | [410](../../src/git.rs#L410) | receiver-type-required |
+| `diff` | `request                 .revision                 .as_deref()                 .unwrap_or` | [422](../../src/git.rs#L422) | receiver-type-required |
+| `diff` | `request                 .revision                 .as_deref` | [422](../../src/git.rs#L422) | receiver-type-required |
+| `diff` | `revision.is_empty` | [430](../../src/git.rs#L430) | receiver-type-required |
+| `diff` | `revision.contains` | [430](../../src/git.rs#L430) | receiver-type-required |
+| `diff` | `revision.len` | [430](../../src/git.rs#L430) | receiver-type-required |
+| `diff` | `checked` | [433](../../src/git.rs#L433), [459](../../src/git.rs#L459), [472](../../src/git.rs#L472), [479](../../src/git.rs#L479), [515](../../src/git.rs#L515) | [workspace-service::git::checked](../../src/git.rs#L99) |
+| `diff` | `run` | [434](../../src/git.rs#L434), [459](../../src/git.rs#L459), [466](../../src/git.rs#L466), [479](../../src/git.rs#L479), [497](../../src/git.rs#L497) | [workspace-service::git::run](../../src/git.rs#L49) |
+| `diff` | `resolved_revision.trim` | [459](../../src/git.rs#L459) | receiver-type-required |
+| `diff` | `args.push` | [460](../../src/git.rs#L460), [463](../../src/git.rs#L463), [468](../../src/git.rs#L468), [470](../../src/git.rs#L470), [477](../../src/git.rs#L477) | receiver-type-required |
+| `diff` | `ancestor.trim` | [460](../../src/git.rs#L460) | receiver-type-required |
+| `diff` | `Some` | [467](../../src/git.rs#L467), [469](../../src/git.rs#L469), [512](../../src/git.rs#L512), [513](../../src/git.rs#L513) | external-constructor-callback-or-unresolved |
+| `diff` | `args.extend` | [478](../../src/git.rs#L478) | receiver-type-required |
+| `diff` | `paths.iter().map` | [478](../../src/git.rs#L478) | receiver-type-required |
+| `diff` | `paths.iter` | [478](../../src/git.rs#L478) | receiver-type-required |
+| `diff` | `paths.is_empty` | [480](../../src/git.rs#L480) | receiver-type-required |
+| `diff` | `status` | [481](../../src/git.rs#L481) | [workspace-service::git::status](../../src/git.rs#L234) |
+| `diff` | `std::collections::BTreeSet::new` | [482](../../src/git.rs#L482) | external-constructor-callback-or-unresolved |
+| `diff` | `seen.insert` | [484](../../src/git.rs#L484) | receiver-type-required |
+| `diff` | `state["changes"]                     .as_array()                     .unwrap()                     .iter()                     .any` | [485](../../src/git.rs#L485) | receiver-type-required |
+| `diff` | `state["changes"]                     .as_array()                     .unwrap()                     .iter` | [485](../../src/git.rs#L485) | receiver-type-required |
+| `diff` | `state["changes"]                     .as_array()                     .unwrap` | [485](../../src/git.rs#L485) | receiver-type-required |
+| `diff` | `state["changes"]                     .as_array` | [485](../../src/git.rs#L485) | receiver-type-required |
+| `diff` | `locate` | [493](../../src/git.rs#L493) | [workspace-service::locate](../../src/lib.rs#L55) |
+| `diff` | `target.metadata()?.is_file` | [494](../../src/git.rs#L494) | receiver-type-required |
+| `diff` | `target.metadata` | [494](../../src/git.rs#L494) | receiver-type-required |
+| `diff` | `unified.push_str` | [515](../../src/git.rs#L515) | receiver-type-required |
+| `diff` | `unified.len` | [516](../../src/git.rs#L516) | receiver-type-required |
+| `diff` | `Ok` | [521](../../src/git.rs#L521) | external-constructor-callback-or-unresolved |
+| `counts` | `raw.split` | [528](../../src/git.rs#L528) | receiver-type-required |
+| `counts` | `counts_from_records` | [529](../../src/git.rs#L529) | [workspace-service::git::counts_from_records](../../src/git.rs#L532) |
+| `counts_from_records` | `std::collections::BTreeMap::new` | [535](../../src/git.rs#L535) | external-constructor-callback-or-unresolved |
+| `counts_from_records` | `records.next` | [536](../../src/git.rs#L536) | receiver-type-required |
+| `counts_from_records` | `row.is_empty` | [537](../../src/git.rs#L537) | receiver-type-required |
+| `counts_from_records` | `row.splitn(3, '\t').collect::<Vec<_>>` | [540](../../src/git.rs#L540) | receiver-type-required |
+| `counts_from_records` | `row.splitn` | [540](../../src/git.rs#L540) | receiver-type-required |
+| `counts_from_records` | `fields.len` | [541](../../src/git.rs#L541) | receiver-type-required |
+| `counts_from_records` | `Err` | [542](../../src/git.rs#L542) | external-constructor-callback-or-unresolved |
+| `counts_from_records` | `fail` | [542](../../src/git.rs#L542), [550](../../src/git.rs#L550), [559](../../src/git.rs#L559), [563](../../src/git.rs#L563) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `counts_from_records` | `Ok` | [546](../../src/git.rs#L546), [569](../../src/git.rs#L569) | external-constructor-callback-or-unresolved |
+| `counts_from_records` | `s.parse()                     .map(Some)                     .map_err` | [548](../../src/git.rs#L548) | receiver-type-required |
+| `counts_from_records` | `s.parse()                     .map` | [548](../../src/git.rs#L548) | receiver-type-required |
+| `counts_from_records` | `s.parse` | [548](../../src/git.rs#L548) | receiver-type-required |
+| `counts_from_records` | `parse` | [553](../../src/git.rs#L553), [554](../../src/git.rs#L554) | external-constructor-callback-or-unresolved |
+| `counts_from_records` | `fields[2].is_empty` | [555](../../src/git.rs#L555) | receiver-type-required |
+| `counts_from_records` | `records                 .next()                 .filter(&#124;s&#124; !s.is_empty())                 .ok_or_else` | [556](../../src/git.rs#L556), [560](../../src/git.rs#L560) | receiver-type-required |
+| `counts_from_records` | `records                 .next()                 .filter` | [556](../../src/git.rs#L556), [560](../../src/git.rs#L560) | receiver-type-required |
+| `counts_from_records` | `records                 .next` | [556](../../src/git.rs#L556), [560](../../src/git.rs#L560) | receiver-type-required |
+| `counts_from_records` | `s.is_empty` | [558](../../src/git.rs#L558), [562](../../src/git.rs#L562) | receiver-type-required |
+| `counts_from_records` | `result.insert` | [567](../../src/git.rs#L567) | receiver-type-required |
+| `counts_from_records` | `path.to_owned` | [567](../../src/git.rs#L567) | receiver-type-required |
+| `navigator_file` | `counts.get` | [579](../../src/git.rs#L579) | receiver-type-required |
+| `navigator_file` | `count[key].clone` | [581](../../src/git.rs#L581) | receiver-type-required |
+| `repository_paths` | `Vec::new` | [588](../../src/git.rs#L588) | external-constructor-callback-or-unresolved |
+| `repository_paths` | `std::fs::symlink_metadata` | [590](../../src/git.rs#L590) | external-constructor-callback-or-unresolved |
+| `repository_paths` | `path.join` | [590](../../src/git.rs#L590) | receiver-type-required |
+| `repository_paths` | `Ok` | [591](../../src/git.rs#L591), [592](../../src/git.rs#L592), [613](../../src/git.rs#L613) | external-constructor-callback-or-unresolved |
+| `repository_paths` | `e.kind` | [592](../../src/git.rs#L592) | receiver-type-required |
+| `repository_paths` | `Err` | [593](../../src/git.rs#L593), [605](../../src/git.rs#L605) | external-constructor-callback-or-unresolved |
+| `repository_paths` | `e.into` | [593](../../src/git.rs#L593) | receiver-type-required |
+| `repository_paths` | `marker` | [596](../../src/git.rs#L596), [607](../../src/git.rs#L607) | external-constructor-callback-or-unresolved |
+| `repository_paths` | `paths.push` | [597](../../src/git.rs#L597), [608](../../src/git.rs#L608) | receiver-type-required |
+| `repository_paths` | `root.to_path_buf` | [597](../../src/git.rs#L597) | receiver-type-required |
+| `repository_paths` | `std::fs::read_dir` | [600](../../src/git.rs#L600) | external-constructor-callback-or-unresolved |
+| `repository_paths` | `child.file_type()?.is_dir` | [602](../../src/git.rs#L602) | receiver-type-required |
+| `repository_paths` | `child.file_type` | [602](../../src/git.rs#L602) | receiver-type-required |
+| `repository_paths` | `child.file_name().to_string_lossy().starts_with` | [602](../../src/git.rs#L602) | receiver-type-required |
+| `repository_paths` | `child.file_name().to_string_lossy` | [602](../../src/git.rs#L602) | receiver-type-required |
+| `repository_paths` | `child.file_name` | [602](../../src/git.rs#L602) | receiver-type-required |
+| `repository_paths` | `fail` | [605](../../src/git.rs#L605) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `repository_paths` | `child.path` | [607](../../src/git.rs#L607), [608](../../src/git.rs#L608) | receiver-type-required |
+| `repository_paths` | `paths.sort` | [612](../../src/git.rs#L612) | receiver-type-required |
+| `parse_outgoing_log` | `raw.is_empty` | [619](../../src/git.rs#L619) | receiver-type-required |
+| `parse_outgoing_log` | `Ok` | [620](../../src/git.rs#L620), [685](../../src/git.rs#L685) | external-constructor-callback-or-unresolved |
+| `parse_outgoing_log` | `Vec::new` | [620](../../src/git.rs#L620), [625](../../src/git.rs#L625), [638](../../src/git.rs#L638), [641](../../src/git.rs#L641) | external-constructor-callback-or-unresolved |
+| `parse_outgoing_log` | `raw         .strip_prefix(OUTGOING_COMMIT_MARKER)         .ok_or_else` | [622](../../src/git.rs#L622) | receiver-type-required |
+| `parse_outgoing_log` | `raw         .strip_prefix` | [622](../../src/git.rs#L622) | receiver-type-required |
+| `parse_outgoing_log` | `fail` | [624](../../src/git.rs#L624), [629](../../src/git.rs#L629), [632](../../src/git.rs#L632), [635](../../src/git.rs#L635), [659](../../src/git.rs#L659), [663](../../src/git.rs#L663), [669](../../src/git.rs#L669) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `parse_outgoing_log` | `body.split` | [626](../../src/git.rs#L626) | receiver-type-required |
+| `parse_outgoing_log` | `chunk             .split_once('\0')             .ok_or_else` | [627](../../src/git.rs#L627) | receiver-type-required |
+| `parse_outgoing_log` | `chunk             .split_once` | [627](../../src/git.rs#L627) | receiver-type-required |
+| `parse_outgoing_log` | `rest             .split_once('\0')             .ok_or_else` | [630](../../src/git.rs#L630), [633](../../src/git.rs#L633) | receiver-type-required |
+| `parse_outgoing_log` | `rest             .split_once` | [630](../../src/git.rs#L630), [633](../../src/git.rs#L633) | receiver-type-required |
+| `parse_outgoing_log` | `rest.strip_prefix('\n').unwrap_or` | [636](../../src/git.rs#L636) | receiver-type-required |
+| `parse_outgoing_log` | `rest.strip_prefix` | [636](../../src/git.rs#L636) | receiver-type-required |
+| `parse_outgoing_log` | `diff_body.is_empty` | [637](../../src/git.rs#L637) | receiver-type-required |
+| `parse_outgoing_log` | `diff_body.split('\0').peekable` | [640](../../src/git.rs#L640) | receiver-type-required |
+| `parse_outgoing_log` | `diff_body.split` | [640](../../src/git.rs#L640) | receiver-type-required |
+| `parse_outgoing_log` | `records.peek` | [642](../../src/git.rs#L642) | receiver-type-required |
+| `parse_outgoing_log` | `rec.is_empty` | [643](../../src/git.rs#L643) | receiver-type-required |
+| `parse_outgoing_log` | `records.next` | [644](../../src/git.rs#L644), [650](../../src/git.rs#L650) | receiver-type-required |
+| `parse_outgoing_log` | `rec.starts_with` | [647](../../src/git.rs#L647) | receiver-type-required |
+| `parse_outgoing_log` | `records.next().unwrap` | [650](../../src/git.rs#L650) | receiver-type-required |
+| `parse_outgoing_log` | `rec.split` | [651](../../src/git.rs#L651) | receiver-type-required |
+| `parse_outgoing_log` | `fields.next` | [652](../../src/git.rs#L652), [653](../../src/git.rs#L653), [654](../../src/git.rs#L654), [655](../../src/git.rs#L655), [658](../../src/git.rs#L658) | receiver-type-required |
+| `parse_outgoing_log` | `fields                     .next()                     .filter(&#124;s&#124; !s.is_empty() && fields.next().is_none())                     .ok_or_else` | [656](../../src/git.rs#L656) | receiver-type-required |
+| `parse_outgoing_log` | `fields                     .next()                     .filter` | [656](../../src/git.rs#L656) | receiver-type-required |
+| `parse_outgoing_log` | `fields                     .next` | [656](../../src/git.rs#L656) | receiver-type-required |
+| `parse_outgoing_log` | `s.is_empty` | [658](../../src/git.rs#L658), [662](../../src/git.rs#L662), [668](../../src/git.rs#L668) | receiver-type-required |
+| `parse_outgoing_log` | `fields.next().is_none` | [658](../../src/git.rs#L658) | receiver-type-required |
+| `parse_outgoing_log` | `records                     .next()                     .filter(&#124;s&#124; !s.is_empty())                     .ok_or_else` | [660](../../src/git.rs#L660) | receiver-type-required |
+| `parse_outgoing_log` | `records                     .next()                     .filter` | [660](../../src/git.rs#L660) | receiver-type-required |
+| `parse_outgoing_log` | `records                     .next` | [660](../../src/git.rs#L660) | receiver-type-required |
+| `parse_outgoing_log` | `status.starts_with` | [664](../../src/git.rs#L664) | receiver-type-required |
+| `parse_outgoing_log` | `records                         .next()                         .filter(&#124;s&#124; !s.is_empty())                         .ok_or_else` | [666](../../src/git.rs#L666) | receiver-type-required |
+| `parse_outgoing_log` | `records                         .next()                         .filter` | [666](../../src/git.rs#L666) | receiver-type-required |
+| `parse_outgoing_log` | `records                         .next` | [666](../../src/git.rs#L666) | receiver-type-required |
+| `parse_outgoing_log` | `raw_entries.push` | [673](../../src/git.rs#L673) | receiver-type-required |
+| `parse_outgoing_log` | `renamed.then_some` | [673](../../src/git.rs#L673) | receiver-type-required |
+| `parse_outgoing_log` | `counts_from_records` | [675](../../src/git.rs#L675) | [workspace-service::git::counts_from_records](../../src/git.rs#L532) |
+| `parse_outgoing_log` | `raw_entries                 .into_iter()                 .map(&#124;(target, original, status)&#124; {                     navigator_file(target, original, status, &commit_counts)                 })                 .collect` | [676](../../src/git.rs#L676) | receiver-type-required |
+| `parse_outgoing_log` | `raw_entries                 .into_iter()                 .map` | [676](../../src/git.rs#L676) | receiver-type-required |
+| `parse_outgoing_log` | `raw_entries                 .into_iter` | [676](../../src/git.rs#L676) | receiver-type-required |
+| `parse_outgoing_log` | `navigator_file` | [679](../../src/git.rs#L679) | [workspace-service::git::navigator_file](../../src/git.rs#L572) |
+| `parse_outgoing_log` | `outgoing.push` | [683](../../src/git.rs#L683) | receiver-type-required |
+| `navigator` | `workspace.canonicalize` | [689](../../src/git.rs#L689) | receiver-type-required |
+| `navigator` | `repository_paths` | [690](../../src/git.rs#L690) | [workspace-service::git::repository_paths](../../src/git.rs#L587) |
+| `navigator` | `Vec::new` | [691](../../src/git.rs#L691), [767](../../src/git.rs#L767) | external-constructor-callback-or-unresolved |
+| `navigator` | `serde_json::from_value(json!({"workspaceId":"internal", "repositoryPath":path.strip_prefix(&root).unwrap().to_string_lossy()})).unwrap` | [694](../../src/git.rs#L694) | receiver-type-required |
+| `navigator` | `serde_json::from_value` | [694](../../src/git.rs#L694) | external-constructor-callback-or-unresolved |
+| `navigator` | `repository(&root, &request)             .await?             .ok_or_else` | [695](../../src/git.rs#L695) | receiver-type-required |
+| `navigator` | `repository` | [695](../../src/git.rs#L695) | [workspace-service::git::repository](../../src/git.rs#L106) |
+| `navigator` | `fail` | [697](../../src/git.rs#L697) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `navigator` | `status_with_metadata` | [698](../../src/git.rs#L698) | [workspace-service::git::status_with_metadata](../../src/git.rs#L238) |
+| `navigator` | `state["head"].is_null` | [699](../../src/git.rs#L699) | receiver-type-required |
+| `navigator` | `counts` | [704](../../src/git.rs#L704) | external-constructor-callback-or-unresolved |
+| `navigator` | `checked` | [704](../../src/git.rs#L704), [743](../../src/git.rs#L743), [745](../../src/git.rs#L745) | [workspace-service::git::checked](../../src/git.rs#L99) |
+| `navigator` | `run` | [705](../../src/git.rs#L705), [743](../../src/git.rs#L743), [746](../../src/git.rs#L746) | [workspace-service::git::run](../../src/git.rs#L49) |
+| `navigator` | `state["changes"]             .as_array()             .unwrap()             .iter()             .map(&#124;change&#124; {                 let status = if change["isConflict"] == true {                     "U"                 } else if change["kind"] == "untracked" {                     "?"                 } else if change["workTreeStatus"] != "." {                     change["workTreeStatus"].as_str().unwrap()                 } else {                     change["indexStatus"].as_str().unwrap()                 };                 navigator_file(                     change["path"].as_str().unwrap(),                     change["originalPath"].as_str(),                     status,                     &counts,                 )             })             .collect::<Vec<_>>` | [719](../../src/git.rs#L719) | receiver-type-required |
+| `navigator` | `state["changes"]             .as_array()             .unwrap()             .iter()             .map` | [719](../../src/git.rs#L719) | receiver-type-required |
+| `navigator` | `state["changes"]             .as_array()             .unwrap()             .iter` | [719](../../src/git.rs#L719) | receiver-type-required |
+| `navigator` | `state["changes"]             .as_array()             .unwrap` | [719](../../src/git.rs#L719) | receiver-type-required |
+| `navigator` | `state["changes"]             .as_array` | [719](../../src/git.rs#L719) | receiver-type-required |
+| `navigator` | `change["workTreeStatus"].as_str().unwrap` | [729](../../src/git.rs#L729) | receiver-type-required |
+| `navigator` | `change["workTreeStatus"].as_str` | [729](../../src/git.rs#L729) | receiver-type-required |
+| `navigator` | `change["indexStatus"].as_str().unwrap` | [731](../../src/git.rs#L731) | receiver-type-required |
+| `navigator` | `change["indexStatus"].as_str` | [731](../../src/git.rs#L731) | receiver-type-required |
+| `navigator` | `navigator_file` | [733](../../src/git.rs#L733) | [workspace-service::git::navigator_file](../../src/git.rs#L572) |
+| `navigator` | `change["path"].as_str().unwrap` | [734](../../src/git.rs#L734) | receiver-type-required |
+| `navigator` | `change["path"].as_str` | [734](../../src/git.rs#L734) | receiver-type-required |
+| `navigator` | `change["originalPath"].as_str` | [735](../../src/git.rs#L735) | receiver-type-required |
+| `navigator` | `state["upstream"].is_string` | [741](../../src/git.rs#L741) | receiver-type-required |
+| `navigator` | `state["ahead"].as_u64().unwrap_or` | [741](../../src/git.rs#L741) | receiver-type-required |
+| `navigator` | `state["ahead"].as_u64` | [741](../../src/git.rs#L741) | receiver-type-required |
+| `navigator` | `parse_outgoing_log` | [765](../../src/git.rs#L765) | [workspace-service::git::parse_outgoing_log](../../src/git.rs#L618) |
+| `navigator` | `uncommitted.is_empty` | [769](../../src/git.rs#L769) | receiver-type-required |
+| `navigator` | `outgoing.is_empty` | [769](../../src/git.rs#L769) | receiver-type-required |
+| `navigator` | `repositories.push` | [770](../../src/git.rs#L770) | receiver-type-required |
+| `navigator` | `Ok` | [774](../../src/git.rs#L774) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `authority         .allowed_operations         .iter()         .any` | [795](../../src/git.rs#L795) | receiver-type-required |
+| `mutation_lock` | `authority         .allowed_operations         .iter` | [795](../../src/git.rs#L795) | receiver-type-required |
+| `mutation_lock` | `Err` | [800](../../src/git.rs#L800), [809](../../src/git.rs#L809), [812](../../src/git.rs#L812), [836](../../src/git.rs#L836), [840](../../src/git.rs#L840) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `fail` | [800](../../src/git.rs#L800), [809](../../src/git.rs#L809), [812](../../src/git.rs#L812), [836](../../src/git.rs#L836) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `mutation_lock` | `candidate.is_absolute` | [804](../../src/git.rs#L804) | receiver-type-required |
+| `mutation_lock` | `candidate.canonicalize` | [804](../../src/git.rs#L804) | receiver-type-required |
+| `mutation_lock` | `authority.state_root.is_absolute` | [811](../../src/git.rs#L811) | receiver-type-required |
+| `mutation_lock` | `authority.state_root.join` | [818](../../src/git.rs#L818) | receiver-type-required |
+| `mutation_lock` | `std::fs::create_dir_all` | [819](../../src/git.rs#L819) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `std::fs::OpenOptions::new()         .create(true)         .truncate(false)         .read(true)         .write(true)         .open` | [824](../../src/git.rs#L824) | receiver-type-required |
+| `mutation_lock` | `std::fs::OpenOptions::new()         .create(true)         .truncate(false)         .read(true)         .write` | [824](../../src/git.rs#L824) | receiver-type-required |
+| `mutation_lock` | `std::fs::OpenOptions::new()         .create(true)         .truncate(false)         .read` | [824](../../src/git.rs#L824) | receiver-type-required |
+| `mutation_lock` | `std::fs::OpenOptions::new()         .create(true)         .truncate` | [824](../../src/git.rs#L824) | receiver-type-required |
+| `mutation_lock` | `std::fs::OpenOptions::new()         .create` | [824](../../src/git.rs#L824) | receiver-type-required |
+| `mutation_lock` | `std::fs::OpenOptions::new` | [824](../../src/git.rs#L824) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `directory.join` | [829](../../src/git.rs#L829) | receiver-type-required |
+| `mutation_lock` | `std::time::Instant::now` | [830](../../src/git.rs#L830) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `rustix::fs::flock` | [832](../../src/git.rs#L832) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `Ok` | [833](../../src/git.rs#L833) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `start.elapsed` | [835](../../src/git.rs#L835) | receiver-type-required |
+| `mutation_lock` | `Duration::from_secs` | [835](../../src/git.rs#L835) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `tokio::time::sleep` | [838](../../src/git.rs#L838) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `Duration::from_millis` | [838](../../src/git.rs#L838) | external-constructor-callback-or-unresolved |
+| `mutation_lock` | `std::io::Error::from(error).into` | [840](../../src/git.rs#L840) | receiver-type-required |
+| `mutation_lock` | `std::io::Error::from` | [840](../../src/git.rs#L840) | external-constructor-callback-or-unresolved |
+| `mutate` | `authority.ok_or_else` | [852](../../src/git.rs#L852) | receiver-type-required |
+| `mutate` | `fail` | [852](../../src/git.rs#L852), [854](../../src/git.rs#L854), [863](../../src/git.rs#L863), [865](../../src/git.rs#L865), [874](../../src/git.rs#L874), [890](../../src/git.rs#L890), [895](../../src/git.rs#L895), [902](../../src/git.rs#L902), [908](../../src/git.rs#L908), [916](../../src/git.rs#L916), [960](../../src/git.rs#L960), [970](../../src/git.rs#L970), [978](../../src/git.rs#L978), [982](../../src/git.rs#L982), [985](../../src/git.rs#L985), [992](../../src/git.rs#L992), [996](../../src/git.rs#L996) | [workspace-service::fail](../../src/lib.rs#L24) |
+| `mutate` | `request.workspace_id.is_empty` | [853](../../src/git.rs#L853) | receiver-type-required |
+| `mutate` | `Err` | [854](../../src/git.rs#L854), [863](../../src/git.rs#L863), [865](../../src/git.rs#L865), [902](../../src/git.rs#L902), [908](../../src/git.rs#L908), [978](../../src/git.rs#L978), [992](../../src/git.rs#L992), [996](../../src/git.rs#L996) | external-constructor-callback-or-unresolved |
+| `mutate` | `require_repository` | [856](../../src/git.rs#L856) | [workspace-service::git::require_repository](../../src/git.rs#L124) |
+| `mutate` | `request.operation.as_deref` | [860](../../src/git.rs#L860) | receiver-type-required |
+| `mutate` | `mutation_lock` | [867](../../src/git.rs#L867) | [workspace-service::git::mutation_lock](../../src/git.rs#L790) |
+| `mutate` | `request                 .name                 .as_deref()                 .filter(&#124;name&#124; !name.is_empty() && !name.starts_with('-') && !name.contains('\0'))                 .ok_or_else` | [870](../../src/git.rs#L870) | receiver-type-required |
+| `mutate` | `request                 .name                 .as_deref()                 .filter` | [870](../../src/git.rs#L870) | receiver-type-required |
+| `mutate` | `request                 .name                 .as_deref` | [870](../../src/git.rs#L870) | receiver-type-required |
+| `mutate` | `name.is_empty` | [873](../../src/git.rs#L873) | receiver-type-required |
+| `mutate` | `name.starts_with` | [873](../../src/git.rs#L873) | receiver-type-required |
+| `mutate` | `name.contains` | [873](../../src/git.rs#L873) | receiver-type-required |
+| `mutate` | `checked` | [875](../../src/git.rs#L875), [882](../../src/git.rs#L882), [928](../../src/git.rs#L928), [949](../../src/git.rs#L949), [951](../../src/git.rs#L951), [952](../../src/git.rs#L952), [956](../../src/git.rs#L956), [1001](../../src/git.rs#L1001), [1022](../../src/git.rs#L1022), [1029](../../src/git.rs#L1029) | [workspace-service::git::checked](../../src/git.rs#L99) |
+| `mutate` | `run` | [875](../../src/git.rs#L875), [882](../../src/git.rs#L882), [928](../../src/git.rs#L928), [940](../../src/git.rs#L940), [949](../../src/git.rs#L949), [952](../../src/git.rs#L952), [956](../../src/git.rs#L956), [1023](../../src/git.rs#L1023), [1030](../../src/git.rs#L1030) | [workspace-service::git::run](../../src/git.rs#L49) |
+| `mutate` | `Ok` | [883](../../src/git.rs#L883), [961](../../src/git.rs#L961), [1041](../../src/git.rs#L1041) | external-constructor-callback-or-unresolved |
+| `mutate` | `request                 .message                 .as_deref()                 .filter(&#124;m&#124; !m.trim().is_empty() && m.len() <= 10000 && !m.contains('\0'))                 .ok_or_else` | [886](../../src/git.rs#L886) | receiver-type-required |
+| `mutate` | `request                 .message                 .as_deref()                 .filter` | [886](../../src/git.rs#L886) | receiver-type-required |
+| `mutate` | `request                 .message                 .as_deref` | [886](../../src/git.rs#L886) | receiver-type-required |
+| `mutate` | `m.trim().is_empty` | [889](../../src/git.rs#L889) | receiver-type-required |
+| `mutate` | `m.trim` | [889](../../src/git.rs#L889) | receiver-type-required |
+| `mutate` | `m.len` | [889](../../src/git.rs#L889) | receiver-type-required |
+| `mutate` | `m.contains` | [889](../../src/git.rs#L889) | receiver-type-required |
+| `mutate` | `request                 .paths                 .as_deref()                 .filter(&#124;p&#124; !p.is_empty())                 .ok_or_else` | [891](../../src/git.rs#L891) | receiver-type-required |
+| `mutate` | `request                 .paths                 .as_deref()                 .filter` | [891](../../src/git.rs#L891) | receiver-type-required |
+| `mutate` | `request                 .paths                 .as_deref` | [891](../../src/git.rs#L891) | receiver-type-required |
+| `mutate` | `p.is_empty` | [894](../../src/git.rs#L894) | receiver-type-required |
+| `mutate` | `path.is_empty` | [897](../../src/git.rs#L897) | receiver-type-required |
+| `mutate` | `path.contains` | [898](../../src/git.rs#L898) | receiver-type-required |
+| `mutate` | `Path::new(path).is_absolute` | [899](../../src/git.rs#L899) | receiver-type-required |
+| `mutate` | `Path::new` | [899](../../src/git.rs#L899) | external-constructor-callback-or-unresolved |
+| `mutate` | `path.split(['/', '\\']).any` | [900](../../src/git.rs#L900) | receiver-type-required |
+| `mutate` | `path.split` | [900](../../src/git.rs#L900) | receiver-type-required |
+| `mutate` | `status` | [905](../../src/git.rs#L905), [971](../../src/git.rs#L971) | [workspace-service::git::status](../../src/git.rs#L234) |
+| `mutate` | `state["changes"].as_array().unwrap` | [906](../../src/git.rs#L906) | receiver-type-required |
+| `mutate` | `state["changes"].as_array` | [906](../../src/git.rs#L906) | receiver-type-required |
+| `mutate` | `changes.iter().any` | [907](../../src/git.rs#L907) | receiver-type-required |
+| `mutate` | `changes.iter` | [907](../../src/git.rs#L907) | receiver-type-required |
+| `mutate` | `std::collections::BTreeSet::new` | [910](../../src/git.rs#L910) | external-constructor-callback-or-unresolved |
+| `mutate` | `Vec::new` | [911](../../src/git.rs#L911) | external-constructor-callback-or-unresolved |
+| `mutate` | `changes                     .iter()                     .find(&#124;c&#124; c["path"] == *path)                     .ok_or_else` | [913](../../src/git.rs#L913) | receiver-type-required |
+| `mutate` | `changes                     .iter()                     .find` | [913](../../src/git.rs#L913) | receiver-type-required |
+| `mutate` | `changes                     .iter` | [913](../../src/git.rs#L913) | receiver-type-required |
+| `mutate` | `effective.insert` | [917](../../src/git.rs#L917), [919](../../src/git.rs#L919) | receiver-type-required |
+| `mutate` | `path.as_str` | [917](../../src/git.rs#L917), [922](../../src/git.rs#L922) | receiver-type-required |
+| `mutate` | `change["originalPath"].as_str` | [918](../../src/git.rs#L918) | receiver-type-required |
+| `mutate` | `untracked.push` | [922](../../src/git.rs#L922) | receiver-type-required |
+| `mutate` | `untracked.is_empty` | [925](../../src/git.rs#L925), [941](../../src/git.rs#L941) | receiver-type-required |
+| `mutate` | `args.extend` | [927](../../src/git.rs#L927), [938](../../src/git.rs#L938) | receiver-type-required |
+| `mutate` | `untracked.iter().copied` | [927](../../src/git.rs#L927) | receiver-type-required |
+| `mutate` | `untracked.iter` | [927](../../src/git.rs#L927) | receiver-type-required |
+| `mutate` | `Some` | [941](../../src/git.rs#L941) | external-constructor-callback-or-unresolved |
+| `mutate` | `cleanup.extend` | [948](../../src/git.rs#L948) | receiver-type-required |
+| `mutate` | `checked(run(&root, &["rev-parse", "HEAD"]).await?)?                 .trim()                 .to_owned` | [952](../../src/git.rs#L952) | receiver-type-required |
+| `mutate` | `checked(run(&root, &["rev-parse", "HEAD"]).await?)?                 .trim` | [952](../../src/git.rs#L952) | receiver-type-required |
+| `mutate` | `metadata                 .trim_end_matches('\n')                 .split_once('\0')                 .ok_or_else` | [957](../../src/git.rs#L957) | receiver-type-required |
+| `mutate` | `metadata                 .trim_end_matches('\n')                 .split_once` | [957](../../src/git.rs#L957) | receiver-type-required |
+| `mutate` | `metadata                 .trim_end_matches` | [957](../../src/git.rs#L957) | receiver-type-required |
+| `mutate` | `request                 .remote                 .as_deref()                 .filter(&#124;r&#124; !r.is_empty() && !r.starts_with('-') && !r.contains('\0'))                 .ok_or_else` | [966](../../src/git.rs#L966) | receiver-type-required |
+| `mutate` | `request                 .remote                 .as_deref()                 .filter` | [966](../../src/git.rs#L966) | receiver-type-required |
+| `mutate` | `request                 .remote                 .as_deref` | [966](../../src/git.rs#L966) | receiver-type-required |
+| `mutate` | `r.is_empty` | [969](../../src/git.rs#L969) | receiver-type-required |
+| `mutate` | `r.starts_with` | [969](../../src/git.rs#L969) | receiver-type-required |
+| `mutate` | `r.contains` | [969](../../src/git.rs#L969) | receiver-type-required |
+| `mutate` | `state["remotes"]                 .as_array()                 .unwrap()                 .iter()                 .any` | [972](../../src/git.rs#L972) | receiver-type-required |
+| `mutate` | `state["remotes"]                 .as_array()                 .unwrap()                 .iter` | [972](../../src/git.rs#L972) | receiver-type-required |
+| `mutate` | `state["remotes"]                 .as_array()                 .unwrap` | [972](../../src/git.rs#L972) | receiver-type-required |
+| `mutate` | `state["remotes"]                 .as_array` | [972](../../src/git.rs#L972) | receiver-type-required |
+| `mutate` | `state["branch"]                 .as_str()                 .ok_or_else` | [980](../../src/git.rs#L980) | receiver-type-required |
+| `mutate` | `state["branch"]                 .as_str` | [980](../../src/git.rs#L980) | receiver-type-required |
+| `mutate` | `state["head"]                 .as_str()                 .ok_or_else` | [983](../../src/git.rs#L983) | receiver-type-required |
+| `mutate` | `state["head"]                 .as_str` | [983](../../src/git.rs#L983) | receiver-type-required |
+| `mutate` | `state["changes"]                 .as_array()                 .unwrap()                 .iter()                 .any` | [986](../../src/git.rs#L986) | receiver-type-required |
+| `mutate` | `state["changes"]                 .as_array()                 .unwrap()                 .iter` | [986](../../src/git.rs#L986) | receiver-type-required |
+| `mutate` | `state["changes"]                 .as_array()                 .unwrap` | [986](../../src/git.rs#L986) | receiver-type-required |
+| `mutate` | `state["changes"]                 .as_array` | [986](../../src/git.rs#L986) | receiver-type-required |
+| `mutate` | `state["upstream"].as_str().is_some_and` | [995](../../src/git.rs#L995) | receiver-type-required |
+| `mutate` | `state["upstream"].as_str` | [995](../../src/git.rs#L995) | receiver-type-required |
+| `mutate` | `run_deadline` | [1002](../../src/git.rs#L1002) | [workspace-service::git::run_deadline](../../src/git.rs#L53) |
+| `mutate` | `Duration::from_secs` | [1016](../../src/git.rs#L1016) | external-constructor-callback-or-unresolved |
+| `mutate` | `state["upstream"].is_null` | [1020](../../src/git.rs#L1020) | receiver-type-required |

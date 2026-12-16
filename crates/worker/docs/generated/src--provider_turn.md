@@ -179,7 +179,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run_provider_turn_inner` | `ledger         .path()         .parent()         .ok_or` | [302](../../src/provider_turn.rs#L302) | receiver-type-required |
 | `run_provider_turn_inner` | `ledger         .path()         .parent` | [302](../../src/provider_turn.rs#L302) | receiver-type-required |
 | `run_provider_turn_inner` | `ledger         .path` | [302](../../src/provider_turn.rs#L302) | receiver-type-required |
-| `run_provider_turn_inner` | `provider::resolve_profile` | [307](../../src/provider_turn.rs#L307) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L714) |
+| `run_provider_turn_inner` | `provider::resolve_profile` | [307](../../src/provider_turn.rs#L307) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L749) |
 | `run_provider_turn_inner` | `resolved_profile.native_deferred_tools` | [318](../../src/provider_turn.rs#L318) | receiver-type-required |
 | `run_provider_turn_inner` | `assemble_tool_backends` | [321](../../src/provider_turn.rs#L321) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `execution_access_for_profile` | [326](../../src/provider_turn.rs#L326) | external-constructor-callback-or-unresolved |
@@ -234,7 +234,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run_provider_turn_inner` | `profile.bindings.goal_id.as_deref` | [421](../../src/provider_turn.rs#L421) | receiver-type-required |
 | `run_provider_turn_inner` | `goal_store_location` | [422](../../src/provider_turn.rs#L422) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `session_controls::read_goal` | [423](../../src/provider_turn.rs#L423) | [session-controls::read_goal](../../../session-controls/src/lib.rs#L366) |
-| `run_provider_turn_inner` | `provider::epoch_profile` | [444](../../src/provider_turn.rs#L444) | [provider::dialect::epoch_profile](../../../provider/src/dialect.rs#L813) |
+| `run_provider_turn_inner` | `provider::epoch_profile` | [444](../../src/provider_turn.rs#L444) | [provider::dialect::epoch_profile](../../../provider/src/dialect.rs#L848) |
 | `run_provider_turn_inner` | `profile.config.session_settings.as_ref` | [447](../../src/provider_turn.rs#L447) | receiver-type-required |
 | `run_provider_turn_inner` | `(!reset_epoch)         .then(&#124;&#124; {             latest_compatible_epoch(                 ledger,                 dialect,                 &model.id,                 &profile_digest,                 &tools_digest,                 CONTEXT_RENDERER_VERSION,             )         })         .flatten` | [450](../../src/provider_turn.rs#L450) | receiver-type-required |
 | `run_provider_turn_inner` | `(!reset_epoch)         .then` | [450](../../src/provider_turn.rs#L450) | receiver-type-required |

@@ -58,13 +58,13 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 
 | Caller | Callee expression | Source lines | Target / classification |
 |---|---|---|---|
-| `register` | `file_byte_page` | [14](../../src/observation.rs#L14) | [workspace-service::file_byte_page](../../src/lib.rs#L199) |
+| `register` | `file_byte_page` | [14](../../src/observation.rs#L14) | [workspace-service::file_byte_page](../../src/lib.rs#L200) |
 | `register` | `root.canonicalize` | [15](../../src/observation.rs#L15) | receiver-type-required |
 | `register` | `relative.to_owned` | [15](../../src/observation.rs#L15) | receiver-type-required |
 | `register` | `self.paths.contains_key` | [16](../../src/observation.rs#L16) | receiver-type-required |
 | `register` | `self.paths.len` | [16](../../src/observation.rs#L16) | receiver-type-required |
 | `register` | `Err` | [17](../../src/observation.rs#L17) | external-constructor-callback-or-unresolved |
-| `register` | `fail` | [17](../../src/observation.rs#L17) | [workspace-service::fail](../../src/lib.rs#L23) |
+| `register` | `fail` | [17](../../src/observation.rs#L17) | [workspace-service::fail](../../src/lib.rs#L24) |
 | `register` | `self.paths.entry(key).or_insert_with` | [21](../../src/observation.rs#L21) | receiver-type-required |
 | `register` | `self.paths.entry` | [21](../../src/observation.rs#L21) | receiver-type-required |
 | `register` | `page["absolutePath"].as_str().unwrap().to_owned` | [23](../../src/observation.rs#L23) | receiver-type-required |
@@ -77,7 +77,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `register` | `Ok` | [27](../../src/observation.rs#L27) | external-constructor-callback-or-unresolved |
 | `poll` | `self.paths.clone` | [31](../../src/observation.rs#L31) | receiver-type-required |
 | `poll` | `Vec::new` | [32](../../src/observation.rs#L32) | external-constructor-callback-or-unresolved |
-| `poll` | `file_byte_page` | [34](../../src/observation.rs#L34) | [workspace-service::file_byte_page](../../src/lib.rs#L199) |
+| `poll` | `file_byte_page` | [34](../../src/observation.rs#L34) | [workspace-service::file_byte_page](../../src/lib.rs#L200) |
 | `poll` | `page["absolutePath"].as_str().unwrap` | [36](../../src/observation.rs#L36) | receiver-type-required |
 | `poll` | `page["absolutePath"].as_str` | [36](../../src/observation.rs#L36) | receiver-type-required |
 | `poll` | `changes.push` | [38](../../src/observation.rs#L38), [48](../../src/observation.rs#L48) | receiver-type-required |

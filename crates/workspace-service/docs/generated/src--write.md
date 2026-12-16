@@ -85,7 +85,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `read` | `Ok` | [28](../../src/write.rs#L28) | external-constructor-callback-or-unresolved |
 | `execute` | `authority         .filter(&#124;a&#124; a.allow_file_writes)         .ok_or_else` | [36](../../src/write.rs#L36) | receiver-type-required |
 | `execute` | `authority         .filter` | [36](../../src/write.rs#L36) | receiver-type-required |
-| `execute` | `fail` | [38](../../src/write.rs#L38), [48](../../src/write.rs#L48), [55](../../src/write.rs#L55), [59](../../src/write.rs#L59), [75](../../src/write.rs#L75), [79](../../src/write.rs#L79), [94](../../src/write.rs#L94), [97](../../src/write.rs#L97), [133](../../src/write.rs#L133), [137](../../src/write.rs#L137) | [workspace-service::fail](../../src/lib.rs#L23) |
+| `execute` | `fail` | [38](../../src/write.rs#L38), [48](../../src/write.rs#L48), [55](../../src/write.rs#L55), [59](../../src/write.rs#L59), [75](../../src/write.rs#L75), [79](../../src/write.rs#L79), [94](../../src/write.rs#L94), [97](../../src/write.rs#L97), [133](../../src/write.rs#L133), [137](../../src/write.rs#L137) | [workspace-service::fail](../../src/lib.rs#L24) |
 | `execute` | `request.workspace_id.is_empty` | [39](../../src/write.rs#L39) | receiver-type-required |
 | `execute` | `request.path.is_empty` | [40](../../src/write.rs#L40) | receiver-type-required |
 | `execute` | `request.content.len` | [41](../../src/write.rs#L41) | receiver-type-required |
@@ -100,7 +100,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `execute` | `base64::engine::general_purpose::STANDARD         .decode` | [53](../../src/write.rs#L53) | receiver-type-required |
 | `execute` | `bytes.len` | [56](../../src/write.rs#L56) | receiver-type-required |
 | `execute` | `base64::engine::general_purpose::STANDARD.encode` | [57](../../src/write.rs#L57) | receiver-type-required |
-| `execute` | `locate` | [61](../../src/write.rs#L61), [131](../../src/write.rs#L131) | [workspace-service::locate](../../src/lib.rs#L54) |
+| `execute` | `locate` | [61](../../src/write.rs#L61), [131](../../src/write.rs#L131) | [workspace-service::locate](../../src/lib.rs#L55) |
 | `execute` | `authority.state_root.join` | [62](../../src/write.rs#L62) | receiver-type-required |
 | `execute` | `fs::create_dir_all` | [63](../../src/write.rs#L63) | external-constructor-callback-or-unresolved |
 | `execute` | `fs::OpenOptions::new()         .read(true)         .write(true)         .create(true)         .truncate(false)         .mode(0o600)         .custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32)         .open` | [64](../../src/write.rs#L64) | receiver-type-required |
@@ -120,7 +120,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `execute` | `flock` | [72](../../src/write.rs#L72) | external-constructor-callback-or-unresolved |
 | `execute` | `target         .parent()         .ok_or_else` | [73](../../src/write.rs#L73) | receiver-type-required |
 | `execute` | `target         .parent` | [73](../../src/write.rs#L73) | receiver-type-required |
-| `execute` | `open_scoped` | [76](../../src/write.rs#L76) | [workspace-service::open_scoped](../../src/lib.rs#L235) |
+| `execute` | `open_scoped` | [76](../../src/write.rs#L76) | [workspace-service::open_scoped](../../src/lib.rs#L236) |
 | `execute` | `target         .file_name()         .ok_or_else` | [77](../../src/write.rs#L77) | receiver-type-required |
 | `execute` | `target         .file_name` | [77](../../src/write.rs#L77) | receiver-type-required |
 | `execute` | `Ok` | [81](../../src/write.rs#L81), [142](../../src/write.rs#L142) | external-constructor-callback-or-unresolved |

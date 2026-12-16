@@ -56,15 +56,15 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | [provider::dialect::target_matches_definition](../../src/dialect.rs#L529) | function_item | `private` |  |
 | [provider::dialect::load_model_capabilities](../../src/dialect.rs#L533) | function_item | `private` |  |
 | [provider::dialect::model_capability_for](../../src/dialect.rs#L634) | function_item | `private` |  |
-| [provider::dialect::dialect_uniform_capability](../../src/dialect.rs#L660) | function_item | `private` |  |
-| [provider::dialect::supported_dialects](../../src/dialect.rs#L692) | function_item | `pub` |  |
-| [provider::dialect::validate_provider](../../src/dialect.rs#L705) | function_item | `pub` |  |
-| [provider::dialect::resolve_profile](../../src/dialect.rs#L714) | function_item | `pub` |  |
-| [provider::dialect::validate_target](../../src/dialect.rs#L737) | function_item | `pub` |  |
-| [provider::dialect::resolve_configured_target](../../src/dialect.rs#L746) | function_item | `private` |  |
-| [provider::dialect::epoch_profile](../../src/dialect.rs#L813) | function_item | `pub` |  |
-| [provider::dialect::validate_epoch_target](../../src/dialect.rs#L844) | function_item | `pub` |  |
-| [provider::dialect::tests::unlisted_sku_inherits_a_dialect_uniform_reasoning_capability](../../src/dialect.rs#L868) | function_item | `private` | test; #[cfg(test)] |
+| [provider::dialect::dialect_uniform_capability](../../src/dialect.rs#L664) | function_item | `private` |  |
+| [provider::dialect::supported_dialects](../../src/dialect.rs#L727) | function_item | `pub` |  |
+| [provider::dialect::validate_provider](../../src/dialect.rs#L740) | function_item | `pub` |  |
+| [provider::dialect::resolve_profile](../../src/dialect.rs#L749) | function_item | `pub` |  |
+| [provider::dialect::validate_target](../../src/dialect.rs#L772) | function_item | `pub` |  |
+| [provider::dialect::resolve_configured_target](../../src/dialect.rs#L781) | function_item | `private` |  |
+| [provider::dialect::epoch_profile](../../src/dialect.rs#L848) | function_item | `pub` |  |
+| [provider::dialect::validate_epoch_target](../../src/dialect.rs#L879) | function_item | `pub` |  |
+| [provider::dialect::tests::unlisted_sku_inherits_a_dialect_uniform_reasoning_capability](../../src/dialect.rs#L903) | function_item | `private` | test; #[cfg(test)] |
 
 ## Imports / reexports
 
@@ -236,103 +236,109 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `model_capability_for` | `Ok` | [646](../../src/dialect.rs#L646), [648](../../src/dialect.rs#L648) | external-constructor-callback-or-unresolved |
 | `model_capability_for` | `Some` | [646](../../src/dialect.rs#L646) | external-constructor-callback-or-unresolved |
 | `model_capability_for` | `exact.clone` | [646](../../src/dialect.rs#L646) | receiver-type-required |
-| `model_capability_for` | `dialect_uniform_capability` | [648](../../src/dialect.rs#L648) | [provider::dialect::dialect_uniform_capability](../../src/dialect.rs#L660) |
-| `dialect_uniform_capability` | `catalog         .iter()         .filter` | [665](../../src/dialect.rs#L665) | receiver-type-required |
-| `dialect_uniform_capability` | `catalog         .iter` | [665](../../src/dialect.rs#L665) | receiver-type-required |
-| `dialect_uniform_capability` | `family.next` | [668](../../src/dialect.rs#L668) | receiver-type-required |
-| `dialect_uniform_capability` | `family.any` | [669](../../src/dialect.rs#L669) | receiver-type-required |
-| `dialect_uniform_capability` | `Some` | [675](../../src/dialect.rs#L675) | external-constructor-callback-or-unresolved |
-| `dialect_uniform_capability` | `dialect_id.to_owned` | [676](../../src/dialect.rs#L676) | receiver-type-required |
-| `dialect_uniform_capability` | `exact_sku.to_owned` | [678](../../src/dialect.rs#L678) | receiver-type-required |
-| `dialect_uniform_capability` | `first.reasoning.clone` | [681](../../src/dialect.rs#L681) | receiver-type-required |
-| `supported_dialects` | `DEFINITIONS         .iter()         .map(&#124;definition&#124; SupportedDialect {             dialect_id: definition.dialect.as_str().to_owned(),             protocol_family: definition.family.to_owned(),         })         .collect` | [693](../../src/dialect.rs#L693) | receiver-type-required |
-| `supported_dialects` | `DEFINITIONS         .iter()         .map` | [693](../../src/dialect.rs#L693) | receiver-type-required |
-| `supported_dialects` | `DEFINITIONS         .iter` | [693](../../src/dialect.rs#L693) | receiver-type-required |
-| `supported_dialects` | `definition.dialect.as_str().to_owned` | [696](../../src/dialect.rs#L696) | receiver-type-required |
-| `supported_dialects` | `definition.dialect.as_str` | [696](../../src/dialect.rs#L696) | receiver-type-required |
-| `supported_dialects` | `definition.family.to_owned` | [697](../../src/dialect.rs#L697) | receiver-type-required |
-| `validate_provider` | `DialectId::from_str` | [706](../../src/dialect.rs#L706) | external-constructor-callback-or-unresolved |
-| `validate_provider` | `definition_for` | [707](../../src/dialect.rs#L707) | [provider::dialect::definition_for](../../src/dialect.rs#L522) |
-| `validate_provider` | `Err` | [709](../../src/dialect.rs#L709) | external-constructor-callback-or-unresolved |
-| `validate_provider` | `Ok` | [711](../../src/dialect.rs#L711) | external-constructor-callback-or-unresolved |
-| `resolve_profile` | `DialectId::from_str` | [718](../../src/dialect.rs#L718) | external-constructor-callback-or-unresolved |
-| `resolve_profile` | `definition_for` | [719](../../src/dialect.rs#L719) | [provider::dialect::definition_for](../../src/dialect.rs#L522) |
-| `resolve_profile` | `Err` | [721](../../src/dialect.rs#L721) | external-constructor-callback-or-unresolved |
-| `resolve_profile` | `provider.adapter.clone` | [724](../../src/dialect.rs#L724) | receiver-type-required |
-| `resolve_profile` | `provider.dialect.clone` | [725](../../src/dialect.rs#L725) | receiver-type-required |
-| `resolve_profile` | `model.profile.clone` | [726](../../src/dialect.rs#L726) | receiver-type-required |
-| `resolve_profile` | `provider.endpoint_owner.clone` | [728](../../src/dialect.rs#L728) | receiver-type-required |
-| `resolve_profile` | `provider.gateway_translation.clone` | [729](../../src/dialect.rs#L729) | receiver-type-required |
-| `resolve_profile` | `model.id.clone` | [730](../../src/dialect.rs#L730) | receiver-type-required |
-| `resolve_profile` | `provider.evidence_revision.clone` | [731](../../src/dialect.rs#L731) | receiver-type-required |
-| `resolve_profile` | `resolve_configured_target` | [734](../../src/dialect.rs#L734) | [provider::dialect::resolve_configured_target](../../src/dialect.rs#L746) |
-| `validate_target` | `target.dialect` | [738](../../src/dialect.rs#L738) | receiver-type-required |
-| `validate_target` | `definition_for` | [739](../../src/dialect.rs#L739) | [provider::dialect::definition_for](../../src/dialect.rs#L522) |
-| `validate_target` | `target_matches_definition` | [740](../../src/dialect.rs#L740) | [provider::dialect::target_matches_definition](../../src/dialect.rs#L529) |
-| `validate_target` | `Err` | [741](../../src/dialect.rs#L741) | external-constructor-callback-or-unresolved |
-| `validate_target` | `resolve_configured_target` | [743](../../src/dialect.rs#L743) | [provider::dialect::resolve_configured_target](../../src/dialect.rs#L746) |
-| `validate_target` | `target.clone` | [743](../../src/dialect.rs#L743) | receiver-type-required |
-| `resolve_configured_target` | `definition.credential_header.to_owned` | [751](../../src/dialect.rs#L751) | receiver-type-required |
-| `resolve_configured_target` | `definition.credential_prefix.to_owned` | [752](../../src/dialect.rs#L752) | receiver-type-required |
-| `resolve_configured_target` | `"cf-aig-authorization".to_owned` | [765](../../src/dialect.rs#L765) | receiver-type-required |
-| `resolve_configured_target` | `"Bearer ".to_owned` | [766](../../src/dialect.rs#L766) | receiver-type-required |
-| `resolve_configured_target` | `model_capability_for` | [768](../../src/dialect.rs#L768) | [provider::dialect::model_capability_for](../../src/dialect.rs#L634) |
-| `resolve_configured_target` | `capability         .as_ref()         .and_then(&#124;value&#124; value.native_deferred_tools.as_ref())         .filter(&#124;native&#124; {             native.mode.dialect() == dialect                 && native.routes.iter().any(&#124;route&#124; {                     route.endpoint_owner == target.route.endpoint_owner                         && route.gateway_translation == target.route.gateway_translation                 })         })         .map` | [769](../../src/dialect.rs#L769) | receiver-type-required |
-| `resolve_configured_target` | `capability         .as_ref()         .and_then(&#124;value&#124; value.native_deferred_tools.as_ref())         .filter` | [769](../../src/dialect.rs#L769) | receiver-type-required |
-| `resolve_configured_target` | `capability         .as_ref()         .and_then` | [769](../../src/dialect.rs#L769) | receiver-type-required |
-| `resolve_configured_target` | `capability         .as_ref` | [769](../../src/dialect.rs#L769) | receiver-type-required |
-| `resolve_configured_target` | `value.native_deferred_tools.as_ref` | [771](../../src/dialect.rs#L771) | receiver-type-required |
-| `resolve_configured_target` | `native.mode.dialect` | [773](../../src/dialect.rs#L773) | receiver-type-required |
-| `resolve_configured_target` | `native.routes.iter().any` | [774](../../src/dialect.rs#L774) | receiver-type-required |
-| `resolve_configured_target` | `native.routes.iter` | [774](../../src/dialect.rs#L774) | receiver-type-required |
-| `resolve_configured_target` | `Ok` | [780](../../src/dialect.rs#L780) | external-constructor-callback-or-unresolved |
-| `resolve_configured_target` | `capability             .as_ref()             .map(&#124;value&#124; value.reasoning.levels.clone())             .unwrap_or_default` | [786](../../src/dialect.rs#L786) | receiver-type-required |
-| `resolve_configured_target` | `capability             .as_ref()             .map` | [786](../../src/dialect.rs#L786) | receiver-type-required |
-| `resolve_configured_target` | `capability             .as_ref` | [786](../../src/dialect.rs#L786), [790](../../src/dialect.rs#L790), [793](../../src/dialect.rs#L793), [796](../../src/dialect.rs#L796), [799](../../src/dialect.rs#L799), [802](../../src/dialect.rs#L802), [805](../../src/dialect.rs#L805) | receiver-type-required |
-| `resolve_configured_target` | `value.reasoning.levels.clone` | [788](../../src/dialect.rs#L788) | receiver-type-required |
-| `resolve_configured_target` | `capability             .as_ref()             .and_then` | [790](../../src/dialect.rs#L790), [793](../../src/dialect.rs#L793), [802](../../src/dialect.rs#L802), [805](../../src/dialect.rs#L805) | receiver-type-required |
-| `resolve_configured_target` | `value.reasoning.default.clone` | [792](../../src/dialect.rs#L792) | receiver-type-required |
-| `resolve_configured_target` | `capability             .as_ref()             .is_none_or` | [796](../../src/dialect.rs#L796) | receiver-type-required |
-| `resolve_configured_target` | `capability             .as_ref()             .is_some_and` | [799](../../src/dialect.rs#L799) | receiver-type-required |
-| `resolve_configured_target` | `value.wire_model.clone` | [807](../../src/dialect.rs#L807) | receiver-type-required |
-| `resolve_configured_target` | `capability.as_ref().is_some_and` | [808](../../src/dialect.rs#L808) | receiver-type-required |
-| `resolve_configured_target` | `capability.as_ref` | [808](../../src/dialect.rs#L808) | receiver-type-required |
-| `epoch_profile` | `settings.and_then` | [818](../../src/dialect.rs#L818) | receiver-type-required |
-| `epoch_profile` | `settings.reasoning_effort.as_deref` | [818](../../src/dialect.rs#L818) | receiver-type-required |
-| `epoch_profile` | `requested.or_else` | [819](../../src/dialect.rs#L819) | receiver-type-required |
-| `epoch_profile` | `profile.default_reasoning_effort` | [819](../../src/dialect.rs#L819) | receiver-type-required |
-| `epoch_profile` | `effort.is_some_and` | [820](../../src/dialect.rs#L820) | receiver-type-required |
-| `epoch_profile` | `profile.reasoning_efforts().iter().any` | [820](../../src/dialect.rs#L820) | receiver-type-required |
-| `epoch_profile` | `profile.reasoning_efforts().iter` | [820](../../src/dialect.rs#L820) | receiver-type-required |
-| `epoch_profile` | `profile.reasoning_efforts` | [820](../../src/dialect.rs#L820) | receiver-type-required |
-| `epoch_profile` | `Err` | [821](../../src/dialect.rs#L821) | external-constructor-callback-or-unresolved |
-| `epoch_profile` | `DialectError::UnsupportedControl` | [821](../../src/dialect.rs#L821) | external-constructor-callback-or-unresolved |
-| `epoch_profile` | `"reasoning_effort".to_owned` | [822](../../src/dialect.rs#L822), [828](../../src/dialect.rs#L828) | receiver-type-required |
-| `epoch_profile` | `serde_json::Map::new` | [825](../../src/dialect.rs#L825) | external-constructor-callback-or-unresolved |
-| `epoch_profile` | `controls.insert` | [827](../../src/dialect.rs#L827) | receiver-type-required |
-| `epoch_profile` | `Value::String` | [829](../../src/dialect.rs#L829) | external-constructor-callback-or-unresolved |
-| `epoch_profile` | `value.to_owned` | [829](../../src/dialect.rs#L829) | receiver-type-required |
-| `epoch_profile` | `IJsonValue::parse(         &serde_json_canonicalizer::to_vec(&json!({             "controls": controls,             "serializer_revision": profile.serializer_revision,             "system": system,             "target": profile.target,         }))         .map_err(&#124;error&#124; DialectError::InvalidEpoch(error.to_string()))?,     )     .map_err` | [832](../../src/dialect.rs#L832) | receiver-type-required |
-| `epoch_profile` | `IJsonValue::parse` | [832](../../src/dialect.rs#L832) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
-| `epoch_profile` | `serde_json_canonicalizer::to_vec(&json!({             "controls": controls,             "serializer_revision": profile.serializer_revision,             "system": system,             "target": profile.target,         }))         .map_err` | [833](../../src/dialect.rs#L833) | receiver-type-required |
-| `epoch_profile` | `serde_json_canonicalizer::to_vec` | [833](../../src/dialect.rs#L833) | external-constructor-callback-or-unresolved |
-| `epoch_profile` | `DialectError::InvalidEpoch` | [839](../../src/dialect.rs#L839), [841](../../src/dialect.rs#L841) | external-constructor-callback-or-unresolved |
-| `epoch_profile` | `error.to_string` | [839](../../src/dialect.rs#L839), [841](../../src/dialect.rs#L841) | receiver-type-required |
-| `validate_epoch_target` | `serde_json::to_value(epoch)         .map_err` | [848](../../src/dialect.rs#L848) | receiver-type-required |
-| `validate_epoch_target` | `serde_json::to_value` | [848](../../src/dialect.rs#L848), [853](../../src/dialect.rs#L853) | external-constructor-callback-or-unresolved |
-| `validate_epoch_target` | `DialectError::InvalidEpoch` | [849](../../src/dialect.rs#L849), [854](../../src/dialect.rs#L854) | external-constructor-callback-or-unresolved |
-| `validate_epoch_target` | `error.to_string` | [849](../../src/dialect.rs#L849), [854](../../src/dialect.rs#L854) | receiver-type-required |
-| `validate_epoch_target` | `value         .get("target")         .ok_or` | [850](../../src/dialect.rs#L850) | receiver-type-required |
-| `validate_epoch_target` | `value         .get` | [850](../../src/dialect.rs#L850) | receiver-type-required |
-| `validate_epoch_target` | `serde_json::to_value(&profile.target)         .map_err` | [853](../../src/dialect.rs#L853) | receiver-type-required |
-| `validate_epoch_target` | `Err` | [856](../../src/dialect.rs#L856), [860](../../src/dialect.rs#L860) | external-constructor-callback-or-unresolved |
-| `validate_epoch_target` | `value.get("serializer_revision").and_then` | [858](../../src/dialect.rs#L858) | receiver-type-required |
-| `validate_epoch_target` | `value.get` | [858](../../src/dialect.rs#L858) | receiver-type-required |
-| `validate_epoch_target` | `Some` | [858](../../src/dialect.rs#L858) | external-constructor-callback-or-unresolved |
-| `validate_epoch_target` | `Ok` | [862](../../src/dialect.rs#L862) | external-constructor-callback-or-unresolved |
-| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::MODEL_CAPABILITIES             .get_or_init(super::load_model_capabilities)             .as_ref()             .expect` | [869](../../src/dialect.rs#L869) | receiver-type-required |
-| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::MODEL_CAPABILITIES             .get_or_init(super::load_model_capabilities)             .as_ref` | [869](../../src/dialect.rs#L869) | receiver-type-required |
-| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::MODEL_CAPABILITIES             .get_or_init` | [869](../../src/dialect.rs#L869) | receiver-type-required |
-| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability(catalog, "deepseek_chat_v1", "deepseek-flash")                 .expect` | [874](../../src/dialect.rs#L874) | receiver-type-required |
-| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability` | [874](../../src/dialect.rs#L874), [885](../../src/dialect.rs#L885) | [provider::dialect::dialect_uniform_capability](../../src/dialect.rs#L660) |
-| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability(catalog, "deepseek_responses_v1", "unlisted")                 .expect` | [885](../../src/dialect.rs#L885) | receiver-type-required |
+| `model_capability_for` | `dialect_uniform_capability` | [648](../../src/dialect.rs#L648) | [provider::dialect::dialect_uniform_capability](../../src/dialect.rs#L664) |
+| `dialect_uniform_capability` | `exact_sku.starts_with` | [673](../../src/dialect.rs#L673), [675](../../src/dialect.rs#L675) | receiver-type-required |
+| `dialect_uniform_capability` | `Some` | [674](../../src/dialect.rs#L674), [676](../../src/dialect.rs#L676), [681](../../src/dialect.rs#L681), [689](../../src/dialect.rs#L689), [710](../../src/dialect.rs#L710) | external-constructor-callback-or-unresolved |
+| `dialect_uniform_capability` | `dialect_id.to_owned` | [682](../../src/dialect.rs#L682), [711](../../src/dialect.rs#L711) | receiver-type-required |
+| `dialect_uniform_capability` | `exact_sku.to_owned` | [684](../../src/dialect.rs#L684), [713](../../src/dialect.rs#L713) | receiver-type-required |
+| `dialect_uniform_capability` | `"medium".to_owned` | [689](../../src/dialect.rs#L689) | receiver-type-required |
+| `dialect_uniform_capability` | `(dialect_id == "google_generation_v1").then_some` | [690](../../src/dialect.rs#L690) | receiver-type-required |
+| `dialect_uniform_capability` | `catalog         .iter()         .filter` | [700](../../src/dialect.rs#L700) | receiver-type-required |
+| `dialect_uniform_capability` | `catalog         .iter` | [700](../../src/dialect.rs#L700) | receiver-type-required |
+| `dialect_uniform_capability` | `family.next` | [703](../../src/dialect.rs#L703) | receiver-type-required |
+| `dialect_uniform_capability` | `family.any` | [704](../../src/dialect.rs#L704) | receiver-type-required |
+| `dialect_uniform_capability` | `first.reasoning.clone` | [716](../../src/dialect.rs#L716) | receiver-type-required |
+| `supported_dialects` | `DEFINITIONS         .iter()         .map(&#124;definition&#124; SupportedDialect {             dialect_id: definition.dialect.as_str().to_owned(),             protocol_family: definition.family.to_owned(),         })         .collect` | [728](../../src/dialect.rs#L728) | receiver-type-required |
+| `supported_dialects` | `DEFINITIONS         .iter()         .map` | [728](../../src/dialect.rs#L728) | receiver-type-required |
+| `supported_dialects` | `DEFINITIONS         .iter` | [728](../../src/dialect.rs#L728) | receiver-type-required |
+| `supported_dialects` | `definition.dialect.as_str().to_owned` | [731](../../src/dialect.rs#L731) | receiver-type-required |
+| `supported_dialects` | `definition.dialect.as_str` | [731](../../src/dialect.rs#L731) | receiver-type-required |
+| `supported_dialects` | `definition.family.to_owned` | [732](../../src/dialect.rs#L732) | receiver-type-required |
+| `validate_provider` | `DialectId::from_str` | [741](../../src/dialect.rs#L741) | external-constructor-callback-or-unresolved |
+| `validate_provider` | `definition_for` | [742](../../src/dialect.rs#L742) | [provider::dialect::definition_for](../../src/dialect.rs#L522) |
+| `validate_provider` | `Err` | [744](../../src/dialect.rs#L744) | external-constructor-callback-or-unresolved |
+| `validate_provider` | `Ok` | [746](../../src/dialect.rs#L746) | external-constructor-callback-or-unresolved |
+| `resolve_profile` | `DialectId::from_str` | [753](../../src/dialect.rs#L753) | external-constructor-callback-or-unresolved |
+| `resolve_profile` | `definition_for` | [754](../../src/dialect.rs#L754) | [provider::dialect::definition_for](../../src/dialect.rs#L522) |
+| `resolve_profile` | `Err` | [756](../../src/dialect.rs#L756) | external-constructor-callback-or-unresolved |
+| `resolve_profile` | `provider.adapter.clone` | [759](../../src/dialect.rs#L759) | receiver-type-required |
+| `resolve_profile` | `provider.dialect.clone` | [760](../../src/dialect.rs#L760) | receiver-type-required |
+| `resolve_profile` | `model.profile.clone` | [761](../../src/dialect.rs#L761) | receiver-type-required |
+| `resolve_profile` | `provider.endpoint_owner.clone` | [763](../../src/dialect.rs#L763) | receiver-type-required |
+| `resolve_profile` | `provider.gateway_translation.clone` | [764](../../src/dialect.rs#L764) | receiver-type-required |
+| `resolve_profile` | `model.id.clone` | [765](../../src/dialect.rs#L765) | receiver-type-required |
+| `resolve_profile` | `provider.evidence_revision.clone` | [766](../../src/dialect.rs#L766) | receiver-type-required |
+| `resolve_profile` | `resolve_configured_target` | [769](../../src/dialect.rs#L769) | [provider::dialect::resolve_configured_target](../../src/dialect.rs#L781) |
+| `validate_target` | `target.dialect` | [773](../../src/dialect.rs#L773) | receiver-type-required |
+| `validate_target` | `definition_for` | [774](../../src/dialect.rs#L774) | [provider::dialect::definition_for](../../src/dialect.rs#L522) |
+| `validate_target` | `target_matches_definition` | [775](../../src/dialect.rs#L775) | [provider::dialect::target_matches_definition](../../src/dialect.rs#L529) |
+| `validate_target` | `Err` | [776](../../src/dialect.rs#L776) | external-constructor-callback-or-unresolved |
+| `validate_target` | `resolve_configured_target` | [778](../../src/dialect.rs#L778) | [provider::dialect::resolve_configured_target](../../src/dialect.rs#L781) |
+| `validate_target` | `target.clone` | [778](../../src/dialect.rs#L778) | receiver-type-required |
+| `resolve_configured_target` | `definition.credential_header.to_owned` | [786](../../src/dialect.rs#L786) | receiver-type-required |
+| `resolve_configured_target` | `definition.credential_prefix.to_owned` | [787](../../src/dialect.rs#L787) | receiver-type-required |
+| `resolve_configured_target` | `"cf-aig-authorization".to_owned` | [800](../../src/dialect.rs#L800) | receiver-type-required |
+| `resolve_configured_target` | `"Bearer ".to_owned` | [801](../../src/dialect.rs#L801) | receiver-type-required |
+| `resolve_configured_target` | `model_capability_for` | [803](../../src/dialect.rs#L803) | [provider::dialect::model_capability_for](../../src/dialect.rs#L634) |
+| `resolve_configured_target` | `capability         .as_ref()         .and_then(&#124;value&#124; value.native_deferred_tools.as_ref())         .filter(&#124;native&#124; {             native.mode.dialect() == dialect                 && native.routes.iter().any(&#124;route&#124; {                     route.endpoint_owner == target.route.endpoint_owner                         && route.gateway_translation == target.route.gateway_translation                 })         })         .map` | [804](../../src/dialect.rs#L804) | receiver-type-required |
+| `resolve_configured_target` | `capability         .as_ref()         .and_then(&#124;value&#124; value.native_deferred_tools.as_ref())         .filter` | [804](../../src/dialect.rs#L804) | receiver-type-required |
+| `resolve_configured_target` | `capability         .as_ref()         .and_then` | [804](../../src/dialect.rs#L804) | receiver-type-required |
+| `resolve_configured_target` | `capability         .as_ref` | [804](../../src/dialect.rs#L804) | receiver-type-required |
+| `resolve_configured_target` | `value.native_deferred_tools.as_ref` | [806](../../src/dialect.rs#L806) | receiver-type-required |
+| `resolve_configured_target` | `native.mode.dialect` | [808](../../src/dialect.rs#L808) | receiver-type-required |
+| `resolve_configured_target` | `native.routes.iter().any` | [809](../../src/dialect.rs#L809) | receiver-type-required |
+| `resolve_configured_target` | `native.routes.iter` | [809](../../src/dialect.rs#L809) | receiver-type-required |
+| `resolve_configured_target` | `Ok` | [815](../../src/dialect.rs#L815) | external-constructor-callback-or-unresolved |
+| `resolve_configured_target` | `capability             .as_ref()             .map(&#124;value&#124; value.reasoning.levels.clone())             .unwrap_or_default` | [821](../../src/dialect.rs#L821) | receiver-type-required |
+| `resolve_configured_target` | `capability             .as_ref()             .map` | [821](../../src/dialect.rs#L821) | receiver-type-required |
+| `resolve_configured_target` | `capability             .as_ref` | [821](../../src/dialect.rs#L821), [825](../../src/dialect.rs#L825), [828](../../src/dialect.rs#L828), [831](../../src/dialect.rs#L831), [834](../../src/dialect.rs#L834), [837](../../src/dialect.rs#L837), [840](../../src/dialect.rs#L840) | receiver-type-required |
+| `resolve_configured_target` | `value.reasoning.levels.clone` | [823](../../src/dialect.rs#L823) | receiver-type-required |
+| `resolve_configured_target` | `capability             .as_ref()             .and_then` | [825](../../src/dialect.rs#L825), [828](../../src/dialect.rs#L828), [837](../../src/dialect.rs#L837), [840](../../src/dialect.rs#L840) | receiver-type-required |
+| `resolve_configured_target` | `value.reasoning.default.clone` | [827](../../src/dialect.rs#L827) | receiver-type-required |
+| `resolve_configured_target` | `capability             .as_ref()             .is_none_or` | [831](../../src/dialect.rs#L831) | receiver-type-required |
+| `resolve_configured_target` | `capability             .as_ref()             .is_some_and` | [834](../../src/dialect.rs#L834) | receiver-type-required |
+| `resolve_configured_target` | `value.wire_model.clone` | [842](../../src/dialect.rs#L842) | receiver-type-required |
+| `resolve_configured_target` | `capability.as_ref().is_some_and` | [843](../../src/dialect.rs#L843) | receiver-type-required |
+| `resolve_configured_target` | `capability.as_ref` | [843](../../src/dialect.rs#L843) | receiver-type-required |
+| `epoch_profile` | `settings.and_then` | [853](../../src/dialect.rs#L853) | receiver-type-required |
+| `epoch_profile` | `settings.reasoning_effort.as_deref` | [853](../../src/dialect.rs#L853) | receiver-type-required |
+| `epoch_profile` | `requested.or_else` | [854](../../src/dialect.rs#L854) | receiver-type-required |
+| `epoch_profile` | `profile.default_reasoning_effort` | [854](../../src/dialect.rs#L854) | receiver-type-required |
+| `epoch_profile` | `effort.is_some_and` | [855](../../src/dialect.rs#L855) | receiver-type-required |
+| `epoch_profile` | `profile.reasoning_efforts().iter().any` | [855](../../src/dialect.rs#L855) | receiver-type-required |
+| `epoch_profile` | `profile.reasoning_efforts().iter` | [855](../../src/dialect.rs#L855) | receiver-type-required |
+| `epoch_profile` | `profile.reasoning_efforts` | [855](../../src/dialect.rs#L855) | receiver-type-required |
+| `epoch_profile` | `Err` | [856](../../src/dialect.rs#L856) | external-constructor-callback-or-unresolved |
+| `epoch_profile` | `DialectError::UnsupportedControl` | [856](../../src/dialect.rs#L856) | external-constructor-callback-or-unresolved |
+| `epoch_profile` | `"reasoning_effort".to_owned` | [857](../../src/dialect.rs#L857), [863](../../src/dialect.rs#L863) | receiver-type-required |
+| `epoch_profile` | `serde_json::Map::new` | [860](../../src/dialect.rs#L860) | external-constructor-callback-or-unresolved |
+| `epoch_profile` | `controls.insert` | [862](../../src/dialect.rs#L862) | receiver-type-required |
+| `epoch_profile` | `Value::String` | [864](../../src/dialect.rs#L864) | external-constructor-callback-or-unresolved |
+| `epoch_profile` | `value.to_owned` | [864](../../src/dialect.rs#L864) | receiver-type-required |
+| `epoch_profile` | `IJsonValue::parse(         &serde_json_canonicalizer::to_vec(&json!({             "controls": controls,             "serializer_revision": profile.serializer_revision,             "system": system,             "target": profile.target,         }))         .map_err(&#124;error&#124; DialectError::InvalidEpoch(error.to_string()))?,     )     .map_err` | [867](../../src/dialect.rs#L867) | receiver-type-required |
+| `epoch_profile` | `IJsonValue::parse` | [867](../../src/dialect.rs#L867) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
+| `epoch_profile` | `serde_json_canonicalizer::to_vec(&json!({             "controls": controls,             "serializer_revision": profile.serializer_revision,             "system": system,             "target": profile.target,         }))         .map_err` | [868](../../src/dialect.rs#L868) | receiver-type-required |
+| `epoch_profile` | `serde_json_canonicalizer::to_vec` | [868](../../src/dialect.rs#L868) | external-constructor-callback-or-unresolved |
+| `epoch_profile` | `DialectError::InvalidEpoch` | [874](../../src/dialect.rs#L874), [876](../../src/dialect.rs#L876) | external-constructor-callback-or-unresolved |
+| `epoch_profile` | `error.to_string` | [874](../../src/dialect.rs#L874), [876](../../src/dialect.rs#L876) | receiver-type-required |
+| `validate_epoch_target` | `serde_json::to_value(epoch)         .map_err` | [883](../../src/dialect.rs#L883) | receiver-type-required |
+| `validate_epoch_target` | `serde_json::to_value` | [883](../../src/dialect.rs#L883), [888](../../src/dialect.rs#L888) | external-constructor-callback-or-unresolved |
+| `validate_epoch_target` | `DialectError::InvalidEpoch` | [884](../../src/dialect.rs#L884), [889](../../src/dialect.rs#L889) | external-constructor-callback-or-unresolved |
+| `validate_epoch_target` | `error.to_string` | [884](../../src/dialect.rs#L884), [889](../../src/dialect.rs#L889) | receiver-type-required |
+| `validate_epoch_target` | `value         .get("target")         .ok_or` | [885](../../src/dialect.rs#L885) | receiver-type-required |
+| `validate_epoch_target` | `value         .get` | [885](../../src/dialect.rs#L885) | receiver-type-required |
+| `validate_epoch_target` | `serde_json::to_value(&profile.target)         .map_err` | [888](../../src/dialect.rs#L888) | receiver-type-required |
+| `validate_epoch_target` | `Err` | [891](../../src/dialect.rs#L891), [895](../../src/dialect.rs#L895) | external-constructor-callback-or-unresolved |
+| `validate_epoch_target` | `value.get("serializer_revision").and_then` | [893](../../src/dialect.rs#L893) | receiver-type-required |
+| `validate_epoch_target` | `value.get` | [893](../../src/dialect.rs#L893) | receiver-type-required |
+| `validate_epoch_target` | `Some` | [893](../../src/dialect.rs#L893) | external-constructor-callback-or-unresolved |
+| `validate_epoch_target` | `Ok` | [897](../../src/dialect.rs#L897) | external-constructor-callback-or-unresolved |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::MODEL_CAPABILITIES             .get_or_init(super::load_model_capabilities)             .as_ref()             .expect` | [904](../../src/dialect.rs#L904) | receiver-type-required |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::MODEL_CAPABILITIES             .get_or_init(super::load_model_capabilities)             .as_ref` | [904](../../src/dialect.rs#L904) | receiver-type-required |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::MODEL_CAPABILITIES             .get_or_init` | [904](../../src/dialect.rs#L904) | receiver-type-required |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability(catalog, "deepseek_chat_v1", "deepseek-flash")                 .expect` | [909](../../src/dialect.rs#L909) | receiver-type-required |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability` | [909](../../src/dialect.rs#L909), [920](../../src/dialect.rs#L920), [929](../../src/dialect.rs#L929), [938](../../src/dialect.rs#L938), [945](../../src/dialect.rs#L945) | [provider::dialect::dialect_uniform_capability](../../src/dialect.rs#L664) |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability(catalog, "deepseek_responses_v1", "unlisted")                 .expect` | [920](../../src/dialect.rs#L920) | receiver-type-required |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability(catalog, "google_generation_v1", sku)                     .expect` | [929](../../src/dialect.rs#L929) | receiver-type-required |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability(catalog, "google_interactions_v1", sku)                 .expect` | [938](../../src/dialect.rs#L938) | receiver-type-required |
+| `unlisted_sku_inherits_a_dialect_uniform_reasoning_capability` | `super::dialect_uniform_capability(catalog, "google_generation_v1", "gemini-2.5-custom")                 .expect` | [945](../../src/dialect.rs#L945) | receiver-type-required |

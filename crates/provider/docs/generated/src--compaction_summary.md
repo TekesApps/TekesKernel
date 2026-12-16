@@ -66,7 +66,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `prepare_summary_request` | `serde_json_canonicalizer::to_vec(value).map_err` | [24](../../src/compaction_summary.rs#L24) | receiver-type-required |
 | `prepare_summary_request` | `serde_json_canonicalizer::to_vec` | [24](../../src/compaction_summary.rs#L24) | external-constructor-callback-or-unresolved |
 | `prepare_summary_request` | `crate::epoch_profile(resolved, system, None)         .map_err` | [28](../../src/compaction_summary.rs#L28) | receiver-type-required |
-| `prepare_summary_request` | `crate::epoch_profile` | [28](../../src/compaction_summary.rs#L28) | [provider::dialect::epoch_profile](../../src/dialect.rs#L813) |
+| `prepare_summary_request` | `crate::epoch_profile` | [28](../../src/compaction_summary.rs#L28) | [provider::dialect::epoch_profile](../../src/dialect.rs#L848) |
 | `prepare_summary_request` | `canonical` | [30](../../src/compaction_summary.rs#L30) | external-constructor-callback-or-unresolved |
 | `prepare_summary_request` | `Some` | [43](../../src/compaction_summary.rs#L43), [50](../../src/compaction_summary.rs#L50), [52](../../src/compaction_summary.rs#L52) | external-constructor-callback-or-unresolved |
 | `prepare_summary_request` | `resolved.forced_tool_choice` | [44](../../src/compaction_summary.rs#L44) | receiver-type-required |

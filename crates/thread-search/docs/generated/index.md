@@ -26,8 +26,8 @@ File-derived paths below are lexical navigation, not a compiler-resolved module 
 | File | Symbols | Call sites | Detail |
 |---|---:|---:|---|
 | [crates/thread-search/src/host.rs](../../src/host.rs) | 4 | 42 | [Symbols and calls](src--host.md) |
-| [crates/thread-search/src/lib.rs](../../src/lib.rs) | 50 | 383 | [Symbols and calls](src--lib.md) |
-| [crates/thread-search/tests/slice14d_gates.rs](../../tests/slice14d_gates.rs) | 21 | 477 | `inventory.json` |
+| [crates/thread-search/src/lib.rs](../../src/lib.rs) | 59 | 452 | [Symbols and calls](src--lib.md) |
+| [crates/thread-search/tests/slice14d_gates.rs](../../tests/slice14d_gates.rs) | 22 | 511 | `inventory.json` |
 
 ## Cross-file direct calls
 
