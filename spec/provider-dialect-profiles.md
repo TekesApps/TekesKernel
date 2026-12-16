@@ -174,19 +174,29 @@ One runtime-internal control has no product author path:
 titles) that must not reason whatever the model's default. It is independent
 of `reasoning.levels`, is never advertised to clients, and cannot be combined
 with `reasoning_effort`. Only dialects with a verified off switch accept it:
-`deepseek_responses_v1` renders `reasoning: {effort: "none"}`, and
+`deepseek_responses_v1` renders `reasoning: {effort: "none"}`,
 `deepseek_chat_v1` and `deepseek_anthropic_v1` render
-`thinking: {type: "disabled"}`. Every other dialect fails to prepare, so the
-helper sends nothing.
+`thinking: {type: "disabled"}`, `google_generation_v1` `GoogleBudget` models
+with off support (excluding `gemini-2.5-pro`) render
+`generationConfig.thinkingConfig` with `thinkingBudget: 0` (`includeThoughts: false`),
+and `google_generation_v1` / `google_interactions_v1` models declaring
+`"minimal"` (`gemini-3.5-flash-lite`, `gemini-3.6-flash`) render
+`thinkingLevel: "minimal"` (`includeThoughts: false`) / `thinking_level: "minimal"`.
+Gemini 4 models, `gemini-3.8-flash`, `gemini-3.1-pro-preview`, `gemini-2.5-pro`,
+and non-minimal `google_interactions_v1` models fail closed, so the helper
+sends nothing.
 
 A second runtime-internal control is title-only: `title_max_output_tokens`
 (a positive integer), the output ceiling of the automatic thread-title request
 (64). It is not a session control and never limits ordinary turns.
 `deepseek_responses_v1` renders it as the wire field `max_output_tokens`;
 `deepseek_chat_v1` and `deepseek_anthropic_v1` render it as `max_tokens`,
-keeping a smaller catalog ceiling. Every other dialect fails to prepare. A title
-response cut at the ceiling ends with a length terminal, which the supervisor
-treats as failure, so the deterministic seed title stays.
+keeping a smaller catalog ceiling; eligible `google_generation_v1` title
+models render it as `generationConfig.maxOutputTokens`; and eligible
+`google_interactions_v1` title models render it as
+`generation_config.max_output_tokens`. Every other reasoning dialect fails to
+prepare. A title response cut at the ceiling ends with a length terminal, which
+the supervisor treats as failure, so the deterministic seed title stays.
 
 `capability_cases` binds each profile's closed product default; a test may not
 manufacture an otherwise unreachable epoch control and call it product proof.
@@ -329,8 +339,19 @@ fixtures and the successful Opus gateway smoke test; see
 the profile-declared `generationConfig`: `ThinkingWire::GoogleBudget` (Gemini
 2.5) emits `includeThoughts: true` + `thinkingBudget`, while
 `ThinkingWire::GoogleLevel` (Gemini 3.x / 4.x) emits `includeThoughts: true` +
-`thinkingLevel`. Adjacent `user`/`tool` contents are merged with `functionResponse`
-parts placed ahead of other parts, REST `fileData` uses camelCase (`fileUri`,
+`thinkingLevel`. Whenever a profile supports thinking and `reasoning_disabled`
+is false, `includeThoughts: true` is still emitted even when `reasoning_effort`
+is omitted; `google_generation_v1` fails closed if `thinking_wire == None` on
+a thinking request rather than falling back to `thinkingBudget`. Adjacent
+`user`/`tool` contents are merged with `functionResponse` parts placed ahead of
+other parts, `tool_result` blocks may attach optional media `parts`/`files` as
+`functionResponse.parts` while remaining backward-compatible with text/JSON
+results, `file` blocks and request-level `media_resolution` (`low`/`medium`/`high`)
+map to per-part `mediaResolution.level` and `generationConfig.mediaResolution`
+(`MEDIA_RESOLUTION_LOW|MEDIUM|HIGH`), opt-in built-in tools (`google_search`,
+`url_context`, `code_execution`) map to `googleSearch`/`urlContext`/`codeExecution`,
+and opt-in `response_json_schema` maps to `generationConfig.responseMimeType` +
+`generationConfig.responseJsonSchema`. REST `fileData` uses camelCase (`fileUri`,
 `mimeType`), streamed completed `functionCall` parts yield recoverable
 `partial_fragments`, trailing metadata-only SSE chunks after `finishReason` are
 tolerated, omitted optional `functionCall.id` fields (such as Gemini 2.5) are
@@ -340,14 +361,45 @@ malformed or empty explicit `id` fields remain rejected, empty-candidate
 with `stop_details`, `totalThoughtTokens` maps to reasoning usage, and Gemini
 3/4 `finishReason` codes (`MALFORMED_FUNCTION_CALL`, `PROHIBITED_CONTENT`, `SPII`,
 `BLOCKLIST`, `MODEL_ARMOR`, etc.) map strictly without falling back to generic
-success.
+success. Empty `system` omits `systemInstruction`; non-empty `systemInstruction`
+retains `"role": "user"` because the pinned v1 conformance oracle
+(`profiles.canonical.json`) hashes those exact bytes. Server-side implicit
+prefix caching applies to Gemini 2.5/3/4, while `cache_policy()` remains
+`"none"` in v1 because the conformance oracle requires `"implicit_prefix"`
+dialects to order `"tools"` before `"messages"`.
 
 `google_interactions_v1` is independently stateful. Only it may use
 `previous_interaction_id`, and only after a terminal from the same target
 tuple. Its requests send `type: "user_input"` steps (without `role`),
-`type: "thought"` `summary` steps, `generation_config.thinking_summaries: "auto"`,
-native `image` and PDF `document` user inputs, and explicit
-`generation_config.tool_choice` (`"auto" | "any" | "none"`).
+top-level `type: "thought"` `summary` steps (and non-streaming normalization
+reads top-level `thought` `summary`/`content` steps),
+`generation_config.thinking_summaries: "auto"` whenever thinking is supported
+and `reasoning_disabled` is false (even if `reasoning_effort` is omitted),
+native `image` and PDF `document` user inputs (with optional per-part
+`resolution` and `generation_config.media_resolution`), multimodal
+`function_result.result` items (`image`/`document` alongside text), opt-in
+built-in tools (`google_search`, `url_context`, `code_execution`), opt-in
+`response_json_schema` (`response_format`), explicit
+`generation_config.tool_choice` (`"auto" | "any" | "none"`), and optional
+`background: true` paired with `GET {base}/interactions/{id}` polling
+(`prepare_interaction_poll` / `HttpRuntime::poll_interaction`). The SSE decoder
+accepts both `interaction.created`/`step.*`/`interaction.completed` and
+`interaction.start`/`content.start|delta|stop`/`interaction.complete`, emits
+completed step `partial_fragments`, and extracts `provider_error` /
+`incomplete_reason` on `failed` / `incomplete` interactions (`in_progress`
+normalizes as `paused`).
+
+Cataloged Google models include `gemini-4-neon` and `gemini-4-hydrogen` (both
+`default: "high"`, `max_output_tokens: 65536` for Long Decode and 1M unified
+context), `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.6-flash`,
+`gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemini-2.5-pro`, and
+`gemini-2.5-flash-lite`, with `gemini-4-argon` and `gemini-2.5-flash` retained
+as deprecated catalog rows for backward compatibility across both
+`google_generation_v1` and `google_interactions_v1`. Unlisted `gemini-4*` /
+`gemini-3*` SKUs on Google dialects safely inherit level-based thinking
+(`["low","medium","high"]`, default `"medium"`, `ThinkingWire::GoogleLevel`
+on `google_generation_v1`; never `minimal` and never `GoogleBudget`), while
+unlisted `gemini-2.5*` SKUs inherit `GoogleBudget`.
 
 ## Session controls and epoch bytes
 
@@ -393,7 +445,10 @@ the same wire protocol may support different values or defaults. The `reasoning.
 ordered product data. `session.models`, epoch validation, and request encoding must preserve that
 order exactly; sorting is forbidden. Duplicate values, a default absent from the array, an invalid
 catalog digest, or a malformed evidence URL fails catalog loading. An executable unproved target
-without a catalog row remains usable but advertises no reasoning controls.
+without a catalog row remains usable and advertises no reasoning controls,
+except on Google dialects where unlisted `gemini-4*`/`gemini-3*` SKUs inherit
+safe level-based thinking (`["low","medium","high"]`, default `"medium"`,
+`GoogleLevel`) and unlisted `gemini-2.5*` SKUs inherit `GoogleBudget`.
 
 Each reviewed row carries the official documentation URL used for its current capability claim
 when one is available. Updating provider behavior therefore requires one explicit catalog edit and

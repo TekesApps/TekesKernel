@@ -95,6 +95,43 @@ impl HttpRuntime {
         self.send_with_frames(adapter, prepared, credential, cancelled, |_| Ok(()))
     }
 
+    /// Polls an existing background `google_interactions_v1` interaction via
+    /// `GET {base}/interactions/{id}` prepared by `prepare_interaction_poll`.
+    pub fn poll_interaction(
+        &self,
+        prepared: &PreparedRequest,
+        credential: &str,
+        cancelled: &Arc<AtomicBool>,
+    ) -> Result<ProviderCompletion, HttpRuntimeError> {
+        self.poll_interaction_with_transport(prepared, None, credential, cancelled, None)
+    }
+
+    #[doc(hidden)]
+    pub fn poll_interaction_with_transport(
+        &self,
+        prepared: &PreparedRequest,
+        transport_endpoint: Option<&str>,
+        credential: &str,
+        cancelled: &Arc<AtomicBool>,
+        wall: Option<Duration>,
+    ) -> Result<ProviderCompletion, HttpRuntimeError> {
+        if prepared.method != "GET" {
+            return Err(HttpRuntimeError::Request(
+                "poll_interaction requires a GET prepared request".to_owned(),
+            ));
+        }
+        self.runtime.block_on(self.send_async(
+            AdapterId::GoogleInteractions,
+            Some(DialectId::GoogleInteractionsV1),
+            prepared,
+            transport_endpoint,
+            credential,
+            cancelled,
+            wall,
+            &mut |_| Ok(()),
+        ))
+    }
+
     pub fn send_with_frames(
         &self,
         adapter: AdapterId,
@@ -204,7 +241,9 @@ impl HttpRuntime {
                 format!("{}{credential}", prepared.credential_prefix),
             );
         }
-        request = request.body(prepared.body.clone());
+        if !prepared.body.is_empty() {
+            request = request.body(prepared.body.clone());
+        }
         let header_wait = wall
             .map(|duration| duration.min(RESPONSE_IDLE))
             .unwrap_or(RESPONSE_IDLE);

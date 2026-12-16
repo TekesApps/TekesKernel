@@ -23,7 +23,7 @@ The v1 family-codec registry is closed to these adapter ids:
 | `responses` | OpenAI Responses (`openai_responses`) | server-managed; query-by-identity is absent in v1 |
 | `anthropic` | Anthropic Messages (`anthropic_messages`) | stateless |
 | `google_generation` | Google generateContent/streamGenerateContent | stateless |
-| `google_interactions` | Google Interactions | server-managed; query-by-identity is absent in v1 |
+| `google_interactions` | Google Interactions | server-managed; supports `background: true` + `GET /interactions/{id}` polling |
 | `chat_completion` | OpenAI-compatible chat completions, including DeepSeek-compatible endpoints | stateless |
 
 These ids are implementation lineage, not advertisable identities. An unknown
@@ -262,7 +262,8 @@ finish or failure arm is mapped by implementation convention.
 A `transport` failure that interrupts a streaming body carries
 `partial_fragments`: the native output items the decoder had already
 completed, in output order and in the adapter's sealed-fragment shape — every
-item the stream closed (`response.output_item.done`, `content_block_stop`),
+item the stream closed (`response.output_item.done`, `content_block_stop`,
+Interactions `step.stop`/`content.stop`),
 every tool call whose arguments completed (the fact that made it eligible for
 eager dispatch), with the same resolved arguments the terminal would carry, and
 any `GoogleGeneration` `{role: "model", parts}` turn containing a completed
@@ -275,9 +276,13 @@ native items verbatim ahead of the durable results instead of a normalized
 `tool_call` projection a provider may reject (DeepSeek thinking mode requires
 the `reasoning` item back with its `function_call`). Without eager calls the
 partial is dropped: nothing of the lost response is replayed.
-`context_overflow` is recognized only from an adapter's structured error code,
-never message-text guessing; it closes the attempt with a recoverable error
-(carrying usage) before the worker compacts, opens a `compaction` epoch, and retries.
+`context_overflow` is recognized only from an adapter's structured error code
+(or Google's HTTP 400 `INVALID_ARGUMENT` context-overflow error messages:
+`"exceeds the maximum number of tokens allowed"`, `"input token count"`,
+`"exceeds the maximum context"`, `"token count exceeds"`),
+never arbitrary message-text guessing; it closes the attempt with a recoverable
+error (carrying usage) before the worker compacts, opens a `compaction` epoch,
+and retries.
 
 ## Context and tool parity
 
