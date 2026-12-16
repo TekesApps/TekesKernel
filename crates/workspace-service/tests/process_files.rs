@@ -260,3 +260,141 @@ async fn complete_file_crosses_preview_and_helper_output_limits() {
     );
     assert_eq!(result["revision"], format!("{:x}", Sha256::digest(&bytes)));
 }
+
+#[test]
+fn files_search_prunes_noise_and_gitignore_and_rejects_symlinks() {
+    let root = tempfile::tempdir().unwrap();
+    let outside = tempfile::tempdir().unwrap();
+
+    std::fs::create_dir_all(root.path().join("src")).unwrap();
+    std::fs::create_dir_all(root.path().join("nested")).unwrap();
+    std::fs::create_dir_all(root.path().join("dist")).unwrap();
+    std::fs::create_dir_all(root.path().join("docs/a/b/draft")).unwrap();
+    std::fs::create_dir_all(root.path().join("docs/a/b/final")).unwrap();
+    std::fs::write(root.path().join("src/match_me.rs"), "fn main() {}\n").unwrap();
+    std::fs::write(root.path().join("foo.ignored"), "ignored").unwrap();
+    std::fs::write(root.path().join("keep.ignored"), "kept").unwrap();
+    std::fs::write(root.path().join("dist/match_me.js"), "bundle").unwrap();
+    std::fs::write(root.path().join("root_only.txt"), "ignored at root").unwrap();
+    std::fs::write(root.path().join("nested/root_only.txt"), "kept nested").unwrap();
+    std::fs::write(root.path().join("nested/local_secret.txt"), "secret").unwrap();
+    std::fs::write(root.path().join("docs/a/b/draft/note.md"), "draft").unwrap();
+    std::fs::write(root.path().join("docs/a/b/final/note.md"), "final").unwrap();
+    std::fs::write(
+        root.path().join(".gitignore"),
+        "*.ignored\n!keep.ignored\ndist/\n/root_only.txt\ndocs/**/draft/*.md\n",
+    )
+    .unwrap();
+    std::fs::write(root.path().join("nested/.gitignore"), "local_secret.txt\n").unwrap();
+
+    // Populate large noise directories that would otherwise bloat search and hit limits.
+    let mut noise_count = 0usize;
+    for dir in [".git/objects", "target/debug", "node_modules/pkg"] {
+        let base = root.path().join(dir);
+        std::fs::create_dir_all(&base).unwrap();
+        for i in 0..800 {
+            std::fs::write(base.join(format!("match_me_{i}.dat")), "").unwrap();
+            noise_count += 1;
+        }
+    }
+    assert_eq!(noise_count, 2400);
+
+    #[cfg(unix)]
+    {
+        std::fs::write(outside.path().join("match_me_outside.txt"), "secret").unwrap();
+        std::os::unix::fs::symlink(outside.path(), root.path().join("escape_dir")).unwrap();
+        std::os::unix::fs::symlink(
+            outside.path().join("match_me_outside.txt"),
+            root.path().join("escape_file"),
+        )
+        .unwrap();
+    }
+
+    // filesList remains intact and still reports top-level noise directories.
+    let listed = call(root.path(), "filesList", json!({"workspaceId": "w"}));
+    let listed_names: Vec<&str> = listed["result"]["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["name"].as_str().unwrap())
+        .collect();
+    assert!(listed_names.contains(&".git"));
+    assert!(listed_names.contains(&"target"));
+    assert!(listed_names.contains(&"node_modules"));
+
+    let started = std::time::Instant::now();
+    let searched = call(
+        root.path(),
+        "filesSearch",
+        json!({"workspaceId": "w", "query": "match_me"}),
+    );
+    let elapsed = started.elapsed();
+    let paths: Vec<&str> = searched["result"]["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(searched["result"]["truncated"], false);
+    assert_eq!(paths, vec!["src/match_me.rs"]);
+    assert!(
+        paths.len() < noise_count,
+        "expected pruned items << {noise_count}, got {}",
+        paths.len()
+    );
+    assert!(
+        elapsed < std::time::Duration::from_secs(5),
+        "pruned filesSearch took too long: {elapsed:?}"
+    );
+
+    let ignored_search = call(
+        root.path(),
+        "filesSearch",
+        json!({"workspaceId": "w", "query": "ignored"}),
+    );
+    let ignored_paths: Vec<&str> = ignored_search["result"]["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(ignored_paths, vec!["keep.ignored"]);
+
+    let anchored_search = call(
+        root.path(),
+        "filesSearch",
+        json!({"workspaceId": "w", "query": "root_only"}),
+    );
+    let anchored_paths: Vec<&str> = anchored_search["result"]["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(anchored_paths, vec!["nested/root_only.txt"]);
+
+    let nested_ignore_search = call(
+        root.path(),
+        "filesSearch",
+        json!({"workspaceId": "w", "query": "local_secret"}),
+    );
+    assert!(
+        nested_ignore_search["result"]["entries"]
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+
+    let globstar_search = call(
+        root.path(),
+        "filesSearch",
+        json!({"workspaceId": "w", "query": "note.md"}),
+    );
+    let globstar_paths: Vec<&str> = globstar_search["result"]["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(globstar_paths, vec!["docs/a/b/final/note.md"]);
+}
