@@ -1,15 +1,20 @@
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fs;
+use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, Weak};
 
 use schema::{Event, EventKind, IJsonValue, OriginTuple, ResumePolicy, SeqRange};
 use serde_json::{Value, json};
 use store::{AppendOutcome, ConditionalAppendOutcome, SyncPolicy, ThreadStore, scan_valid_prefix};
 use thiserror::Error;
 
+use crate::journal::FileFingerprint;
 use crate::projection::timestamp_millis;
-use crate::{EndpointJournal, HistoryPage, Projector, history_page, validate_session_id};
+use crate::{
+    EndpointJournal, HistoryPage, JOURNAL_FILE, JournalRecord, Projector, history_page,
+    validate_session_id,
+};
 
 pub const AUTOMATIC_TITLE_SEED_OPERATION: &str = "automatic-title.seed";
 pub const AUTOMATIC_TITLE_REFINE_OPERATION: &str = "automatic-title.refine";
@@ -256,14 +261,81 @@ pub fn card_summary(
     })
 }
 
+const MAX_PROJECTION_CACHE_SESSIONS: usize = 64;
+
+struct SessionProjectionEntry {
+    main_fp: FileFingerprint,
+    valid_byte_offset: u64,
+    validator: schema::LedgerValidator,
+    projector: Projector,
+    endpoint_fp: FileFingerprint,
+    records: Arc<Vec<JournalRecord>>,
+    last_used: u64,
+}
+
+#[derive(Default)]
+struct SessionProjectionCache {
+    entries: HashMap<String, SessionProjectionEntry>,
+    in_flight: HashMap<String, Weak<Mutex<()>>>,
+    next_tick: u64,
+}
+
+impl SessionProjectionCache {
+    fn touch_get(
+        &mut self,
+        session_id: &str,
+        main_fp: &FileFingerprint,
+        endpoint_fp: Option<&FileFingerprint>,
+    ) -> Option<Arc<Vec<JournalRecord>>> {
+        let endpoint_fp = endpoint_fp?;
+        let entry = self.entries.get_mut(session_id)?;
+        if &entry.main_fp == main_fp && &entry.endpoint_fp == endpoint_fp {
+            self.next_tick = self.next_tick.saturating_add(1);
+            entry.last_used = self.next_tick;
+            Some(entry.records.clone())
+        } else {
+            None
+        }
+    }
+
+    fn insert(&mut self, session_id: String, mut entry: SessionProjectionEntry) {
+        if !self.entries.contains_key(&session_id)
+            && self.entries.len() >= MAX_PROJECTION_CACHE_SESSIONS
+            && let Some(oldest_key) = self
+                .entries
+                .iter()
+                .min_by_key(|(_, candidate)| candidate.last_used)
+                .map(|(key, _)| key.clone())
+        {
+            self.entries.remove(&oldest_key);
+        }
+        self.next_tick = self.next_tick.saturating_add(1);
+        entry.last_used = self.next_tick;
+        self.entries.insert(session_id, entry);
+    }
+
+    fn session_lock(&mut self, session_id: &str) -> Arc<Mutex<()>> {
+        self.in_flight.retain(|_, weak| weak.strong_count() > 0);
+        if let Some(existing) = self.in_flight.get(session_id).and_then(Weak::upgrade) {
+            return existing;
+        }
+        let lock = Arc::new(Mutex::new(()));
+        self.in_flight
+            .insert(session_id.to_owned(), Arc::downgrade(&lock));
+        lock
+    }
+}
+
 pub struct NativeEndpoint {
     store: ThreadStore,
+    projection_cache: Mutex<SessionProjectionCache>,
 }
 
 impl NativeEndpoint {
     pub fn open(root: impl AsRef<Path>) -> Result<Self, NativeEndpointError> {
         Ok(Self {
             store: ThreadStore::open(root)?,
+            projection_cache: Mutex::new(SessionProjectionCache::default()),
         })
     }
 
@@ -273,6 +345,7 @@ impl NativeEndpoint {
     ) -> Result<Self, NativeEndpointError> {
         Ok(Self {
             store: ThreadStore::open_with_sync(root, sync)?,
+            projection_cache: Mutex::new(SessionProjectionCache::default()),
         })
     }
 
@@ -609,11 +682,15 @@ impl NativeEndpoint {
         let genesis = event(
             json!({"v":1,"seq":1,"ts":timestamp,"kind":"genesis","thread":session_id,"cwd":execution.cwd,"execution":execution,"format":1,"min_reader":schema::EXECUTION_READER,"min_writer":1,"resume":resume,"config":{"digest":config_digest},"origin_key":origin.key,"origin_tuple":origin}),
         )?;
-        Ok(self
+        let created = self
             .store
             .create_thread(session_id, genesis)
             .map_err(map_store_error)?
-            .created)
+            .created;
+        if created {
+            self.invalidate_session_cache(session_id);
+        }
+        Ok(created)
     }
 
     pub fn prompt(
@@ -945,12 +1022,15 @@ impl NativeEndpoint {
             .begin_fork(operation_id, source, destination, timestamp)
             .map_err(map_store_error)?;
         self.store.recover_rewrites().map_err(map_store_error)?;
+        self.invalidate_session_cache(source);
+        self.invalidate_session_cache(destination);
         Ok(destination.to_owned())
     }
 
     pub fn archive_session(&self, session_id: &str) -> Result<ArchiveResult, NativeEndpointError> {
         validate_session_id(session_id)?;
         self.store.archive(session_id).map_err(map_store_error)?;
+        self.invalidate_session_cache(session_id);
         Ok(ArchiveResult {
             archived_session_ids: vec![session_id.to_owned()],
         })
@@ -962,31 +1042,129 @@ impl NativeEndpoint {
     ) -> Result<UnarchiveResult, NativeEndpointError> {
         validate_session_id(session_id)?;
         self.store.unarchive(session_id).map_err(map_store_error)?;
+        self.invalidate_session_cache(session_id);
         Ok(UnarchiveResult {
             session_id: session_id.to_owned(),
         })
     }
 
     pub fn reconcile_projection(&self, session_id: &str) -> Result<i64, NativeEndpointError> {
-        let journal = self.reconciled_journal(session_id)?;
-        match journal.last_seq()? {
+        let records = self.reconciled_records(session_id)?;
+        match records.last().map(|record| record.event.seq) {
             Some(seq) => i64::try_from(seq).map_err(|_| NativeEndpointError::SequenceOverflow(seq)),
             None => Ok(-1),
         }
     }
 
-    fn reconciled_journal(&self, session_id: &str) -> Result<EndpointJournal, NativeEndpointError> {
-        let folder = self.active_folder(session_id)?;
-        let bytes = fs::read(folder.join("main.jsonl"))?;
-        let scan = scan_valid_prefix(&bytes, schema::READER_VERSION);
-        let ledger = scan.projection.ok_or_else(|| {
-            NativeEndpointError::Store(store::StoreError::Corruption(
-                "thread ledger has no valid genesis prefix".to_owned(),
-            ))
-        })?;
-        let journal = EndpointJournal::open(&folder)?;
-        Projector::default().reconcile(&ledger.events, &journal)?;
-        Ok(journal)
+    fn invalidate_session_cache(&self, session_id: &str) {
+        self.projection_cache
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .entries
+            .remove(session_id);
+    }
+
+    fn reconciled_records(
+        &self,
+        session_id: &str,
+    ) -> Result<Arc<Vec<JournalRecord>>, NativeEndpointError> {
+        let folder = match self.active_folder(session_id) {
+            Ok(folder) => folder,
+            Err(error) => {
+                self.invalidate_session_cache(session_id);
+                return Err(error);
+            }
+        };
+        let main_path = folder.join("main.jsonl");
+        let endpoint_path = folder.join(JOURNAL_FILE);
+        let main_fp = match FileFingerprint::from_path(&main_path) {
+            Ok(fp) => fp,
+            Err(error) => {
+                self.invalidate_session_cache(session_id);
+                return Err(error.into());
+            }
+        };
+        let endpoint_fp = match FileFingerprint::from_path_opt(&endpoint_path) {
+            Ok(fp) => fp,
+            Err(error) => {
+                self.invalidate_session_cache(session_id);
+                return Err(error.into());
+            }
+        };
+
+        let session_lock = {
+            let mut cache = self
+                .projection_cache
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if let Some(records) = cache.touch_get(session_id, &main_fp, endpoint_fp.as_ref()) {
+                return Ok(records);
+            }
+            cache.session_lock(session_id)
+        };
+
+        let _session_guard = session_lock
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+
+        let main_fp = match FileFingerprint::from_path(&main_path) {
+            Ok(fp) => fp,
+            Err(error) => {
+                self.invalidate_session_cache(session_id);
+                return Err(error.into());
+            }
+        };
+        let endpoint_fp = match FileFingerprint::from_path_opt(&endpoint_path) {
+            Ok(fp) => fp,
+            Err(error) => {
+                self.invalidate_session_cache(session_id);
+                return Err(error.into());
+            }
+        };
+
+        let candidate = {
+            let mut cache = self
+                .projection_cache
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if let Some(records) = cache.touch_get(session_id, &main_fp, endpoint_fp.as_ref()) {
+                return Ok(records);
+            }
+            let can_catch_up = cache.entries.get(session_id).is_some_and(|entry| {
+                endpoint_fp.as_ref() == Some(&entry.endpoint_fp)
+                    && main_fp.same_identity(&entry.main_fp)
+                    && main_fp.len >= entry.main_fp.len
+                    && main_fp.len > entry.valid_byte_offset
+            });
+            if can_catch_up {
+                cache.entries.remove(session_id)
+            } else {
+                cache.entries.remove(session_id);
+                None
+            }
+        };
+
+        if let Some(entry) = candidate
+            && let Some((updated, cacheable)) = try_incremental_catchup(&folder, &main_path, entry)?
+        {
+            let records = updated.records.clone();
+            if cacheable {
+                self.projection_cache
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .insert(session_id.to_owned(), updated);
+            }
+            return Ok(records);
+        }
+
+        let (records, entry) = reconcile_cold(&folder, &main_path, &endpoint_path)?;
+        if let Some(entry) = entry {
+            self.projection_cache
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .insert(session_id.to_owned(), entry);
+        }
+        Ok(records)
     }
 
     pub fn history(
@@ -995,8 +1173,8 @@ impl NativeEndpoint {
         before_seq: Option<u64>,
         max_messages: Option<usize>,
     ) -> Result<HistoryPage, NativeEndpointError> {
-        let journal = self.reconciled_journal(session_id)?;
-        Ok(history_page(&journal.records()?, before_seq, max_messages)?)
+        let records = self.reconciled_records(session_id)?;
+        Ok(history_page(&records, before_seq, max_messages)?)
     }
 
     fn keyed<F>(
@@ -1041,6 +1219,124 @@ impl NativeEndpoint {
         }
         Ok(folder)
     }
+}
+
+fn scan_prefix_lines(bytes: &[u8], validator: &mut schema::LedgerValidator) -> (Vec<Event>, usize) {
+    let mut events = Vec::new();
+    let mut cursor = 0usize;
+    while cursor < bytes.len() {
+        let rest = &bytes[cursor..];
+        let Some(relative_lf) = rest.iter().position(|byte| *byte == b'\n') else {
+            break;
+        };
+        let line_end = cursor + relative_lf;
+        if line_end == cursor {
+            break;
+        }
+        match Event::decode_canonical(&bytes[cursor..line_end]).and_then(|event| {
+            validator.push(event.clone())?;
+            Ok(event)
+        }) {
+            Ok(event) => {
+                events.push(event);
+                cursor = line_end + 1;
+            }
+            Err(_) => break,
+        }
+    }
+    (events, cursor)
+}
+
+fn try_incremental_catchup(
+    folder: &Path,
+    main_path: &Path,
+    mut entry: SessionProjectionEntry,
+) -> Result<Option<(SessionProjectionEntry, bool)>, NativeEndpointError> {
+    let mut file = fs::File::open(main_path)?;
+    let fd_before = FileFingerprint::from_metadata(&file.metadata()?);
+    if !fd_before.same_identity(&entry.main_fp)
+        || fd_before.len < entry.main_fp.len
+        || fd_before.len <= entry.valid_byte_offset
+    {
+        return Ok(None);
+    }
+    file.seek(SeekFrom::Start(entry.valid_byte_offset))?;
+    let mut tail_bytes = Vec::new();
+    file.read_to_end(&mut tail_bytes)?;
+    let fd_after = FileFingerprint::from_metadata(&file.metadata()?);
+    let path_after = FileFingerprint::from_path(main_path)?;
+    if !fd_after.same_identity(&entry.main_fp) || fd_after.len < entry.main_fp.len {
+        return Ok(None);
+    }
+    let stable_main = fd_after == path_after
+        && entry
+            .valid_byte_offset
+            .saturating_add(tail_bytes.len() as u64)
+            == fd_after.len;
+
+    let (new_events, consumed) = scan_prefix_lines(&tail_bytes, &mut entry.validator);
+    entry.valid_byte_offset = entry.valid_byte_offset.saturating_add(consumed as u64);
+    if new_events.is_empty() {
+        entry.main_fp = fd_after;
+        return Ok(Some((entry, stable_main)));
+    }
+
+    let new_records =
+        entry
+            .projector
+            .project_incremental_records(&new_events, folder, &entry.records)?;
+    let Some(new_endpoint_fp) =
+        EndpointJournal::append_verified_tail(folder, &entry.endpoint_fp, &new_records)?
+    else {
+        return Ok(None);
+    };
+    Arc::make_mut(&mut entry.records).extend(new_records);
+    entry.endpoint_fp = new_endpoint_fp;
+    entry.main_fp = fd_after;
+    Ok(Some((entry, stable_main)))
+}
+
+fn reconcile_cold(
+    folder: &Path,
+    main_path: &Path,
+    endpoint_path: &Path,
+) -> Result<(Arc<Vec<JournalRecord>>, Option<SessionProjectionEntry>), NativeEndpointError> {
+    let mut file = fs::File::open(main_path)?;
+    let fd_before = FileFingerprint::from_metadata(&file.metadata()?);
+    let mut bytes = Vec::with_capacity(usize::try_from(fd_before.len).unwrap_or(0));
+    file.read_to_end(&mut bytes)?;
+    let fd_after = FileFingerprint::from_metadata(&file.metadata()?);
+    let path_after = FileFingerprint::from_path(main_path)?;
+    let stable_main =
+        fd_before == fd_after && fd_after == path_after && bytes.len() as u64 == fd_after.len;
+
+    let mut validator = schema::LedgerValidator::new(schema::READER_VERSION);
+    let (events, valid_bytes) = scan_prefix_lines(&bytes, &mut validator);
+    if events.is_empty() {
+        return Err(NativeEndpointError::Store(store::StoreError::Corruption(
+            "thread ledger has no valid genesis prefix".to_owned(),
+        )));
+    }
+    let journal = EndpointJournal::open(folder)?;
+    let mut projector = Projector::default();
+    projector.reconcile(&events, &journal)?;
+    let records = Arc::new(journal.records()?);
+    drop(journal);
+    let entry =
+        if stable_main && let Some(endpoint_fp) = FileFingerprint::from_path_opt(endpoint_path)? {
+            Some(SessionProjectionEntry {
+                main_fp: fd_after,
+                valid_byte_offset: valid_bytes as u64,
+                validator,
+                projector,
+                endpoint_fp,
+                records: records.clone(),
+                last_used: 0,
+            })
+        } else {
+            None
+        };
+    Ok((records, entry))
 }
 
 fn event(value: Value) -> Result<Event, NativeEndpointError> {
@@ -1094,4 +1390,187 @@ pub enum NativeEndpointError {
     InventoryTimestamp,
     #[error("inventory genesis lacks a workspace id")]
     InventoryWorkspace,
+}
+
+#[cfg(test)]
+mod cache_tests {
+    use super::*;
+
+    fn test_origin(session_id: &str, op: &str, key: &str) -> OriginTuple {
+        OriginTuple {
+            principal: "p".to_owned(),
+            client: "c".to_owned(),
+            target: session_id.to_owned(),
+            op: op.to_owned(),
+            key: key.to_owned(),
+        }
+    }
+
+    fn session_id_for(index: usize) -> String {
+        format!("018f0000-0000-7000-8000-{index:012x}")
+    }
+
+    fn test_execution(cwd: &Path) -> schema::ExecutionConfig {
+        serde_json::from_value(json!({ "cwd": cwd.canonicalize().expect("canonical cwd") }))
+            .expect("execution config")
+    }
+
+    #[test]
+    fn bounded_cache_evicts_lru_and_mutations_invalidate() {
+        let root = tempfile::tempdir().expect("root");
+        let project = tempfile::tempdir().expect("project");
+        let endpoint = NativeEndpoint::open(root.path()).expect("endpoint");
+        let execution = test_execution(project.path());
+        let total = MAX_PROJECTION_CACHE_SESSIONS + 5;
+        for index in 0..total {
+            let sid = session_id_for(index);
+            endpoint
+                .create_session(
+                    &sid,
+                    &execution,
+                    "cfg",
+                    ResumePolicy::Never,
+                    "2026-08-26T09:00:00.000Z",
+                    &test_origin(&sid, "session.create", &format!("create-{index}")),
+                )
+                .expect("create");
+            endpoint
+                .prompt_for_endpoint(
+                    &sid,
+                    "2026-08-26T09:00:01.000Z",
+                    &test_origin(&sid, "session.prompt", &format!("prompt-{index}")),
+                    IJsonValue::parse_str(r#"[{"type":"text","text":"hi"}]"#).expect("content"),
+                    false,
+                )
+                .expect("prompt");
+            endpoint.reconcile_projection(&sid).expect("reconcile");
+        }
+        {
+            let cache = endpoint
+                .projection_cache
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            assert_eq!(cache.entries.len(), MAX_PROJECTION_CACHE_SESSIONS);
+            assert!(!cache.entries.contains_key(&session_id_for(0)));
+            assert!(cache.entries.contains_key(&session_id_for(total - 1)));
+        }
+
+        let target = session_id_for(total - 1);
+        endpoint.archive_session(&target).expect("archive");
+        assert!(
+            !endpoint
+                .projection_cache
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .entries
+                .contains_key(&target)
+        );
+        endpoint.unarchive_session(&target).expect("unarchive");
+        endpoint.reconcile_projection(&target).expect("reconcile");
+        let forked = session_id_for(total + 10);
+        endpoint
+            .fork_session("fork-1", &target, &forked, "2026-08-26T09:00:02.000Z")
+            .expect("fork");
+        let cache = endpoint
+            .projection_cache
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        assert!(!cache.entries.contains_key(&target));
+        assert!(!cache.entries.contains_key(&forked));
+    }
+
+    #[test]
+    fn partial_trailing_line_only_advances_valid_byte_offset_across_complete_lines() {
+        use std::io::Write;
+
+        let root = tempfile::tempdir().expect("root");
+        let project = tempfile::tempdir().expect("project");
+        let endpoint = NativeEndpoint::open(root.path()).expect("endpoint");
+        let sid = session_id_for(1);
+        let execution = test_execution(project.path());
+        endpoint
+            .create_session(
+                &sid,
+                &execution,
+                "cfg",
+                ResumePolicy::Never,
+                "2026-08-26T09:00:00.000Z",
+                &test_origin(&sid, "session.create", "create-1"),
+            )
+            .expect("create");
+        endpoint
+            .prompt_for_endpoint(
+                &sid,
+                "2026-08-26T09:00:01.000Z",
+                &test_origin(&sid, "session.prompt", "prompt-1"),
+                IJsonValue::parse_str(r#"[{"type":"text","text":"hello"}]"#).expect("content"),
+                false,
+            )
+            .expect("prompt");
+        let initial = endpoint.history(&sid, None, None).expect("initial history");
+        assert_eq!(initial.events.len(), 0);
+        let main_path = root.path().join("threads").join(&sid).join("main.jsonl");
+        let initial_len = fs::metadata(&main_path).expect("meta").len();
+
+        let third_event = Event::decode(
+            &serde_json::to_vec(&json!({
+                "v": 1,
+                "seq": 3,
+                "ts": "2026-08-26T09:00:02.000Z",
+                "kind": "meta",
+                "title": "Partial Test",
+                "origin_key": "m1",
+                "origin_tuple": test_origin(&sid, "rename", "m1"),
+            }))
+            .expect("json"),
+        )
+        .expect("event");
+        let mut encoded = serde_json_canonicalizer::to_vec(third_event.raw()).expect("canonical");
+        encoded.push(b'\n');
+        let split = encoded.len() / 2;
+
+        // Append only first half (partial line, no LF).
+        let mut file = fs::OpenOptions::new()
+            .append(true)
+            .open(&main_path)
+            .expect("open append");
+        file.write_all(&encoded[..split]).expect("partial write");
+        file.sync_all().expect("sync");
+        drop(file);
+
+        let during_partial = endpoint.history(&sid, None, None).expect("partial history");
+        assert_eq!(during_partial.events.len(), 0);
+        {
+            let cache = endpoint
+                .projection_cache
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let entry = cache.entries.get(&sid).expect("cached");
+            assert_eq!(entry.valid_byte_offset, initial_len);
+            assert_eq!(entry.main_fp.len, initial_len + split as u64);
+        }
+
+        // Complete the trailing line.
+        let mut file = fs::OpenOptions::new()
+            .append(true)
+            .open(&main_path)
+            .expect("open append");
+        file.write_all(&encoded[split..]).expect("rest write");
+        file.sync_all().expect("sync");
+        drop(file);
+
+        let completed = endpoint
+            .history(&sid, None, None)
+            .expect("completed history");
+        assert_eq!(completed.events.len(), 1);
+        assert_eq!(completed.events[0].event.event_type, "session/title");
+        {
+            let cache = endpoint
+                .projection_cache
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let entry = cache.entries.get(&sid).expect("cached");
+            assert_eq!(entry.valid_byte_offset, initial_len + encoded.len() as u64);
+        }
+    }
 }

@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, OpenOptions};
-use std::io::{Read, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
@@ -75,14 +75,23 @@ fn retire_outdated_journal(folder: &Path, journal: &Path, lock: &Path) -> Result
     if !journal.exists() {
         return Ok(());
     }
-    let bytes = fs::read(journal)?;
-    let Some(first) = bytes
-        .split(|byte| *byte == b'\n')
-        .find(|line| !line.is_empty())
-    else {
-        return Ok(());
-    };
-    let version = serde_json::from_slice::<serde_json::Value>(first)
+    let file = fs::File::open(journal)?;
+    let mut reader = BufReader::new(file);
+    let mut first = Vec::new();
+    loop {
+        first.clear();
+        let read = reader.read_until(b'\n', &mut first)?;
+        if read == 0 {
+            return Ok(());
+        }
+        if first.last() == Some(&b'\n') {
+            first.pop();
+        }
+        if !first.is_empty() {
+            break;
+        }
+    }
+    let version = serde_json::from_slice::<serde_json::Value>(&first)
         .ok()
         .and_then(|value| value.get("v").and_then(serde_json::Value::as_u64));
     if version == Some(JOURNAL_RECORD_VERSION) {
@@ -117,6 +126,63 @@ fn retire_legacy_journal(folder: &Path, journal: &Path) -> Result<(), JournalErr
         fs::File::open(folder)?.sync_all()?;
     }
     Ok(())
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub(crate) struct FileFingerprint {
+    pub len: u64,
+    pub modified: Option<std::time::SystemTime>,
+    #[cfg(unix)]
+    pub dev: u64,
+    #[cfg(unix)]
+    pub ino: u64,
+    #[cfg(unix)]
+    pub ctime: i64,
+    #[cfg(unix)]
+    pub ctime_nsec: i64,
+}
+
+impl FileFingerprint {
+    pub fn from_metadata(meta: &fs::Metadata) -> Self {
+        #[cfg(unix)]
+        use std::os::unix::fs::MetadataExt;
+        Self {
+            len: meta.len(),
+            modified: meta.modified().ok(),
+            #[cfg(unix)]
+            dev: meta.dev(),
+            #[cfg(unix)]
+            ino: meta.ino(),
+            #[cfg(unix)]
+            ctime: meta.ctime(),
+            #[cfg(unix)]
+            ctime_nsec: meta.ctime_nsec(),
+        }
+    }
+
+    pub fn from_path(path: &Path) -> Result<Self, std::io::Error> {
+        Ok(Self::from_metadata(&fs::metadata(path)?))
+    }
+
+    pub fn from_path_opt(path: &Path) -> Result<Option<Self>, std::io::Error> {
+        match fs::metadata(path) {
+            Ok(meta) => Ok(Some(Self::from_metadata(&meta))),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Err(error) => Err(error),
+        }
+    }
+
+    pub fn same_identity(&self, other: &Self) -> bool {
+        #[cfg(unix)]
+        {
+            self.dev == other.dev && self.ino == other.ino
+        }
+        #[cfg(not(unix))]
+        {
+            let _ = other;
+            true
+        }
+    }
 }
 
 /// See `EndpointJournal::tail_summary`.
@@ -566,6 +632,63 @@ impl EndpointJournal {
         *cache = Some(JournalCache::new(bytes.len() as u64, hasher, records)?);
         Ok(())
     }
+
+    /// Appends pre-validated `records` directly to `endpoint.jsonl` when its on-disk
+    /// fingerprint still matches `expected_fp` under the folder and journal locks.
+    /// Returns `Ok(None)` if the journal was modified or retired concurrently so the caller
+    /// can fall back to a full reconciliation.
+    pub(crate) fn append_verified_tail(
+        thread_folder: impl AsRef<Path>,
+        expected_fp: &FileFingerprint,
+        records: &[JournalRecord],
+    ) -> Result<Option<FileFingerprint>, JournalError> {
+        if records.is_empty() {
+            return Ok(Some(expected_fp.clone()));
+        }
+        let folder = thread_folder.as_ref();
+        if !folder.is_dir() {
+            return Err(JournalError::Corruption(format!(
+                "thread folder does not exist: {}",
+                folder.display()
+            )));
+        }
+        let _lifecycle = DirectoryLock::shared(folder)?;
+        let path = folder.join(JOURNAL_FILE);
+        let lock_path = folder.join(LOCK_FILE);
+        if !path.is_file() || !lock_path.is_file() {
+            return Ok(None);
+        }
+        let _lock = NamedLock::exclusive(&lock_path)?;
+        let mut file = match OpenOptions::new().read(true).append(true).open(&path) {
+            Ok(file) => file,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(error) => return Err(error.into()),
+        };
+        let fd_fp = FileFingerprint::from_metadata(&file.metadata()?);
+        let Some(path_fp) = FileFingerprint::from_path_opt(&path)? else {
+            return Ok(None);
+        };
+        if &fd_fp != expected_fp || &path_fp != expected_fp {
+            return Ok(None);
+        }
+        let mut bytes = Vec::new();
+        let mut batch_identities = HashSet::with_capacity(records.len());
+        for record in records {
+            record.validate(record.event.seq)?;
+            let id = identity(record)?;
+            if !batch_identities.insert(id) {
+                return Err(JournalError::Corruption(
+                    "duplicate projection identity".to_owned(),
+                ));
+            }
+            let mut line = record.canonical_bytes()?;
+            line.push(b'\n');
+            bytes.extend_from_slice(&line);
+        }
+        file.write_all(&bytes)?;
+        FullSync::full_sync(&file)?;
+        Ok(Some(FileFingerprint::from_path(&path)?))
+    }
 }
 
 fn parse_records(
@@ -737,6 +860,33 @@ mod tests {
             journal.kernel_anchor_for_endpoint_seq(2),
             Err(JournalError::EndpointSeqNotFound(2))
         ));
+    }
+
+    #[test]
+    fn outdated_version_retires_using_first_nonempty_line_only() {
+        let folder = tempfile::tempdir().expect("tempdir");
+        let mut outdated = b"\n\n{\"v\":2,\"seq\":0}\n".to_vec();
+        outdated.extend(std::iter::repeat_n(b'x', 256 * 1024));
+        fs::write(folder.path().join(JOURNAL_FILE), outdated).expect("outdated");
+        fs::write(folder.path().join(LOCK_FILE), b"").expect("lock");
+        let journal = EndpointJournal::open(folder.path()).expect("open");
+        assert!(journal.records().expect("records").is_empty());
+
+        drop(journal);
+        let current_record = JournalRecord {
+            v: JOURNAL_RECORD_VERSION,
+            event: SessionEvent {
+                seq: 0,
+                ..event("turn/start")
+            },
+            kernel_seqs: vec![1],
+            slot: "turn-start".to_owned(),
+        };
+        let mut current_line = current_record.canonical_bytes().expect("canonical");
+        current_line.push(b'\n');
+        fs::write(folder.path().join(JOURNAL_FILE), &current_line).expect("current");
+        let reopened = EndpointJournal::open(folder.path()).expect("reopen current");
+        assert_eq!(reopened.records().expect("records").len(), 1);
     }
 }
 
