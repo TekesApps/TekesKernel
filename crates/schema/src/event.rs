@@ -814,6 +814,8 @@ fn validate_legacy_error(object: &Map<String, Value>, seq: u64) -> Result<(), Sc
     )?;
     optional_str(object, "attempt", seq)?;
     optional_str(object, "detail", seq)?;
+    optional_machine_token(object, "code", seq)?;
+    optional_machine_token(object, "remediation", seq)?;
     Ok(())
 }
 
@@ -892,6 +894,7 @@ fn validate_tool_call(object: &Map<String, Value>, seq: u64) -> Result<(), Schem
     validate_json_or_spill(required(object, "args", seq)?, seq)?;
     required_enum(object, "source", &["provider"], seq)?;
     required_id(object, "attempt", seq)?;
+    optional_machine_token(object, "category", seq)?;
     Ok(())
 }
 
@@ -915,6 +918,24 @@ fn validate_tool_result(object: &Map<String, Value>, seq: u64) -> Result<(), Sch
         validate_blocks_or_spill(content, seq)?;
     }
     optional_json_value(object, "meta")?;
+    optional_machine_token(object, "category", seq)?;
+    if let Some(progress) = optional_object(object, "progress", seq)? {
+        validate_tool_progress(progress, seq)?;
+    }
+    Ok(())
+}
+
+fn validate_tool_progress(progress: &Map<String, Value>, seq: u64) -> Result<(), SchemaError> {
+    let completed = required_u64(progress, "completed", Some(seq))?;
+    let total = required_u64(progress, "total", Some(seq))?;
+    if completed > total {
+        return Err(SchemaError::event(
+            Some(seq),
+            "tool_result.progress.completed must not exceed total",
+        ));
+    }
+    optional_machine_token(progress, "phase", seq)?;
+    optional_machine_token(progress, "unit", seq)?;
     Ok(())
 }
 
@@ -1069,6 +1090,8 @@ fn validate_error(object: &Map<String, Value>, seq: u64) -> Result<(), SchemaErr
         ));
     }
     optional_str(object, "detail", seq)?;
+    optional_machine_token(object, "code", seq)?;
+    optional_machine_token(object, "remediation", seq)?;
     // A recoverable transport error may seal the native items the response
     // had completed before the loss, so a retry replays an eagerly
     // dispatched call behind its native predecessors (spec/event.md).
@@ -1598,6 +1621,29 @@ fn optional_str<'a>(
                 .ok_or_else(|| SchemaError::event(Some(seq), format!("{field} must be a string")))
         })
         .transpose()
+}
+
+fn optional_machine_token<'a>(
+    object: &'a Map<String, Value>,
+    field: &str,
+    seq: u64,
+) -> Result<Option<&'a str>, SchemaError> {
+    let Some(value) = optional_str(object, field, seq)? else {
+        return Ok(None);
+    };
+    let valid = !value.is_empty()
+        && value.len() <= 128
+        && value.bytes().next().is_some_and(|b| b.is_ascii_lowercase())
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' || b == b'-');
+    if !valid {
+        return Err(SchemaError::event(
+            Some(seq),
+            format!("{field} must be a lowercase machine token"),
+        ));
+    }
+    Ok(Some(value))
 }
 
 fn required_u64(

@@ -8,7 +8,10 @@ use schema::Event;
 use serde_json::json;
 use store::{BarrierContext, LockedLedger, NamedLock, StoreError, ThreadStore};
 use tempfile::TempDir;
-use thread_search::{ArchiveVisibility, SearchError, SearchRequest, ThreadSearchAuthority};
+use thread_search::{
+    ArchiveVisibility, ListThreadsRequest, SearchError, SearchRequest, ThreadSearchAuthority,
+    list_threads,
+};
 
 const A: &str = "018f0000-0000-7000-8000-000000000001";
 const B: &str = "018f0000-0000-7000-8000-000000000002";
@@ -804,4 +807,119 @@ fn scan_cache_verifies_live_bytes_fails_closed_on_corruption_and_preserves_index
         .search_sessions("freshly appended phrase")
         .unwrap();
     assert!(after_corrupt_body.items.is_empty());
+}
+
+#[test]
+fn list_threads_orders_by_updated_at_desc_then_session_id_and_tracks_archive_and_renames() {
+    let root = fixture_catalog();
+    let store = ThreadStore::open(root.path()).expect("store");
+    // Add two untitled threads sharing D's timestamp (09s) to test tie-breaking by session_id.
+    for id in [F, E] {
+        let genesis = event(json!({
+            "v":1,"seq":1,"kind":"genesis","ts":"2026-08-26T09:00:09.000Z",
+            "format":1,"min_reader":1,"min_writer":1,"thread":id,"workspace":"ws-main",
+            "origin_key":format!("create-{id}"),
+            "origin_tuple":{"client":"fixture","key":format!("create-{id}"),"op":"create","principal":"test","target":id},
+            "config":{"digest":"cfg-1"},"resume":"never"
+        }));
+        store.create_thread(id, genesis).expect("create untitled");
+    }
+
+    let authority = ThreadSearchAuthority::open(root.path()).expect("search authority");
+    // Active order by updated_at desc, then session_id asc:
+    // D (09s, titled), E (09s, untitled), F (09s, untitled), B (06s, titled), A (05s, titled).
+    let page1 = list_threads(
+        root.path(),
+        &ListThreadsRequest {
+            session_filter: None,
+            limit: 2,
+            visibility: ArchiveVisibility::Active,
+            cursor: None,
+        },
+    )
+    .expect("active page 1");
+    assert_eq!(page1.items.len(), 2);
+    assert_eq!(page1.items[0].session_id, D);
+    assert_eq!(
+        page1.items[0].title.as_deref(),
+        Some("kernel design elsewhere")
+    );
+    assert_eq!(page1.items[1].session_id, E);
+    assert_eq!(page1.items[1].title, None);
+    assert!(page1.next_cursor.is_some());
+
+    let page2 = authority
+        .list_threads(&ListThreadsRequest {
+            session_filter: None,
+            limit: 4,
+            visibility: ArchiveVisibility::Active,
+            cursor: page1.next_cursor.clone(),
+        })
+        .expect("active page 2");
+    let ids: Vec<&str> = page2.items.iter().map(|i| i.session_id.as_str()).collect();
+    assert_eq!(ids, vec![F, B, A]);
+    assert_eq!(page2.items[0].title, None);
+    assert_eq!(page2.items[1].title.as_deref(), Some("kernel design notes"));
+    assert!(page2.next_cursor.is_none());
+
+    // Scope mismatch fails closed.
+    let err = authority
+        .list_threads(&ListThreadsRequest {
+            session_filter: None,
+            limit: 2,
+            visibility: ArchiveVisibility::Archived,
+            cursor: page1.next_cursor.clone(),
+        })
+        .expect_err("visibility mismatch");
+    assert!(matches!(err, SearchError::CursorScope));
+
+    // A search cursor cannot be passed to list_threads.
+    let search_page = authority
+        .search(&SearchRequest {
+            session_filter: None,
+            query: "kernel".into(),
+            limit: 1,
+            visibility: ArchiveVisibility::Active,
+            after: None,
+        })
+        .expect("search");
+    let bad_cursor = authority
+        .list_threads(&ListThreadsRequest {
+            session_filter: None,
+            limit: 2,
+            visibility: ArchiveVisibility::Active,
+            cursor: search_page.next_cursor,
+        })
+        .expect_err("search cursor must not decode as list cursor");
+    assert!(matches!(bad_cursor, SearchError::MalformedCursor));
+
+    // Archive A (05s) and confirm cursor goes stale and archived list updates (C at 07s, A at 05s).
+    store.archive_nonblocking(A).expect("archive A");
+    let stale = authority
+        .list_threads(&ListThreadsRequest {
+            session_filter: None,
+            limit: 2,
+            visibility: ArchiveVisibility::Active,
+            cursor: page1.next_cursor,
+        })
+        .expect_err("archive invalidates active snapshot cursor");
+    assert!(matches!(stale, SearchError::CursorStale));
+
+    let archived = authority
+        .list_threads(&ListThreadsRequest {
+            session_filter: None,
+            limit: 10,
+            visibility: ArchiveVisibility::Archived,
+            cursor: None,
+        })
+        .expect("archived list");
+    assert_eq!(
+        archived
+            .items
+            .iter()
+            .map(|i| i.session_id.as_str())
+            .collect::<Vec<_>>(),
+        vec![C, A]
+    );
+    assert!(archived.items.iter().all(|i| i.archived));
 }
