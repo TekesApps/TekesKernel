@@ -1420,7 +1420,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `update_control_frames` | `IJsonValue::parse` | [1682](../../src/endpoint_carrier.rs#L1682) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
 | `update_control_frames` | `serde_json::to_vec` | [1682](../../src/endpoint_carrier.rs#L1682) | external-constructor-callback-or-unresolved |
 | `update_control_frames` | `Ok` | [1687](../../src/endpoint_carrier.rs#L1687) | external-constructor-callback-or-unresolved |
-| `publish_durable_session_event` | `EndpointJournal::open` | [1699](../../src/endpoint_carrier.rs#L1699) | [endpoint::journal::EndpointJournal::open](../../../endpoint/src/journal.rs#L225) |
+| `publish_durable_session_event` | `EndpointJournal::open` | [1699](../../src/endpoint_carrier.rs#L1699) | [endpoint::journal::EndpointJournal::open](../../../endpoint/src/journal.rs#L291) |
 | `publish_durable_session_event` | `self.inner.root.join("threads").join` | [1699](../../src/endpoint_carrier.rs#L1699) | receiver-type-required |
 | `publish_durable_session_event` | `self.inner.root.join` | [1699](../../src/endpoint_carrier.rs#L1699) | receiver-type-required |
 | `publish_durable_session_event` | `self.publish_durable_session_event_from_journal` | [1700](../../src/endpoint_carrier.rs#L1700) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_durable_session_event_from_journal](../../src/endpoint_carrier.rs#L1706) |
@@ -1492,7 +1492,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `refresh_context_projection` | `semantic_projection_with_gate(&folder, &self.sync_gate()).map_err` | [1831](../../src/endpoint_carrier.rs#L1831) | receiver-type-required |
 | `refresh_context_projection` | `semantic_projection_with_gate` | [1831](../../src/endpoint_carrier.rs#L1831) | [tekes-supervisor::endpoint_carrier::semantic_projection_with_gate](../../src/endpoint_carrier.rs#L3373) |
 | `refresh_context_projection` | `self.sync_gate` | [1831](../../src/endpoint_carrier.rs#L1831) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::sync_gate](../../src/endpoint_carrier.rs#L1169) |
-| `refresh_context_projection` | `EndpointJournal::open` | [1832](../../src/endpoint_carrier.rs#L1832) | [endpoint::journal::EndpointJournal::open](../../../endpoint/src/journal.rs#L225) |
+| `refresh_context_projection` | `EndpointJournal::open` | [1832](../../src/endpoint_carrier.rs#L1832) | [endpoint::journal::EndpointJournal::open](../../../endpoint/src/journal.rs#L291) |
 | `refresh_context_projection` | `self.refresh_context_projection_locked` | [1833](../../src/endpoint_carrier.rs#L1833) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection_locked](../../src/endpoint_carrier.rs#L1856) |
 | `refresh_context_projection_shared` | `endpoint::validate_session_id(session_id).map_err` | [1846](../../src/endpoint_carrier.rs#L1846) | receiver-type-required |
 | `refresh_context_projection_shared` | `endpoint::validate_session_id` | [1846](../../src/endpoint_carrier.rs#L1846) | [endpoint::types::validate_session_id](../../../endpoint/src/types.rs#L130) |
@@ -1502,7 +1502,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `refresh_context_projection_shared` | `self.inner.root.join("threads").join` | [1852](../../src/endpoint_carrier.rs#L1852) | receiver-type-required |
 | `refresh_context_projection_shared` | `self.inner.root.join` | [1852](../../src/endpoint_carrier.rs#L1852) | receiver-type-required |
 | `refresh_context_projection_shared` | `self.refresh_context_projection_locked` | [1853](../../src/endpoint_carrier.rs#L1853) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection_locked](../../src/endpoint_carrier.rs#L1856) |
-| `refresh_context_projection_locked` | `endpoint::NativeEndpoint::open` | [1863](../../src/endpoint_carrier.rs#L1863) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L264) |
+| `refresh_context_projection_locked` | `endpoint::NativeEndpoint::open` | [1863](../../src/endpoint_carrier.rs#L1863) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L335) |
 | `refresh_context_projection_locked` | `endpoint.session_config_snapshot(session_id).ok` | [1864](../../src/endpoint_carrier.rs#L1864) | receiver-type-required |
 | `refresh_context_projection_locked` | `endpoint.session_config_snapshot` | [1864](../../src/endpoint_carrier.rs#L1864) | receiver-type-required |
 | `refresh_context_projection_locked` | `crate::context_usage::sample` | [1865](../../src/endpoint_carrier.rs#L1865) | [tekes-supervisor::context_usage::sample](../../src/context_usage.rs#L209) |
@@ -1540,7 +1540,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `session_items` | `self.session_authority` | [1918](../../src/endpoint_carrier.rs#L1918) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::session_authority](../../src/endpoint_carrier.rs#L1232) |
 | `session_items` | `authority.inventory_items` | [1919](../../src/endpoint_carrier.rs#L1919) | receiver-type-required |
 | `session_items` | `items.map_err` | [1921](../../src/endpoint_carrier.rs#L1921) | receiver-type-required |
-| `session_items` | `endpoint::NativeEndpoint::open` | [1923](../../src/endpoint_carrier.rs#L1923) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L264) |
+| `session_items` | `endpoint::NativeEndpoint::open` | [1923](../../src/endpoint_carrier.rs#L1923) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L335) |
 | `session_items` | `Ok` | [1924](../../src/endpoint_carrier.rs#L1924) | external-constructor-callback-or-unresolved |
 | `session_items` | `endpoint             .list_sessions(&self.live_sessions())?             .into_iter()             .filter(&#124;session&#124; include_archived &#124;&#124; !session.archived)             .collect` | [1924](../../src/endpoint_carrier.rs#L1924) | receiver-type-required |
 | `session_items` | `endpoint             .list_sessions(&self.live_sessions())?             .into_iter()             .filter` | [1924](../../src/endpoint_carrier.rs#L1924) | receiver-type-required |
@@ -1721,7 +1721,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `open_mux_journal` | `endpoint::frozen_history_page` | [2407](../../src/endpoint_carrier.rs#L2407) | [endpoint::mux::frozen_history_page](../../../endpoint/src/mux.rs#L713) |
 | `open_mux_journal` | `error.to_string` | [2408](../../src/endpoint_carrier.rs#L2408) | receiver-type-required |
 | `open_mux_journal` | `endpoint::NativeEndpoint::open(&self.inner.root)?             .hydrate_historical_submissions` | [2409](../../src/endpoint_carrier.rs#L2409) | receiver-type-required |
-| `open_mux_journal` | `endpoint::NativeEndpoint::open` | [2409](../../src/endpoint_carrier.rs#L2409) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L264) |
+| `open_mux_journal` | `endpoint::NativeEndpoint::open` | [2409](../../src/endpoint_carrier.rs#L2409) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L335) |
 | `open_mux_journal` | `self.snapshot_projections` | [2412](../../src/endpoint_carrier.rs#L2412) | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::snapshot_projections](../../src/endpoint_carrier.rs#L2460) |
 | `open_mux_journal` | `mux.into_stream` | [2413](../../src/endpoint_carrier.rs#L2413) | receiver-type-required |
 | `open_mux_journal` | `VecDeque::from` | [2417](../../src/endpoint_carrier.rs#L2417) | external-constructor-callback-or-unresolved |
@@ -1797,7 +1797,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `mux_journal_page` | `endpoint::frozen_history_page` | [2620](../../src/endpoint_carrier.rs#L2620) | [endpoint::mux::frozen_history_page](../../../endpoint/src/mux.rs#L713) |
 | `mux_journal_page` | `error.to_string` | [2626](../../src/endpoint_carrier.rs#L2626) | receiver-type-required |
 | `mux_journal_page` | `endpoint::NativeEndpoint::open(&self.inner.root)?             .hydrate_historical_submissions` | [2627](../../src/endpoint_carrier.rs#L2627) | receiver-type-required |
-| `mux_journal_page` | `endpoint::NativeEndpoint::open` | [2627](../../src/endpoint_carrier.rs#L2627) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L264) |
+| `mux_journal_page` | `endpoint::NativeEndpoint::open` | [2627](../../src/endpoint_carrier.rs#L2627) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L335) |
 | `map_source` | `Ok` | [2666](../../src/endpoint_carrier.rs#L2666), [2693](../../src/endpoint_carrier.rs#L2693), [2696](../../src/endpoint_carrier.rs#L2696), [2743](../../src/endpoint_carrier.rs#L2743), [2745](../../src/endpoint_carrier.rs#L2745), [2757](../../src/endpoint_carrier.rs#L2757), [2767](../../src/endpoint_carrier.rs#L2767), [2779](../../src/endpoint_carrier.rs#L2779), [2787](../../src/endpoint_carrier.rs#L2787), [2794](../../src/endpoint_carrier.rs#L2794), [2802](../../src/endpoint_carrier.rs#L2802), [2805](../../src/endpoint_carrier.rs#L2805), [2854](../../src/endpoint_carrier.rs#L2854), [2856](../../src/endpoint_carrier.rs#L2856) | external-constructor-callback-or-unresolved |
 | `map_source` | `serde_json::from_slice` | [2668](../../src/endpoint_carrier.rs#L2668), [2750](../../src/endpoint_carrier.rs#L2750), [2792](../../src/endpoint_carrier.rs#L2792), [2814](../../src/endpoint_carrier.rs#L2814) | external-constructor-callback-or-unresolved |
 | `map_source` | `envelope.payload.canonical_bytes` | [2668](../../src/endpoint_carrier.rs#L2668), [2750](../../src/endpoint_carrier.rs#L2750), [2792](../../src/endpoint_carrier.rs#L2792), [2814](../../src/endpoint_carrier.rs#L2814) | receiver-type-required |
@@ -1954,7 +1954,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `load_mux_journal` | `ProductionCarrierError::Lifecycle` | [3195](../../src/endpoint_carrier.rs#L3195) | external-constructor-callback-or-unresolved |
 | `load_mux_journal` | `error.to_string` | [3195](../../src/endpoint_carrier.rs#L3195) | receiver-type-required |
 | `load_mux_journal` | `Ok` | [3196](../../src/endpoint_carrier.rs#L3196) | external-constructor-callback-or-unresolved |
-| `load_mux_journal` | `EndpointJournal::open` | [3196](../../src/endpoint_carrier.rs#L3196) | [endpoint::journal::EndpointJournal::open](../../../endpoint/src/journal.rs#L225) |
+| `load_mux_journal` | `EndpointJournal::open` | [3196](../../src/endpoint_carrier.rs#L3196) | [endpoint::journal::EndpointJournal::open](../../../endpoint/src/journal.rs#L291) |
 | `load_mux_journal` | `root.join("threads").join` | [3197](../../src/endpoint_carrier.rs#L3197) | receiver-type-required |
 | `load_mux_journal` | `root.join` | [3197](../../src/endpoint_carrier.rs#L3197) | receiver-type-required |
 | `load_mux_session` | `load_mux_journal` | [3202](../../src/endpoint_carrier.rs#L3202) | [tekes-supervisor::endpoint_carrier::load_mux_journal](../../src/endpoint_carrier.rs#L3190) |

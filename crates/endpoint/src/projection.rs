@@ -23,16 +23,24 @@ impl ProjectionRead for EndpointJournal {
         self.thread_folder()
     }
 }
-struct SnapshotJournal {
-    folder: std::path::PathBuf,
-    rows: Vec<crate::JournalRecord>,
+struct IncrementalJournal<'a> {
+    folder: &'a std::path::Path,
+    existing: &'a [crate::JournalRecord],
+    appended: Vec<crate::JournalRecord>,
 }
-impl ProjectionRead for SnapshotJournal {
+impl ProjectionRead for IncrementalJournal<'_> {
     fn records(&self) -> Result<Cow<'_, [crate::JournalRecord]>, JournalError> {
-        Ok(Cow::Borrowed(&self.rows))
+        if self.appended.is_empty() {
+            Ok(Cow::Borrowed(self.existing))
+        } else {
+            let mut combined = Vec::with_capacity(self.existing.len() + self.appended.len());
+            combined.extend_from_slice(self.existing);
+            combined.extend_from_slice(&self.appended);
+            Ok(Cow::Owned(combined))
+        }
     }
     fn thread_folder(&self) -> &std::path::Path {
-        &self.folder
+        self.folder
     }
 }
 
@@ -50,7 +58,7 @@ struct EpochInfo {
     model: String,
 }
 
-#[derive(Default)]
+#[derive(Clone, Debug, Default)]
 pub struct Projector {
     inputs: BTreeMap<u64, Value>,
     attempts: HashMap<String, AttemptInfo>,
@@ -186,25 +194,72 @@ impl Projector {
         self.project_records_inner(events, folder)
     }
 
+    /// Projects only newly appended non-historical `tail_events` onto an already-consistent
+    /// projector whose existing journal rows are supplied in `existing_records`.
+    pub(crate) fn project_incremental_records(
+        &mut self,
+        tail_events: &[Event],
+        folder: &std::path::Path,
+        existing_records: &[crate::JournalRecord],
+    ) -> Result<Vec<crate::JournalRecord>, ProjectionError> {
+        if let Some(event) = tail_events.iter().find(|event| event.is_historical_only()) {
+            return Err(ProjectionError::HistoricalOnlyEvent(event.seq()));
+        }
+        let mut journal = IncrementalJournal {
+            folder,
+            existing: existing_records,
+            appended: Vec::new(),
+        };
+        self.project_records_with(tail_events, &mut journal)?;
+        Ok(journal.appended)
+    }
+
     fn project_records_inner(
         &mut self,
         events: &[Event],
         folder: &std::path::Path,
     ) -> Result<Vec<crate::JournalRecord>, ProjectionError> {
-        let mut journal = SnapshotJournal {
-            folder: folder.to_path_buf(),
-            rows: vec![],
+        let mut journal = IncrementalJournal {
+            folder,
+            existing: &[],
+            appended: Vec::new(),
         };
+        self.project_records_with(events, &mut journal)?;
+        self.validate_existing_kernel_slots(&journal)?;
+        Ok(journal.appended)
+    }
+
+    fn project_records_with(
+        &mut self,
+        events: &[Event],
+        journal: &mut IncrementalJournal<'_>,
+    ) -> Result<(), ProjectionError> {
         for event in events {
-            let projected = self.project(event, &journal)?;
-            let mut rows = Vec::new();
+            let projected = self.project(event, journal)?;
+            if !projected.is_empty() {
+                let mut anchors = projected
+                    .iter()
+                    .map(|(kernel_seqs, _, _)| kernel_seqs.last().copied());
+                let anchor = anchors.next().flatten();
+                if anchor.is_none() || anchors.any(|candidate| candidate != anchor) {
+                    return Err(JournalError::Corruption(
+                        "kernel projection batch must share one causal anchor".to_owned(),
+                    )
+                    .into());
+                }
+            }
+            let mut rows = Vec::with_capacity(projected.len());
             for (kernel_seqs, slot, mut wire) in projected {
-                apply_surface_supersedes(event, &journal, &mut wire)?;
+                apply_surface_supersedes(event, journal, &mut wire)?;
                 let anchor = *kernel_seqs
                     .last()
                     .ok_or(ProjectionError::InvalidField("kernel_seqs"))?;
                 self.expected_kernel_slots.insert((anchor, slot.clone()));
-                wire.seq = (journal.rows.len() + rows.len()) as u64;
+                wire.seq =
+                    u64::try_from(journal.existing.len() + journal.appended.len() + rows.len())
+                        .map_err(|_| {
+                            JournalError::Corruption("journal length overflow".to_owned())
+                        })?;
                 let row = crate::JournalRecord {
                     v: crate::journal::JOURNAL_RECORD_VERSION,
                     event: wire,
@@ -214,7 +269,7 @@ impl Projector {
                 row.validate(row.event.seq)?;
                 rows.push(row);
             }
-            journal.rows.extend(rows);
+            journal.appended.extend(rows);
             if matches!(event.kind(), EventKind::Output)
                 || matches!(event.kind(), EventKind::Error) && event.has_field("attempt")
             {
@@ -225,10 +280,12 @@ impl Projector {
                         .to_owned(),
                 );
             }
-            self.processed_through = Some(event.seq());
+            self.processed_through = Some(
+                self.processed_through
+                    .map_or(event.seq(), |seq| seq.max(event.seq())),
+            );
         }
-        self.validate_existing_kernel_slots(&journal)?;
-        Ok(journal.rows)
+        Ok(())
     }
 
     /// Projects an explicitly validated legacy ledger for display in memory.
@@ -1259,9 +1316,10 @@ mod tests {
             "input_tokens": "3"
         });
         let event = Event::decode(&serde_json::to_vec(&raw).unwrap()).unwrap();
-        let journal = SnapshotJournal {
-            folder: folder.path().to_path_buf(),
-            rows: Vec::new(),
+        let journal = IncrementalJournal {
+            folder: folder.path(),
+            existing: &[],
+            appended: Vec::new(),
         };
         assert!(matches!(
             projector.project(&event, &journal),

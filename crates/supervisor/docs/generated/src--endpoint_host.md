@@ -976,7 +976,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `open_with_route_ownership` | `queue_recovery                 .as_ref` | [806](../../src/endpoint_host.rs#L806) | receiver-type-required |
 | `open_with_route_ownership` | `Ok` | [813](../../src/endpoint_host.rs#L813) | external-constructor-callback-or-unresolved |
 | `open_with_route_ownership` | `root.to_path_buf` | [814](../../src/endpoint_host.rs#L814), [830](../../src/endpoint_host.rs#L830) | receiver-type-required |
-| `open_with_route_ownership` | `NativeEndpoint::open` | [815](../../src/endpoint_host.rs#L815) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L264) |
+| `open_with_route_ownership` | `NativeEndpoint::open` | [815](../../src/endpoint_host.rs#L815) | [endpoint::service::NativeEndpoint::open](../../../endpoint/src/service.rs#L335) |
 | `open_with_route_ownership` | `AttachmentAuthority::open` | [816](../../src/endpoint_host.rs#L816) | [endpoint::attachment::AttachmentAuthority::open](../../../endpoint/src/attachment.rs#L242) |
 | `open_with_route_ownership` | `input_admission.unwrap_or_else` | [829](../../src/endpoint_host.rs#L829) | receiver-type-required |
 | `open_with_route_ownership` | `Arc::new` | [830](../../src/endpoint_host.rs#L830) | external-constructor-callback-or-unresolved |
@@ -1480,7 +1480,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `model_projection` | `provider.models.iter().filter` | [1934](../../src/endpoint_host.rs#L1934) | receiver-type-required |
 | `model_projection` | `provider.models.iter` | [1934](../../src/endpoint_host.rs#L1934) | receiver-type-required |
 | `model_projection` | `provider::resolve_profile(provider, configured).ok` | [1935](../../src/endpoint_host.rs#L1935) | receiver-type-required |
-| `model_projection` | `provider::resolve_profile` | [1935](../../src/endpoint_host.rs#L1935) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L714) |
+| `model_projection` | `provider::resolve_profile` | [1935](../../src/endpoint_host.rs#L1935) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L749) |
 | `model_projection` | `profile                 .as_ref()                 .map(&#124;profile&#124; profile.reasoning_efforts().to_vec())                 .unwrap_or_default` | [1936](../../src/endpoint_host.rs#L1936) | receiver-type-required |
 | `model_projection` | `profile                 .as_ref()                 .map` | [1936](../../src/endpoint_host.rs#L1936) | receiver-type-required |
 | `model_projection` | `profile                 .as_ref` | [1936](../../src/endpoint_host.rs#L1936), [1940](../../src/endpoint_host.rs#L1940) | receiver-type-required |
@@ -1522,7 +1522,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `model_is_configured` | `provider         .models         .iter` | [2029](../../src/endpoint_host.rs#L2029) | receiver-type-required |
 | `model_is_configured` | `effort.is_none_or` | [2036](../../src/endpoint_host.rs#L2036) | receiver-type-required |
 | `model_is_configured` | `provider::resolve_profile(provider, model).is_ok_and` | [2037](../../src/endpoint_host.rs#L2037) | receiver-type-required |
-| `model_is_configured` | `provider::resolve_profile` | [2037](../../src/endpoint_host.rs#L2037) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L714) |
+| `model_is_configured` | `provider::resolve_profile` | [2037](../../src/endpoint_host.rs#L2037) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L749) |
 | `model_is_configured` | `profile                 .reasoning_efforts()                 .iter()                 .any` | [2038](../../src/endpoint_host.rs#L2038) | receiver-type-required |
 | `model_is_configured` | `profile                 .reasoning_efforts()                 .iter` | [2038](../../src/endpoint_host.rs#L2038) | receiver-type-required |
 | `model_is_configured` | `profile                 .reasoning_efforts` | [2038](../../src/endpoint_host.rs#L2038) | receiver-type-required |

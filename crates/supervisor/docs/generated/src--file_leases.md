@@ -104,7 +104,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `prepare` | `config.execution_cwd().ok_or` | [84](../../src/file_leases.rs#L84) | receiver-type-required |
 | `prepare` | `config.execution_cwd` | [84](../../src/file_leases.rs#L84) | receiver-type-required |
 | `prepare` | `workspace_service::file_snapshot(                     std::path::Path::new(&root),                     &request.path,                     request.maximum_bytes.min(MAX_BYTES),                 )                 .map_err` | [86](../../src/file_leases.rs#L86) | receiver-type-required |
-| `prepare` | `workspace_service::file_snapshot` | [86](../../src/file_leases.rs#L86) | [workspace-service::file_snapshot](../../../workspace-service/src/lib.rs#L83) |
+| `prepare` | `workspace_service::file_snapshot` | [86](../../src/file_leases.rs#L86) | [workspace-service::file_snapshot](../../../workspace-service/src/lib.rs#L84) |
 | `prepare` | `std::path::Path::new` | [87](../../src/file_leases.rs#L87) | external-constructor-callback-or-unresolved |
 | `prepare` | `request.maximum_bytes.min` | [89](../../src/file_leases.rs#L89) | receiver-type-required |
 | `prepare` | `error.code.to_owned` | [91](../../src/file_leases.rs#L91) | receiver-type-required |

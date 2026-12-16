@@ -225,7 +225,7 @@ pub struct SupportedDialect {
 const MODEL_CAPABILITY_CATALOG: &[u8] =
     include_bytes!("../../../fixtures/provider-dialects/model-capabilities.canonical.json");
 const MODEL_CAPABILITY_CATALOG_SHA256: &str =
-    "8e162282f6661488abf17974e994b5e6d6df90780d1a60043aaaf33834e5bfee";
+    "a1d485dd0d9c51f02b38a535f3f4634479b90a140a84280b11e7fcbdc2e3ded7";
 
 #[derive(Clone, Debug, Eq, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -655,6 +655,10 @@ fn model_capability_for(
 /// A configured sku the catalog does not list still runs on its dialect; when
 /// every listed profile of that dialect agrees on the reasoning control and
 /// tool-choice behaviour, that shared capability applies to the unlisted sku.
+/// On Google dialects, unlisted `gemini-4*` and `gemini-3*` SKUs safely inherit
+/// level-based thinking (`["low","medium","high"]`, default `"medium"`,
+/// `GoogleLevel` on `google_generation_v1`) rather than falling back to
+/// `thinkingBudget`, while unlisted `gemini-2.5*` SKUs inherit `GoogleBudget`.
 /// Model-specific facts (wire aliases, output ceilings, native deferred tools,
 /// pro reasoning, refusal fallbacks) are never inherited.
 fn dialect_uniform_capability(
@@ -662,6 +666,37 @@ fn dialect_uniform_capability(
     dialect_id: &str,
     exact_sku: &str,
 ) -> Option<ModelCapabilityProfile> {
+    if matches!(
+        dialect_id,
+        "google_generation_v1" | "google_interactions_v1"
+    ) {
+        let thinking = if exact_sku.starts_with("gemini-4") || exact_sku.starts_with("gemini-3") {
+            Some(ThinkingWire::GoogleLevel)
+        } else if exact_sku.starts_with("gemini-2.5") {
+            Some(ThinkingWire::GoogleBudget)
+        } else {
+            None
+        };
+        if let Some(generation_wire) = thinking {
+            return Some(ModelCapabilityProfile {
+                dialect_id: dialect_id.to_owned(),
+                model_profile_id: format!("{dialect_id}:{exact_sku}"),
+                exact_sku: exact_sku.to_owned(),
+                wire_model: None,
+                pro_reasoning: false,
+                reasoning: ModelReasoningCapability {
+                    levels: vec!["low".to_owned(), "medium".to_owned(), "high".to_owned()],
+                    default: Some("medium".to_owned()),
+                    thinking: (dialect_id == "google_generation_v1").then_some(generation_wire),
+                },
+                evidence_url: None,
+                native_deferred_tools: None,
+                forced_tool_choice: true,
+                refusal_fallback: false,
+                max_output_tokens: None,
+            });
+        }
+    }
     let mut family = catalog
         .iter()
         .filter(|profile| profile.dialect_id == dialect_id);
@@ -887,5 +922,37 @@ mod tests {
         assert_eq!(responses.reasoning.levels, ["low", "high", "max"]);
         assert!(super::dialect_uniform_capability(catalog, "glm_chat_v1", "unlisted").is_none());
         assert!(super::dialect_uniform_capability(catalog, "no_such_dialect", "x").is_none());
+
+        // Google unlisted SKU fallback: gemini-3*/4* -> GoogleLevel (no minimal), gemini-2.5* -> GoogleBudget
+        for sku in ["gemini-4-future", "gemini-3.9-pro"] {
+            let generation =
+                super::dialect_uniform_capability(catalog, "google_generation_v1", sku)
+                    .expect("google_generation_v1 unlisted gemini-3/4 inherits GoogleLevel");
+            assert_eq!(generation.reasoning.levels, ["low", "medium", "high"]);
+            assert_eq!(generation.reasoning.default.as_deref(), Some("medium"));
+            assert_eq!(
+                generation.reasoning.thinking,
+                Some(super::ThinkingWire::GoogleLevel)
+            );
+
+            let inter = super::dialect_uniform_capability(catalog, "google_interactions_v1", sku)
+                .expect("google_interactions_v1 unlisted gemini-3/4 inherits level");
+            assert_eq!(inter.reasoning.levels, ["low", "medium", "high"]);
+            assert_eq!(inter.reasoning.default.as_deref(), Some("medium"));
+            assert_eq!(inter.reasoning.thinking, None);
+        }
+        let g25 =
+            super::dialect_uniform_capability(catalog, "google_generation_v1", "gemini-2.5-custom")
+                .expect("google_generation_v1 unlisted gemini-2.5 inherits GoogleBudget");
+        assert_eq!(g25.reasoning.levels, ["low", "medium", "high"]);
+        assert_eq!(g25.reasoning.default.as_deref(), Some("medium"));
+        assert_eq!(
+            g25.reasoning.thinking,
+            Some(super::ThinkingWire::GoogleBudget)
+        );
+        assert!(
+            super::dialect_uniform_capability(catalog, "google_generation_v1", "gemini-1.5-pro")
+                .is_none()
+        );
     }
 }

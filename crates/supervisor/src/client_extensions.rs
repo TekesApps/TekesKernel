@@ -15,7 +15,7 @@ use schema::{EventKind, IJsonValue};
 use serde::Deserialize;
 use serde_json::Value;
 use sha2::Digest as _;
-use thread_search::{ArchiveVisibility, SearchRequest, ThreadSearchAuthority};
+use thread_search::{ArchiveVisibility, ListThreadsRequest, SearchRequest, ThreadSearchAuthority};
 use tools::{BuiltinManifest, fixed_schema};
 
 use crate::endpoint_host::{ProductionEndpointRoutes, ProductionRouteFailure};
@@ -153,8 +153,9 @@ pub const TOOL_METHODS: [(&str, MethodClass); 2] = [
     ("tools/resolve", MethodClass::ReadOnly),
 ];
 
-pub const THREAD_SEARCH_METHODS: [(&str, MethodClass); 2] = [
+pub const THREAD_SEARCH_METHODS: [(&str, MethodClass); 3] = [
     ("thread.search", MethodClass::ReadOnly),
+    ("thread.list", MethodClass::ReadOnly),
     ("session.search", MethodClass::ReadOnly),
 ];
 pub const USAGE_METHODS: [(&str, MethodClass); 2] = [
@@ -477,6 +478,14 @@ struct ThreadSearchRequest {
     limit: usize,
     visibility: ArchiveVisibility,
     after: Option<String>,
+}
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct ThreadListRequest {
+    visibility: ArchiveVisibility,
+    session_filter: Option<String>,
+    limit: Option<usize>,
+    cursor: Option<String>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -1256,6 +1265,7 @@ impl ClientExtensionAuthority for ProductionClientExtensions {
             }
 
             "thread.search" => self.thread_search(payload),
+            "thread.list" => self.thread_list(payload),
             "session.search" => {
                 let request: SessionSearchRequest = decode(payload)?;
                 encode(
@@ -1485,6 +1495,20 @@ impl ProductionClientExtensions {
             result["nextCursor"] = Value::String(next);
         }
         encode(&result)
+    }
+
+    fn thread_list(&self, payload: &Value) -> Result<IJsonValue, ProductionRouteFailure> {
+        let request: ThreadListRequest = decode(payload)?;
+        let page = self
+            .search
+            .list_threads(&ListThreadsRequest {
+                session_filter: request.session_filter,
+                limit: request.limit.unwrap_or(thread_search::MAX_PAGE_SIZE),
+                visibility: request.visibility,
+                cursor: request.cursor,
+            })
+            .map_err(map_search_error)?;
+        encode(&page)
     }
 
     fn usage(&self, payload: &Value, cache: bool) -> Result<IJsonValue, ProductionRouteFailure> {
@@ -1793,7 +1817,7 @@ fn error_allowed(operation: &str, class: Option<MethodClass>, code: &str) -> boo
         ),
         "tools/list" | "tools/resolve" => code == "tool-not-found",
 
-        "thread.search" | "session.search" => matches!(
+        "thread.search" | "thread.list" | "session.search" => matches!(
             code,
             "invalid-session-filter"
                 | "invalid-query"
@@ -1951,6 +1975,7 @@ fn validate_payload(operation: &str, payload: &Value) -> Result<(), ProductionRo
         }
 
         "thread.search" => decode::<ThreadSearchRequest>(payload).map(|_| ()),
+        "thread.list" => decode::<ThreadListRequest>(payload).map(|_| ()),
         "session.search" => decode::<SessionSearchRequest>(payload).map(|_| ()),
         "usage.summary" | "usage.cacheAttribution" => {
             decode::<SessionIdRequest>(payload).map(|_| ())
@@ -2446,6 +2471,121 @@ mod tests {
         .expect("usage summary");
         assert_eq!(summary["inputTokens"], 33);
         assert_eq!(summary["outputTokens"], 15);
+        process.shutdown();
+    }
+
+    #[test]
+    fn thread_list_reflects_visibility_renames_pagination_and_archive_state() {
+        let root = tempfile::tempdir().expect("root");
+        let (extensions, process) = production_extensions(root.path());
+        let active_id = "018f0000-0000-7000-8000-000000000041";
+        let archived_older = "018f0000-0000-7000-8000-000000000042";
+        let archived_newer = "018f0000-0000-7000-8000-000000000043";
+
+        for (area, id, ts, title) in [
+            (
+                "threads",
+                active_id,
+                "2026-08-29T00:00:05.000Z",
+                Some("Active One"),
+            ),
+            (
+                "archive",
+                archived_older,
+                "2026-08-29T00:00:01.000Z",
+                Some("Archived Old"),
+            ),
+            ("archive", archived_newer, "2026-08-29T00:00:03.000Z", None),
+        ] {
+            let folder = root.path().join(area).join(id);
+            fs::create_dir_all(&folder).expect("thread folder");
+            let mut ledger = Vec::new();
+            append_canonical(
+                &mut ledger,
+                serde_json::json!({"config":{"digest":"cfg"},"format":1,"kind":"genesis","min_reader":1,"min_writer":1,"origin_key":"create","origin_tuple":{"client":"cli","key":"create","op":"create","principal":"p","target":id},"resume":"never","seq":1,"thread":id,"ts":ts,"v":1,"workspace":"ws"}),
+            );
+            if let Some(title) = title {
+                append_canonical(
+                    &mut ledger,
+                    serde_json::json!({"kind":"meta","origin_key":"title-1","origin_tuple":{"client":"cli","key":"title-1","op":"rename","principal":"p","target":id},"seq":2,"title":title,"ts":ts,"v":1}),
+                );
+            }
+            fs::write(folder.join("main.jsonl"), ledger).expect("ledger");
+        }
+
+        // Archived listing ordered by updatedAt desc with pagination.
+        let page1 = execute(
+            &extensions,
+            "thread.list",
+            &serde_json::json!({"visibility":"archived","limit":1}),
+            "list-1",
+        )
+        .expect("list archived page 1");
+        assert_eq!(page1["items"].as_array().unwrap().len(), 1);
+        assert_eq!(page1["items"][0]["sessionId"], archived_newer);
+        assert!(page1["items"][0].get("title").is_none());
+        assert_eq!(page1["items"][0]["archived"], true);
+        assert_eq!(page1["items"][0]["asOfSeq"], 1);
+        let cursor = page1["nextCursor"].as_str().expect("cursor").to_owned();
+
+        let page2 = execute(
+            &extensions,
+            "thread.list",
+            &serde_json::json!({"visibility":"archived","limit":1,"cursor":cursor}),
+            "list-2",
+        )
+        .expect("list archived page 2");
+        assert_eq!(page2["items"].as_array().unwrap().len(), 1);
+        assert_eq!(page2["items"][0]["sessionId"], archived_older);
+        assert_eq!(page2["items"][0]["title"], "Archived Old");
+        assert!(page2.get("nextCursor").is_none());
+
+        // Rename an archived session directly in its ledger and verify authoritative update.
+        let renamed_folder = root.path().join("archive").join(archived_older);
+        let mut updated_ledger = fs::read(renamed_folder.join("main.jsonl")).expect("read ledger");
+        append_canonical(
+            &mut updated_ledger,
+            serde_json::json!({"kind":"meta","origin_key":"title-2","origin_tuple":{"client":"cli","key":"title-2","op":"rename","principal":"p","target":archived_older},"seq":3,"supersedes":[{"from":2,"to":2}],"title":"Archived Renamed","ts":"2026-08-29T00:00:09.000Z","v":1}),
+        );
+        fs::write(renamed_folder.join("main.jsonl"), updated_ledger).expect("write renamed ledger");
+
+        let all = execute(
+            &extensions,
+            "thread.list",
+            &serde_json::json!({"visibility":"all"}),
+            "list-all",
+        )
+        .expect("list all");
+        let items = all["items"].as_array().unwrap();
+        assert_eq!(items.len(), 3);
+        assert_eq!(items[0]["sessionId"], archived_older);
+        assert_eq!(items[0]["title"], "Archived Renamed");
+        assert_eq!(items[0]["asOfSeq"], 3);
+        assert_eq!(items[1]["sessionId"], active_id);
+        assert_eq!(items[1]["archived"], false);
+        assert_eq!(items[2]["sessionId"], archived_newer);
+
+        // sessionFilter restricts to a single session.
+        let filtered = execute(
+            &extensions,
+            "thread.list",
+            &serde_json::json!({"visibility":"all","sessionFilter":active_id}),
+            "list-filtered",
+        )
+        .expect("list filtered");
+        assert_eq!(filtered["items"].as_array().unwrap().len(), 1);
+        assert_eq!(filtered["items"][0]["sessionId"], active_id);
+
+        // thread.search empty-query validation remains intact.
+        let empty_search = execute(
+            &extensions,
+            "thread.search",
+            &serde_json::json!({"query":"   ","limit":10,"visibility":"all"}),
+            "search-empty",
+        )
+        .expect_err("empty query must still fail");
+        assert_eq!(empty_search.code, "invalid-query");
+
         process.shutdown();
     }
 }

@@ -254,7 +254,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run` | `std::env::var_os("HOME")         .map` | [281](../../src/builtin.rs#L281) | receiver-type-required |
 | `run` | `std::env::var_os` | [281](../../src/builtin.rs#L281) | external-constructor-callback-or-unresolved |
 | `run` | `option_env!("TEKES_SELECTED_BUILD").unwrap_or` | [285](../../src/builtin.rs#L285) | receiver-type-required |
-| `run` | `ProductionProcessHost::open_with_secret_store` | [286](../../src/builtin.rs#L286) | [tekes-supervisor::process_host::ProductionProcessHost::open_with_secret_store](../../src/process_host.rs#L1012) |
+| `run` | `ProductionProcessHost::open_with_secret_store` | [286](../../src/builtin.rs#L286) | [tekes-supervisor::process_host::ProductionProcessHost::open_with_secret_store](../../src/process_host.rs#L1161) |
 | `run` | `process         .mcp_runtime()         .set_stdio_connector` | [293](../../src/builtin.rs#L293) | receiver-type-required |
 | `run` | `process         .mcp_runtime` | [293](../../src/builtin.rs#L293) | receiver-type-required |
 | `run` | `crate::stdio_channels::UnixStdioChannels` | [295](../../src/builtin.rs#L295) | external-constructor-callback-or-unresolved |

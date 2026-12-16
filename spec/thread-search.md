@@ -182,8 +182,18 @@ The production seam is logically:
 ```text
 search({workspace_id, query, limit, visibility, after?})
   -> {results, next_cursor?, reached_end, catalog_digest, index_diagnostics}
+list_threads({session_filter?, limit, visibility, cursor?})
+  -> {items, next_cursor?}
 rebuild_index() -> complete_catalog_digest
 ```
+
+`list_threads` shares the exact same snapshot locking, ledger validation,
+`.thread-search.json` cache repair, archive visibility filtering, and cursor
+staleness/scope semantics as `search`, without requiring a search query or
+excluding untitled threads. Results sort by `(updated_at descending,
+session_id UTF-8 ascending)` and reflect the newest unsuperseded `meta.title`
+and authoritative active/archive placement. `search` retains its non-empty
+query requirement.
 
 The closed error classes are: `invalid-workspace`, `invalid-query`,
 `invalid-limit`, `malformed-cursor`, `cursor-scope`, `cursor-stale`,

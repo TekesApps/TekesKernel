@@ -43,7 +43,7 @@ models.list session.selectModel remote.mux
 ```
 
 The executable extension catalog is `fixtures/client-extensions/catalog.canonical.json`:
-a 14-method base (including mux) and 14 capabilities with 37 extension methods. The retained native-client capabilities are
+a 14-method base (including mux) and 14 capabilities with 39 extension methods. The retained native-client capabilities are
 specified in Session Endpoint and listed under
 [Native-client capabilities](#native-client-capabilities).
 The Session Endpoint protocol version is 4. Capability ids and versions are
@@ -143,7 +143,7 @@ The fixed `availability` string is the exact `builtin-tools` enum value
 
 ## Session search
 
-`threadSearch.v1` has two read methods. `session.search {query}` returns
+`threadSearch.v1` has three read methods. `session.search {query}` returns
 `{items:[{sessionId,snippet}],hasMore}`: a host-wide search over visible
 conversation text in active and archived sessions, capped at 50 results.
 `thread.search` takes the exact `thread-search` internal request with
@@ -153,6 +153,14 @@ widen a filtered query to a global query. The result is
 `{format:1,results,nextCursor?,reachedEnd,catalogDigest}`; internal index
 diagnostics are omitted. Every named internal error maps to the same
 kebab-case endpoint code. No transcript/body search is implied.
+
+`thread.list {visibility,sessionFilter?,limit?,cursor?}` returns
+`{items:[{sessionId,title?,updatedAt,archived,asOfSeq}],nextCursor?}` ordered
+by `updatedAt` descending then `sessionId` ascending. It reads directly from
+the authoritative thread ledgers/index, preserves renamed `meta.title` and
+`archived` state, includes untitled sessions (omitting `title`), and pages via
+the same snapshot-bound cursor errors without weakening `thread.search`'s
+non-empty query requirement.
 
 ## Usage projection
 

@@ -840,8 +840,8 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `fork_session` | `active_session_count` | [783](../../src/session_operations.rs#L783) | [endpoint::session_operations::active_session_count](../../src/session_operations.rs#L2452) |
 | `fork_session` | `active_session_folder` | [786](../../src/session_operations.rs#L786) | [endpoint::session_operations::active_session_folder](../../src/session_operations.rs#L2392) |
 | `fork_session` | `crate::NativeEndpoint::open(&self.storage_root)?             .reconcile_projection` | [787](../../src/session_operations.rs#L787) | receiver-type-required |
-| `fork_session` | `crate::NativeEndpoint::open` | [787](../../src/session_operations.rs#L787) | [endpoint::service::NativeEndpoint::open](../../src/service.rs#L264) |
-| `fork_session` | `crate::EndpointJournal::open` | [789](../../src/session_operations.rs#L789) | [endpoint::journal::EndpointJournal::open](../../src/journal.rs#L225) |
+| `fork_session` | `crate::NativeEndpoint::open` | [787](../../src/session_operations.rs#L787) | [endpoint::service::NativeEndpoint::open](../../src/service.rs#L335) |
+| `fork_session` | `crate::EndpointJournal::open` | [789](../../src/session_operations.rs#L789) | [endpoint::journal::EndpointJournal::open](../../src/journal.rs#L291) |
 | `fork_session` | `journal.last_settled_endpoint_seq()?.ok_or_else` | [795](../../src/session_operations.rs#L795) | receiver-type-required |
 | `fork_session` | `journal.last_settled_endpoint_seq` | [795](../../src/session_operations.rs#L795) | receiver-type-required |
 | `fork_session` | `request.source_session_id.to_owned` | [797](../../src/session_operations.rs#L797), [808](../../src/session_operations.rs#L808), [832](../../src/session_operations.rs#L832) | receiver-type-required |

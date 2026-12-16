@@ -42,8 +42,9 @@ pub use normalize::{
 };
 pub use request::{
     AdapterId, PrepareError, PrepareInput, PreparedRequest, ProviderCapabilities, ToolChoice,
-    endpoint_origin, prepare, prepare_with_native_deferred_tools, prepare_with_tool_choice,
-    provider_query_key, provider_request_digest, provider_request_digest_for_dialect,
+    endpoint_origin, prepare, prepare_interaction_poll, prepare_with_native_deferred_tools,
+    prepare_with_tool_choice, provider_query_key, provider_request_digest,
+    provider_request_digest_for_dialect,
 };
 pub use secret_store::{
     CredentialAvailability, MemorySecretStore, ResolveBindingsError, ResolvedCredentialBindings,

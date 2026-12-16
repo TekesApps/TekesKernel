@@ -337,7 +337,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `validate_backward_references` | `event.seq` | [417](../../src/fold.rs#L417) | receiver-type-required |
 | `validate_backward_references` | `event.object` | [418](../../src/fold.rs#L418) | receiver-type-required |
 | `validate_backward_references` | `object.contains_key` | [420](../../src/fold.rs#L420) | receiver-type-required |
-| `validate_backward_references` | `ranges` | [421](../../src/fold.rs#L421), [434](../../src/fold.rs#L434), [467](../../src/fold.rs#L467) | [schema::event::ranges](../../src/event.rs#L1754) |
+| `validate_backward_references` | `ranges` | [421](../../src/fold.rs#L421), [434](../../src/fold.rs#L434), [467](../../src/fold.rs#L467) | [schema::event::ranges](../../src/event.rs#L1800) |
 | `validate_backward_references` | `Err` | [423](../../src/fold.rs#L423), [436](../../src/fold.rs#L436), [447](../../src/fold.rs#L447), [461](../../src/fold.rs#L461), [469](../../src/fold.rs#L469), [482](../../src/fold.rs#L482), [496](../../src/fold.rs#L496) | external-constructor-callback-or-unresolved |
 | `validate_backward_references` | `SchemaError::constraint` | [423](../../src/fold.rs#L423), [436](../../src/fold.rs#L436), [447](../../src/fold.rs#L447), [461](../../src/fold.rs#L461), [469](../../src/fold.rs#L469), [482](../../src/fold.rs#L482), [496](../../src/fold.rs#L496) | [schema::SchemaError::constraint](../../src/lib.rs#L138) |
 | `validate_backward_references` | `event.kind` | [432](../../src/fold.rs#L432) | receiver-type-required |
@@ -446,7 +446,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `validate_kind_relations` | `object                         .contains_key("supersedes")                         .then(&#124;&#124; ranges(object, "supersedes", seq))                         .transpose` | [808](../../src/fold.rs#L808) | receiver-type-required |
 | `validate_kind_relations` | `object                         .contains_key("supersedes")                         .then` | [808](../../src/fold.rs#L808) | receiver-type-required |
 | `validate_kind_relations` | `object                         .contains_key` | [808](../../src/fold.rs#L808) | receiver-type-required |
-| `validate_kind_relations` | `ranges` | [810](../../src/fold.rs#L810) | [schema::event::ranges](../../src/event.rs#L1754) |
+| `validate_kind_relations` | `ranges` | [810](../../src/fold.rs#L810) | [schema::event::ranges](../../src/event.rs#L1800) |
 | `validate_kind_relations` | `self.spawns.insert(call, seq).is_some` | [826](../../src/fold.rs#L826) | receiver-type-required |
 | `validate_kind_relations` | `self.spawns.insert` | [826](../../src/fold.rs#L826) | receiver-type-required |
 | `validate_kind_relations` | `self.spawns.contains_key` | [832](../../src/fold.rs#L832) | receiver-type-required |
@@ -488,7 +488,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `open_attempt` | `SchemaError::constraint` | [956](../../src/fold.rs#L956), [962](../../src/fold.rs#L962), [965](../../src/fold.rs#L965), [972](../../src/fold.rs#L972), [990](../../src/fold.rs#L990) | [schema::SchemaError::constraint](../../src/lib.rs#L138) |
 | `open_attempt` | `event.turn().expect` | [958](../../src/fold.rs#L958) | receiver-type-required |
 | `open_attempt` | `event.turn` | [958](../../src/fold.rs#L958) | receiver-type-required |
-| `open_attempt` | `ranges` | [959](../../src/fold.rs#L959) | [schema::event::ranges](../../src/event.rs#L1754) |
+| `open_attempt` | `ranges` | [959](../../src/fold.rs#L959) | [schema::event::ranges](../../src/event.rs#L1800) |
 | `open_attempt` | `usize::try_from(admitted_seq - 1).map_err` | [961](../../src/fold.rs#L961) | receiver-type-required |
 | `open_attempt` | `usize::try_from` | [961](../../src/fold.rs#L961) | external-constructor-callback-or-unresolved |
 | `open_attempt` | `self.events.get(admitted_index).ok_or_else` | [964](../../src/fold.rs#L964) | receiver-type-required |
@@ -525,7 +525,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `apply_supersedes` | `event.object` | [1045](../../src/fold.rs#L1045) | receiver-type-required |
 | `apply_supersedes` | `object.get` | [1046](../../src/fold.rs#L1046) | receiver-type-required |
 | `apply_supersedes` | `Ok` | [1047](../../src/fold.rs#L1047), [1072](../../src/fold.rs#L1072) | external-constructor-callback-or-unresolved |
-| `apply_supersedes` | `ranges` | [1049](../../src/fold.rs#L1049) | [schema::event::ranges](../../src/event.rs#L1754) |
+| `apply_supersedes` | `ranges` | [1049](../../src/fold.rs#L1049) | [schema::event::ranges](../../src/event.rs#L1800) |
 | `apply_supersedes` | `self.inputs.get_mut(&target).ok_or_else` | [1052](../../src/fold.rs#L1052) | receiver-type-required |
 | `apply_supersedes` | `self.inputs.get_mut` | [1052](../../src/fold.rs#L1052), [1067](../../src/fold.rs#L1067) | receiver-type-required |
 | `apply_supersedes` | `SchemaError::constraint` | [1053](../../src/fold.rs#L1053), [1060](../../src/fold.rs#L1060) | [schema::SchemaError::constraint](../../src/lib.rs#L138) |

@@ -149,17 +149,70 @@ pub fn prepare_with_native_deferred_tools(
     prepare_inner(input, choice, Some(native))
 }
 
+/// Prepares a `GET {base}/interactions/{id}` polling request for a background
+/// `google_interactions_v1` interaction.
+pub fn prepare_interaction_poll(
+    target: &ProviderTarget,
+    endpoint: &str,
+    interaction_id: &str,
+) -> Result<PreparedRequest, PrepareError> {
+    let configured_base = validate_endpoint_base(endpoint)?;
+    let resolved =
+        validate_target(target).map_err(|error| PrepareError::InvalidTarget(error.to_string()))?;
+    if resolved.dialect != DialectId::GoogleInteractionsV1 {
+        return Err(PrepareError::InvalidTarget(
+            "interaction polling requires google_interactions_v1".to_owned(),
+        ));
+    }
+    if interaction_id.is_empty()
+        || interaction_id == "."
+        || interaction_id == ".."
+        || interaction_id.contains(['/', '?', '#', '\\'])
+        || !interaction_id.bytes().all(|b| b > 0x20 && b < 0x7f)
+    {
+        return Err(invalid("interaction_id must be a valid path segment"));
+    }
+    let url = format!("{configured_base}/interactions/{interaction_id}");
+    let headers_without_secret =
+        BTreeMap::from([("accept".to_owned(), "application/json".to_owned())]);
+    let request_digest = provider_request_digest_for_dialect(
+        resolved.dialect.as_str(),
+        "GET",
+        &url,
+        resolved.wire_model(),
+        &headers_without_secret,
+        &[],
+    )?;
+    Ok(PreparedRequest {
+        method: "GET".to_owned(),
+        url,
+        headers_without_secret,
+        credential_header: resolved.credential_header,
+        credential_prefix: resolved.credential_prefix,
+        body: Vec::new(),
+        candidate_bytes: 0,
+        dispatch_marker_required: false,
+        request_digest,
+        query_key: None,
+    })
+}
+
+fn validate_endpoint_base(endpoint: &str) -> Result<&str, PrepareError> {
+    let configured_base = endpoint.trim_end_matches('/');
+    if !(configured_base.starts_with("https://")
+        || configured_base.starts_with("http://127.0.0.1:"))
+    {
+        return Err(PrepareError::InvalidEndpoint(endpoint.to_owned()));
+    }
+    Ok(configured_base)
+}
+
 fn prepare_inner(
     input: &PrepareInput,
     choice: Option<ToolChoice>,
     native: Option<&crate::NativeDeferredTools>,
 ) -> Result<PreparedRequest, PrepareError> {
-    let configured_base = input.endpoint.trim_end_matches('/');
-    if !(configured_base.starts_with("https://")
-        || configured_base.starts_with("http://127.0.0.1:"))
-    {
-        return Err(PrepareError::InvalidEndpoint(input.endpoint.clone()));
-    }
+    let configured_base = validate_endpoint_base(&input.endpoint)?;
     let resolved = validate_target(&input.target)
         .map_err(|error| PrepareError::InvalidTarget(error.to_string()))?;
     let dialect = resolved.dialect;
@@ -211,6 +264,14 @@ fn prepare_inner(
                 .ok_or_else(|| invalid("title_max_output_tokens must be a positive integer"))
         })
         .transpose()?;
+    let google_builtin_tools = if matches!(
+        dialect,
+        DialectId::GoogleGenerationV1 | DialectId::GoogleInteractionsV1
+    ) {
+        extract_google_builtin_tools(&mut controls)?
+    } else {
+        Vec::new()
+    };
     apply_dialect_controls(
         &resolved,
         &mut controls,
@@ -243,10 +304,20 @@ fn prepare_inner(
             } else {
                 format!("/models/{model}:generateContent")
             };
-            (
-                suffix,
-                json!({"contents": render_google(&items, dialect)?, "systemInstruction":{"parts":[{"text":system}],"role":"user"}, "tools": render_tools(dialect, &tools)?}),
-            )
+            let mut generation_body = serde_json::Map::from_iter([
+                (
+                    "contents".to_owned(),
+                    Value::Array(render_google(&items, dialect)?),
+                ),
+                ("tools".to_owned(), render_tools(dialect, &tools)?),
+            ]);
+            if !system.is_empty() {
+                generation_body.insert(
+                    "systemInstruction".to_owned(),
+                    json!({"parts":[{"text":system}],"role":"user"}),
+                );
+            }
+            (suffix, Value::Object(generation_body))
         }
         AdapterId::GoogleInteractions => (
             "/interactions".to_owned(),
@@ -297,6 +368,29 @@ fn prepare_inner(
             .insert(field.to_owned(), Value::String(continuation.clone()));
     }
     merge_controls(&mut body, controls)?;
+    if !google_builtin_tools.is_empty() {
+        append_google_builtin_tools(dialect, &mut body, &google_builtin_tools)?;
+    }
+    if matches!(
+        dialect,
+        DialectId::GoogleGenerationV1 | DialectId::GoogleInteractionsV1
+    ) && let Some(ceiling) = resolved.max_output_tokens()
+    {
+        let (config_key, field_key) = if dialect == DialectId::GoogleGenerationV1 {
+            ("generationConfig", "maxOutputTokens")
+        } else {
+            ("generation_config", "max_output_tokens")
+        };
+        let config = body
+            .as_object_mut()
+            .expect("Google body is an object")
+            .entry(config_key.to_owned())
+            .or_insert_with(|| json!({}));
+        config
+            .as_object_mut()
+            .ok_or_else(|| invalid(format!("{config_key} must be an object")))?
+            .insert(field_key.to_owned(), Value::from(ceiling));
+    }
     if let Some(cap) = title_output_cap {
         apply_title_output_cap(&resolved, &mut body, cap)?;
     }
@@ -600,6 +694,72 @@ fn anthropic_budget_for_effort(effort: &str) -> Result<u64, PrepareError> {
     }
 }
 
+fn extract_google_builtin_tools(
+    controls: &mut serde_json::Map<String, Value>,
+) -> Result<Vec<&'static str>, PrepareError> {
+    let mut enabled = Vec::new();
+    for name in ["google_search", "url_context", "code_execution"] {
+        let Some(value) = controls.remove(name) else {
+            continue;
+        };
+        match value.as_bool() {
+            Some(true) => enabled.push(name),
+            Some(false) => {}
+            None => return Err(invalid(format!("{name} must be a boolean"))),
+        }
+    }
+    Ok(enabled)
+}
+
+fn append_google_builtin_tools(
+    dialect: DialectId,
+    body: &mut Value,
+    tools: &[&'static str],
+) -> Result<(), PrepareError> {
+    let array = body
+        .as_object_mut()
+        .ok_or_else(|| invalid("provider request body must be an object"))?
+        .entry("tools".to_owned())
+        .or_insert_with(|| Value::Array(Vec::new()))
+        .as_array_mut()
+        .ok_or_else(|| invalid("tools must be an array"))?;
+    for tool in tools {
+        let entry = match (dialect, *tool) {
+            (DialectId::GoogleGenerationV1, "google_search") => json!({"googleSearch":{}}),
+            (DialectId::GoogleGenerationV1, "url_context") => json!({"urlContext":{}}),
+            (DialectId::GoogleGenerationV1, "code_execution") => json!({"codeExecution":{}}),
+            (DialectId::GoogleInteractionsV1, name) => json!({"type":name}),
+            _ => continue,
+        };
+        array.push(entry);
+    }
+    Ok(())
+}
+
+fn parse_media_resolution(value: Option<&Value>) -> Result<Option<&'static str>, PrepareError> {
+    let Some(value) = value else {
+        return Ok(None);
+    };
+    let Some(level) = value.as_str() else {
+        return Err(invalid("media_resolution must be a string"));
+    };
+    match level {
+        "low" => Ok(Some("low")),
+        "medium" => Ok(Some("medium")),
+        "high" => Ok(Some("high")),
+        _ => Err(invalid("media_resolution must be one of low, medium, high")),
+    }
+}
+
+fn google_media_resolution_enum(level: &str) -> &'static str {
+    match level {
+        "low" => "MEDIA_RESOLUTION_LOW",
+        "medium" => "MEDIA_RESOLUTION_MEDIUM",
+        "high" => "MEDIA_RESOLUTION_HIGH",
+        _ => unreachable!("validated by parse_media_resolution"),
+    }
+}
+
 fn apply_dialect_controls(
     profile: &crate::ResolvedDialectProfile,
     controls: &mut serde_json::Map<String, Value>,
@@ -607,6 +767,43 @@ fn apply_dialect_controls(
     reasoning_disabled: bool,
 ) -> Result<(), PrepareError> {
     let dialect = profile.dialect;
+    let google_media_resolution = if matches!(
+        dialect,
+        DialectId::GoogleGenerationV1 | DialectId::GoogleInteractionsV1
+    ) {
+        parse_media_resolution(controls.remove("media_resolution").as_ref())?
+    } else {
+        None
+    };
+    let google_json_schema = if matches!(
+        dialect,
+        DialectId::GoogleGenerationV1 | DialectId::GoogleInteractionsV1
+    ) {
+        controls
+            .remove("response_json_schema")
+            .map(|schema| {
+                if schema.is_object() {
+                    Ok(schema)
+                } else {
+                    Err(invalid("response_json_schema must be a JSON schema object"))
+                }
+            })
+            .transpose()?
+    } else {
+        None
+    };
+    let interactions_background = if dialect == DialectId::GoogleInteractionsV1 {
+        controls
+            .remove("background")
+            .map(|value| {
+                value
+                    .as_bool()
+                    .ok_or_else(|| invalid("background must be a boolean"))
+            })
+            .transpose()?
+    } else {
+        None
+    };
     // v1 exposes only reasoning_effort through the product settings contract.
     // Keep the epoch surface closed until another control has a typed
     // session/endpoint path and an end-to-end proof.
@@ -614,125 +811,209 @@ fn apply_dialect_controls(
         return unsupported_controls(dialect, controls);
     }
     if reasoning_disabled {
-        return apply_reasoning_disabled(profile, controls, reasoning_effort.is_some());
-    }
-    let effort = reasoning_effort
-        .as_ref()
-        .map(|value| {
-            let value = value
-                .as_str()
-                .ok_or_else(|| invalid("reasoning_effort must be a string"))?;
-            profile
-                .reasoning_efforts()
-                .iter()
-                .any(|item| item == value)
-                .then_some(value)
-                .ok_or_else(|| {
-                    invalid(format!(
-                        "reasoning_effort {value} is unsupported by exact dialect {}",
-                        dialect.as_str()
-                    ))
-                })
-        })
-        .transpose()?;
-    match dialect {
-        DialectId::OpenaiResponsesV1 | DialectId::DeepseekResponsesV1 if effort.is_some() => {
-            controls.insert("reasoning".to_owned(), json!({"effort":effort}));
-        }
-        DialectId::DeepseekChatV1 if effort.is_some() => {
-            controls.insert("reasoning_effort".to_owned(), json!(effort));
-            controls.insert("thinking".to_owned(), json!({"type":"enabled"}));
-        }
-        DialectId::KimiChatV1 if effort.is_some() => {
-            controls.insert("reasoning_effort".to_owned(), json!(effort));
-        }
-        DialectId::GlmChatV1 if effort.is_some() => {
-            controls.insert("reasoning_effort".to_owned(), json!(effort));
-            controls.insert(
-                "thinking".to_owned(),
-                json!({"clear_thinking":false,"type":"enabled"}),
-            );
-        }
-        DialectId::AnthropicMessagesV1 | DialectId::DeepseekAnthropicV1 => {
-            match profile.thinking_wire() {
-                // Thinking is on by default on these generations; the explicit
-                // shape only turns the summarized display on so the reasoning
-                // rows have text. Effort rides in output_config, never in a
-                // token budget (rejected with 400 on 4.7+).
-                Some(crate::ThinkingWire::Adaptive) => {
-                    controls.insert(
-                        "thinking".to_owned(),
-                        json!({"display":"summarized","type":"adaptive"}),
-                    );
-                    if let Some(effort) = effort {
-                        controls.insert("output_config".to_owned(), json!({"effort":effort}));
-                    }
-                }
-                Some(crate::ThinkingWire::Budget) => {
-                    if let Some(effort) = effort {
-                        let budget = anthropic_budget_for_effort(effort)?;
+        apply_reasoning_disabled(profile, controls, reasoning_effort.is_some())?;
+    } else {
+        let effort = reasoning_effort
+            .as_ref()
+            .map(|value| {
+                let value = value
+                    .as_str()
+                    .ok_or_else(|| invalid("reasoning_effort must be a string"))?;
+                profile
+                    .reasoning_efforts()
+                    .iter()
+                    .any(|item| item == value)
+                    .then_some(value)
+                    .ok_or_else(|| {
+                        invalid(format!(
+                            "reasoning_effort {value} is unsupported by exact dialect {}",
+                            dialect.as_str()
+                        ))
+                    })
+            })
+            .transpose()?;
+        match dialect {
+            DialectId::OpenaiResponsesV1 | DialectId::DeepseekResponsesV1 if effort.is_some() => {
+                controls.insert("reasoning".to_owned(), json!({"effort":effort}));
+            }
+            DialectId::DeepseekChatV1 if effort.is_some() => {
+                controls.insert("reasoning_effort".to_owned(), json!(effort));
+                controls.insert("thinking".to_owned(), json!({"type":"enabled"}));
+            }
+            DialectId::KimiChatV1 if effort.is_some() => {
+                controls.insert("reasoning_effort".to_owned(), json!(effort));
+            }
+            DialectId::GlmChatV1 if effort.is_some() => {
+                controls.insert("reasoning_effort".to_owned(), json!(effort));
+                controls.insert(
+                    "thinking".to_owned(),
+                    json!({"clear_thinking":false,"type":"enabled"}),
+                );
+            }
+            DialectId::AnthropicMessagesV1 | DialectId::DeepseekAnthropicV1 => {
+                match profile.thinking_wire() {
+                    // Thinking is on by default on these generations; the explicit
+                    // shape only turns the summarized display on so the reasoning
+                    // rows have text. Effort rides in output_config, never in a
+                    // token budget (rejected with 400 on 4.7+).
+                    Some(crate::ThinkingWire::Adaptive) => {
                         controls.insert(
                             "thinking".to_owned(),
-                            json!({"budget_tokens":budget,"type":"enabled"}),
+                            json!({"display":"summarized","type":"adaptive"}),
                         );
+                        if let Some(effort) = effort {
+                            controls.insert("output_config".to_owned(), json!({"effort":effort}));
+                        }
                     }
-                }
-                Some(crate::ThinkingWire::DeepseekAnthropic) => {
-                    if let Some(effort) = effort {
-                        controls.insert("thinking".to_owned(), json!({"type":"enabled"}));
-                        controls.insert("output_config".to_owned(), json!({"effort":effort}));
+                    Some(crate::ThinkingWire::Budget) => {
+                        if let Some(effort) = effort {
+                            let budget = anthropic_budget_for_effort(effort)?;
+                            controls.insert(
+                                "thinking".to_owned(),
+                                json!({"budget_tokens":budget,"type":"enabled"}),
+                            );
+                        }
                     }
+                    Some(crate::ThinkingWire::DeepseekAnthropic) => {
+                        if let Some(effort) = effort {
+                            controls.insert("thinking".to_owned(), json!({"type":"enabled"}));
+                            controls.insert("output_config".to_owned(), json!({"effort":effort}));
+                        }
+                    }
+                    Some(crate::ThinkingWire::GoogleBudget | crate::ThinkingWire::GoogleLevel)
+                    | None => {}
                 }
-                Some(crate::ThinkingWire::GoogleBudget | crate::ThinkingWire::GoogleLevel)
-                | None => {}
             }
-        }
-        DialectId::GoogleGenerationV1 if effort.is_some() => {
-            let effort = effort.expect("checked is_some");
-            let thinking_config = match profile.thinking_wire() {
-                Some(crate::ThinkingWire::GoogleLevel) => {
-                    json!({"includeThoughts":true,"thinkingLevel":effort})
-                }
-                Some(crate::ThinkingWire::GoogleBudget) | None => {
-                    // Only the three efforts with a budget mapping are renderable. A
-                    // catalog entry that declares another level passes control
-                    // validation and would otherwise reach an unreachable arm, so this
-                    // fails closed instead of panicking on a configuration mistake.
-                    let budget = match effort {
-                        "low" => 1_024,
-                        "medium" => 2_048,
-                        "high" => 4_096,
-                        other => {
+            DialectId::GoogleGenerationV1 => {
+                if let Some(effort) = effort {
+                    let thinking_config = match profile.thinking_wire() {
+                        Some(crate::ThinkingWire::GoogleLevel) => {
+                            json!({"includeThoughts":true,"thinkingLevel":effort})
+                        }
+                        Some(crate::ThinkingWire::GoogleBudget) => {
+                            // Only the three efforts with a budget mapping are renderable. A
+                            // catalog entry that declares another level passes control
+                            // validation and would otherwise reach an unreachable arm, so this
+                            // fails closed instead of panicking on a configuration mistake.
+                            let budget = match effort {
+                                "low" => 1_024,
+                                "medium" => 2_048,
+                                "high" => 4_096,
+                                other => {
+                                    return Err(invalid(format!(
+                                        "google_generation_v1 has no thinking budget for reasoning_effort {other}"
+                                    )));
+                                }
+                            };
+                            json!({"includeThoughts":true,"thinkingBudget":budget})
+                        }
+                        None => {
+                            return Err(invalid(
+                                "google_generation_v1 requires a Google thinking wire for reasoning_effort",
+                            ));
+                        }
+                        Some(other) => {
                             return Err(invalid(format!(
-                                "google_generation_v1 has no thinking budget for reasoning_effort {other}"
+                                "google_generation_v1 cannot use thinking wire {other:?}"
                             )));
                         }
                     };
-                    json!({"includeThoughts":true,"thinkingBudget":budget})
+                    controls.insert(
+                        "generationConfig".to_owned(),
+                        json!({"thinkingConfig":thinking_config}),
+                    );
+                } else if matches!(
+                    profile.thinking_wire(),
+                    Some(crate::ThinkingWire::GoogleLevel | crate::ThinkingWire::GoogleBudget)
+                ) {
+                    controls.insert(
+                        "generationConfig".to_owned(),
+                        json!({"thinkingConfig":{"includeThoughts":true}}),
+                    );
+                } else if !profile.reasoning_efforts().is_empty() {
+                    return Err(invalid(
+                        "google_generation_v1 requires a Google thinking wire",
+                    ));
                 }
-                Some(other) => {
-                    return Err(invalid(format!(
-                        "google_generation_v1 cannot use thinking wire {other:?}"
-                    )));
+            }
+            DialectId::GoogleInteractionsV1 => {
+                if let Some(effort) = effort {
+                    controls.insert(
+                        "generation_config".to_owned(),
+                        json!({"thinking_level":effort,"thinking_summaries":"auto"}),
+                    );
+                } else if !profile.reasoning_efforts().is_empty() {
+                    controls.insert(
+                        "generation_config".to_owned(),
+                        json!({"thinking_summaries":"auto"}),
+                    );
                 }
-            };
-            controls.insert(
-                "generationConfig".to_owned(),
-                json!({"thinkingConfig":thinking_config}),
+            }
+            _ => {}
+        }
+    }
+    if dialect == DialectId::GoogleGenerationV1
+        && (google_media_resolution.is_some() || google_json_schema.is_some())
+    {
+        let config = controls
+            .entry("generationConfig".to_owned())
+            .or_insert_with(|| json!({}))
+            .as_object_mut()
+            .ok_or_else(|| invalid("generationConfig must be an object"))?;
+        if let Some(level) = google_media_resolution {
+            config.insert(
+                "mediaResolution".to_owned(),
+                json!(google_media_resolution_enum(level)),
             );
         }
-        DialectId::GoogleInteractionsV1 if effort.is_some() => {
+        if let Some(schema) = google_json_schema {
+            config.insert("responseMimeType".to_owned(), json!("application/json"));
+            config.insert("responseJsonSchema".to_owned(), schema);
+        }
+    } else if dialect == DialectId::GoogleInteractionsV1 {
+        if let Some(level) = google_media_resolution {
+            let config = controls
+                .entry("generation_config".to_owned())
+                .or_insert_with(|| json!({}))
+                .as_object_mut()
+                .ok_or_else(|| invalid("generation_config must be an object"))?;
+            config.insert("media_resolution".to_owned(), json!(level));
+        }
+        if let Some(schema) = google_json_schema {
             controls.insert(
-                "generation_config".to_owned(),
-                json!({"thinking_level":effort,"thinking_summaries":"auto"}),
+                "response_format".to_owned(),
+                json!({"mime_type":"application/json","schema":schema,"type":"text"}),
             );
         }
-        _ => {}
+        if let Some(background) = interactions_background {
+            controls.insert("background".to_owned(), Value::Bool(background));
+        }
     }
     if profile.pro_reasoning() {
         controls.entry("reasoning").or_insert_with(|| json!({}))["mode"] = json!("pro");
     }
     Ok(())
+}
+
+fn supports_google_title_off_switch(profile: &crate::ResolvedDialectProfile) -> bool {
+    match profile.dialect {
+        DialectId::GoogleGenerationV1 => match profile.thinking_wire() {
+            Some(crate::ThinkingWire::GoogleBudget) => {
+                !profile.wire_model().starts_with("gemini-2.5-pro")
+                    && !profile.target.route.exact_sku.starts_with("gemini-2.5-pro")
+            }
+            Some(crate::ThinkingWire::GoogleLevel) => profile
+                .reasoning_efforts()
+                .iter()
+                .any(|level| level == "minimal"),
+            _ => false,
+        },
+        DialectId::GoogleInteractionsV1 => profile
+            .reasoning_efforts()
+            .iter()
+            .any(|level| level == "minimal"),
+        _ => false,
+    }
 }
 
 fn is_non_reasoning_profile(profile: &crate::ResolvedDialectProfile) -> bool {
@@ -766,6 +1047,27 @@ fn apply_reasoning_disabled(
         DialectId::DeepseekChatV1 | DialectId::DeepseekAnthropicV1 => {
             controls.insert("thinking".to_owned(), json!({"type":"disabled"}));
         }
+        DialectId::GoogleGenerationV1 if supports_google_title_off_switch(profile) => {
+            let thinking_config = match profile.thinking_wire() {
+                Some(crate::ThinkingWire::GoogleBudget) => {
+                    json!({"includeThoughts":false,"thinkingBudget":0})
+                }
+                Some(crate::ThinkingWire::GoogleLevel) => {
+                    json!({"includeThoughts":false,"thinkingLevel":"minimal"})
+                }
+                _ => unreachable!("checked by supports_google_title_off_switch"),
+            };
+            controls.insert(
+                "generationConfig".to_owned(),
+                json!({"thinkingConfig":thinking_config}),
+            );
+        }
+        DialectId::GoogleInteractionsV1 if supports_google_title_off_switch(profile) => {
+            controls.insert(
+                "generation_config".to_owned(),
+                json!({"thinking_level":"minimal"}),
+            );
+        }
         _ if is_non_reasoning_profile(profile)
             && matches!(
                 dialect.family(),
@@ -784,9 +1086,11 @@ fn apply_reasoning_disabled(
 /// Output ceiling for the automatic thread-title request only (control
 /// `title_max_output_tokens`), so a model that ignores the title instruction
 /// cannot generate thousands of tokens. Rendered as each dialect's wire field
-/// (`max_output_tokens` on Responses, `max_tokens` on chat/anthropic). Accepted
-/// on verified DeepSeek dialects and non-reasoning Responses/Chat/Anthropic
-/// profiles; reasoning profiles without a verified off switch fail closed.
+/// (`max_output_tokens` on Responses/Interactions, `max_tokens` on
+/// chat/anthropic, `maxOutputTokens` on Google Generation). Accepted on
+/// verified DeepSeek dialects, eligible Google title models, and non-reasoning
+/// Responses/Chat/Anthropic profiles; reasoning profiles without a verified
+/// off switch fail closed.
 fn apply_title_output_cap(
     profile: &crate::ResolvedDialectProfile,
     body: &mut Value,
@@ -806,6 +1110,30 @@ fn apply_title_output_cap(
                 .and_then(Value::as_u64)
                 .map_or(cap, |c| c.min(cap));
             object.insert("max_tokens".to_owned(), Value::from(ceiling));
+        }
+        DialectId::GoogleGenerationV1 if supports_google_title_off_switch(profile) => {
+            let config = object
+                .entry("generationConfig".to_owned())
+                .or_insert_with(|| json!({}))
+                .as_object_mut()
+                .ok_or_else(|| invalid("generationConfig must be an object"))?;
+            let ceiling = config
+                .get("maxOutputTokens")
+                .and_then(Value::as_u64)
+                .map_or(cap, |c| c.min(cap));
+            config.insert("maxOutputTokens".to_owned(), Value::from(ceiling));
+        }
+        DialectId::GoogleInteractionsV1 if supports_google_title_off_switch(profile) => {
+            let config = object
+                .entry("generation_config".to_owned())
+                .or_insert_with(|| json!({}))
+                .as_object_mut()
+                .ok_or_else(|| invalid("generation_config must be an object"))?;
+            let ceiling = config
+                .get("max_output_tokens")
+                .and_then(Value::as_u64)
+                .map_or(cap, |c| c.min(cap));
+            config.insert("max_output_tokens".to_owned(), Value::from(ceiling));
         }
         _ if is_non_reasoning_profile(profile) => match dialect.family() {
             AdapterId::Responses => {
@@ -1208,6 +1536,109 @@ fn render_chat(
     Ok(messages)
 }
 
+fn render_google_file_part(block: &Value, dialect: DialectId) -> Result<Value, PrepareError> {
+    let mime = required_text(block, "mime")?;
+    let resolution = parse_media_resolution(block.get("media_resolution"))?;
+    let supported = if mime.starts_with("image/") {
+        dialect.input_blocks().contains(&"image")
+    } else {
+        dialect.input_blocks().contains(&"file")
+    };
+    if !supported {
+        return Ok(json!({"text": degraded_file_text(block, dialect)?}));
+    }
+    let mut part = if let Some(data) = block.get("data").and_then(Value::as_str) {
+        serde_json::Map::from_iter([(
+            "inlineData".to_owned(),
+            json!({"data":data,"mimeType":mime}),
+        )])
+    } else {
+        serde_json::Map::from_iter([(
+            "fileData".to_owned(),
+            json!({"fileUri":required_text(block, "uri")?,"mimeType":mime}),
+        )])
+    };
+    if let Some(level) = resolution {
+        part.insert(
+            "mediaResolution".to_owned(),
+            json!({"level": google_media_resolution_enum(level)}),
+        );
+    }
+    Ok(Value::Object(part))
+}
+
+fn render_google_tool_result(block: &Value, dialect: DialectId) -> Result<Value, PrepareError> {
+    let id = required_text(block, "call_id")?;
+    let name = required_text(block, "name")?;
+    let mut media_parts = Vec::new();
+    for field in ["parts", "files"] {
+        if let Some(items) = block.get(field) {
+            let items = items
+                .as_array()
+                .ok_or_else(|| invalid(format!("tool_result {field} must be an array")))?;
+            for item in items {
+                match item.get("type").and_then(Value::as_str) {
+                    Some("file" | "image") => {
+                        media_parts.push(render_google_file_part(item, dialect)?);
+                    }
+                    Some("text") => {
+                        media_parts.push(json!({"text": required_text(item, "text")?}));
+                    }
+                    None if item.get("mime").is_some() => {
+                        media_parts.push(render_google_file_part(item, dialect)?);
+                    }
+                    None if item.get("inlineData").is_some() || item.get("fileData").is_some() => {
+                        media_parts.push(item.clone());
+                    }
+                    _ => return Err(invalid("unsupported tool_result media part")),
+                }
+            }
+        }
+    }
+    let result_value = block.get("result");
+    let has_explicit_media = !media_parts.is_empty();
+    let response = if !has_explicit_media
+        && let Some(items) = result_value.and_then(Value::as_array)
+        && items.iter().any(|item| {
+            matches!(
+                item.get("type").and_then(Value::as_str),
+                Some("file" | "image")
+            )
+        }) {
+        let mut remaining = Vec::new();
+        for item in items {
+            if matches!(
+                item.get("type").and_then(Value::as_str),
+                Some("file" | "image")
+            ) {
+                media_parts.push(render_google_file_part(item, dialect)?);
+            } else {
+                remaining.push(item.clone());
+            }
+        }
+        if remaining.is_empty() {
+            json!({})
+        } else {
+            google_function_response(Value::Array(remaining))
+        }
+    } else if let Some(result) = result_value {
+        google_function_response(result.clone())
+    } else if !media_parts.is_empty() {
+        json!({})
+    } else {
+        return Err(invalid("missing result"));
+    };
+    let mut function_response = serde_json::Map::from_iter([
+        ("id".to_owned(), Value::String(id)),
+        ("name".to_owned(), Value::String(name)),
+        ("response".to_owned(), response),
+    ]);
+    if !media_parts.is_empty() {
+        function_response.insert("parts".to_owned(), Value::Array(media_parts));
+    }
+    Ok(json!({"functionResponse": Value::Object(function_response)}))
+}
+
 fn render_google(items: &[Value], dialect: DialectId) -> Result<Vec<Value>, PrepareError> {
     let mut contents = Vec::new();
     for item in items {
@@ -1231,33 +1662,13 @@ fn render_google(items: &[Value], dialect: DialectId) -> Result<Vec<Value>, Prep
                         dialect.as_str()
                     )));
                 }
-                "file" => {
-                    let mime = required_text(block, "mime")?;
-                    let supported = if mime.starts_with("image/") {
-                        dialect.input_blocks().contains(&"image")
-                    } else {
-                        dialect.input_blocks().contains(&"file")
-                    };
-                    if !supported {
-                        parts.push(json!({"text": degraded_file_text(block, dialect)?}));
-                    } else if let Some(data) = block.get("data").and_then(Value::as_str) {
-                        parts.push(json!({"inlineData":{"data":data,"mimeType":mime}}));
-                    } else {
-                        parts.push(json!({"fileData":{
-                            "fileUri":required_text(block, "uri")?,"mimeType":mime
-                        }}));
-                    }
-                }
+                "file" => parts.push(render_google_file_part(block, dialect)?),
                 "tool_call" => parts.push(json!({"functionCall": {
                     "args": required_value(block, "arguments")?,
                     "id": required_text(block, "call_id")?,
                     "name": required_text(block, "name")?
                 }})),
-                "tool_result" => parts.push(json!({"functionResponse": {
-                    "id": required_text(block, "call_id")?,
-                    "name": required_text(block, "name")?,
-                    "response": google_function_response(required_value(block, "result")?)
-                }})),
+                "tool_result" => parts.push(render_google_tool_result(block, dialect)?),
                 other => return Err(invalid(format!("unsupported Google block {other}"))),
             }
         }
@@ -1295,6 +1706,118 @@ fn google_function_response(result: Value) -> Value {
     } else {
         json!({"result": result})
     }
+}
+
+fn render_interactions_file_part(block: &Value, dialect: DialectId) -> Result<Value, PrepareError> {
+    let mime = required_text(block, "mime")?;
+    let resolution = parse_media_resolution(block.get("media_resolution"))?;
+    let media_type = if mime.starts_with("image/") && dialect.input_blocks().contains(&"image") {
+        Some("image")
+    } else if mime == "application/pdf" && dialect.input_blocks().contains(&"file") {
+        Some("document")
+    } else {
+        None
+    };
+    let Some(kind) = media_type else {
+        return Ok(json!({"text": degraded_file_text(block, dialect)?, "type": "text"}));
+    };
+    let mut part = if let Some(data) = block.get("data").and_then(Value::as_str) {
+        serde_json::Map::from_iter([
+            ("data".to_owned(), Value::String(data.to_owned())),
+            ("mime_type".to_owned(), Value::String(mime)),
+            ("type".to_owned(), Value::String(kind.to_owned())),
+        ])
+    } else {
+        serde_json::Map::from_iter([
+            ("mime_type".to_owned(), Value::String(mime)),
+            ("type".to_owned(), Value::String(kind.to_owned())),
+            (
+                "uri".to_owned(),
+                Value::String(required_text(block, "uri")?),
+            ),
+        ])
+    };
+    if let Some(level) = resolution {
+        part.insert("resolution".to_owned(), json!(level));
+    }
+    Ok(Value::Object(part))
+}
+
+fn render_interactions_tool_result(
+    block: &Value,
+    dialect: DialectId,
+) -> Result<Value, PrepareError> {
+    let call_id = required_text(block, "call_id")?;
+    let name = required_text(block, "name")?;
+    let mut extra_items = Vec::new();
+    for field in ["parts", "files"] {
+        if let Some(items) = block.get(field) {
+            let items = items
+                .as_array()
+                .ok_or_else(|| invalid(format!("tool_result {field} must be an array")))?;
+            for item in items {
+                match item.get("type").and_then(Value::as_str) {
+                    Some("file" | "image") if item.get("mime").is_some() => {
+                        extra_items.push(render_interactions_file_part(item, dialect)?);
+                    }
+                    Some("image" | "document") if item.get("mime_type").is_some() => {
+                        extra_items.push(item.clone());
+                    }
+                    Some("text") => {
+                        extra_items
+                            .push(json!({"text": required_text(item, "text")?, "type": "text"}));
+                    }
+                    None if item.get("mime").is_some() => {
+                        extra_items.push(render_interactions_file_part(item, dialect)?);
+                    }
+                    _ => return Err(invalid("unsupported tool_result media part")),
+                }
+            }
+        }
+    }
+    let mut result_items = Vec::new();
+    if extra_items.is_empty()
+        && let Some(items) = block.get("result").and_then(Value::as_array)
+        && items.iter().any(|item| {
+            matches!(
+                item.get("type").and_then(Value::as_str),
+                Some("file" | "image")
+            )
+        })
+    {
+        for item in items {
+            match item.get("type").and_then(Value::as_str) {
+                Some("file" | "image") => {
+                    result_items.push(render_interactions_file_part(item, dialect)?);
+                }
+                Some("text") => {
+                    result_items
+                        .push(json!({"text": required_text(item, "text")?, "type": "text"}));
+                }
+                _ => result_items.push(json!({
+                    "text": canonical_argument_string(Some(item))?,
+                    "type": "text"
+                })),
+            }
+        }
+    } else {
+        if block.get("result").is_some() {
+            result_items.push(json!({
+                "text": tool_result_text(block)?,
+                "type": "text"
+            }));
+        }
+        result_items.extend(extra_items);
+    }
+    if result_items.is_empty() {
+        return Err(invalid("missing result"));
+    }
+    Ok(json!({
+        "call_id": call_id,
+        "name": name,
+        "result": result_items,
+        "type": "function_result"
+    }))
 }
 
 /// `continued` says whether this request carries a `previous_interaction_id`.
@@ -1340,35 +1863,10 @@ fn render_interactions(
                         dialect.as_str()
                     )));
                 }
-                "file" => {
-                    let mime = required_text(block, "mime")?;
-                    let media_type = if mime.starts_with("image/")
-                        && dialect.input_blocks().contains(&"image")
-                    {
-                        Some("image")
-                    } else if mime == "application/pdf" && dialect.input_blocks().contains(&"file")
-                    {
-                        Some("document")
-                    } else {
-                        None
-                    };
-                    if let Some(kind) = media_type {
-                        let part = if let Some(data) = block.get("data").and_then(Value::as_str) {
-                            json!({"data": data, "mime_type": mime, "type": kind})
-                        } else {
-                            json!({"mime_type": mime, "type": kind, "uri": required_text(block, "uri")?})
-                        };
-                        steps.push(json!({
-                            "content": [part],
-                            "type": "user_input"
-                        }));
-                    } else {
-                        steps.push(json!({
-                            "content": [{"text": degraded_file_text(block, dialect)?, "type": "text"}],
-                            "type": "user_input"
-                        }));
-                    }
-                }
+                "file" => steps.push(json!({
+                    "content": [render_interactions_file_part(block, dialect)?],
+                    "type": "user_input"
+                })),
                 "tool_call" => steps.push(json!({
                     "arguments": required_value(block, "arguments")?,
                     "id": required_text(block, "call_id")?,
@@ -1377,15 +1875,7 @@ fn render_interactions(
                 })),
                 // The result is a content list, keyed by `call_id`, never the
                 // bare JSON the tool produced.
-                "tool_result" => steps.push(json!({
-                    "call_id": required_text(block, "call_id")?,
-                    "name": required_text(block, "name")?,
-                    "result": [{
-                        "text": tool_result_text(block)?,
-                        "type": "text"
-                    }],
-                    "type": "function_result"
-                })),
+                "tool_result" => steps.push(render_interactions_tool_result(block, dialect)?),
                 other => return Err(invalid(format!("unsupported Interactions block {other}"))),
             }
         }
