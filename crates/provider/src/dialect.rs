@@ -225,7 +225,7 @@ pub struct SupportedDialect {
 const MODEL_CAPABILITY_CATALOG: &[u8] =
     include_bytes!("../../../fixtures/provider-dialects/model-capabilities.canonical.json");
 const MODEL_CAPABILITY_CATALOG_SHA256: &str =
-    "a1d485dd0d9c51f02b38a535f3f4634479b90a140a84280b11e7fcbdc2e3ded7";
+    "acf670e2dc6b85d78959ad963ed843a992242623f7dd74e60d32b1ff78d5c1c0";
 
 #[derive(Clone, Debug, Eq, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]

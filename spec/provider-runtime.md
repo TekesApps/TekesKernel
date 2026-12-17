@@ -277,7 +277,7 @@ native items verbatim ahead of the durable results instead of a normalized
 the `reasoning` item back with its `function_call`). Without eager calls the
 partial is dropped: nothing of the lost response is replayed.
 `context_overflow` is recognized only from an adapter's structured error code
-(or Google's HTTP 400 `INVALID_ARGUMENT` context-overflow error messages:
+(or Google's HTTP 400 `INVALID_ARGUMENT` / Interactions `invalid_request` context-overflow error messages:
 `"exceeds the maximum number of tokens allowed"`, `"input token count"`,
 `"exceeds the maximum context"`, `"token count exceeds"`),
 never arbitrary message-text guessing; it closes the attempt with a recoverable
