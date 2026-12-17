@@ -610,7 +610,10 @@ fn is_context_overflow(value: &Value) -> bool {
         || error
             .get("code")
             .and_then(Value::as_str)
-            .is_some_and(|code| code.eq_ignore_ascii_case("invalid_argument"))
+            .is_some_and(|code| {
+                code.eq_ignore_ascii_case("invalid_argument")
+                    || code.eq_ignore_ascii_case("invalid_request")
+            })
         || (error.get("code").and_then(Value::as_u64) == Some(400)
             && error.get("status").is_none());
     is_google_invalid_arg
@@ -654,11 +657,23 @@ fn interactions_status_outcome(
                 .or_else(|| container.get("reason"))
                 .and_then(Value::as_str)
                 .map(str::to_owned);
-            let finish = reason
-                .as_deref()
-                .and_then(|value| finish_from_reason(Some(value), has_calls).ok())
-                .unwrap_or(FinishReason::ProviderError);
-            Ok((finish, reason, None))
+            if let Some(reason) = reason {
+                let finish = finish_from_reason(Some(&reason), has_calls)
+                    .unwrap_or(FinishReason::ProviderError);
+                Ok((finish, Some(reason), None))
+            } else if container
+                .get("continuation_token")
+                .and_then(Value::as_str)
+                .is_some_and(|token| !token.is_empty())
+            {
+                Ok((
+                    FinishReason::Length,
+                    Some("max_output_tokens".to_owned()),
+                    None,
+                ))
+            } else {
+                Ok((FinishReason::ProviderError, None, None))
+            }
         }
         Some("in_progress") => Ok((FinishReason::Paused, None, None)),
         other => Ok((finish_from_reason(other, has_calls)?, None, None)),

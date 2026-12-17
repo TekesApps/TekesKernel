@@ -264,6 +264,14 @@ fn prepare_inner(
                 .ok_or_else(|| invalid("title_max_output_tokens must be a positive integer"))
         })
         .transpose()?;
+    let google_media_resolution = if matches!(
+        dialect,
+        DialectId::GoogleGenerationV1 | DialectId::GoogleInteractionsV1
+    ) {
+        extract_google_media_resolution(&mut controls)?
+    } else {
+        None
+    };
     let google_builtin_tools = if matches!(
         dialect,
         DialectId::GoogleGenerationV1 | DialectId::GoogleInteractionsV1
@@ -277,6 +285,7 @@ fn prepare_inner(
         &mut controls,
         reasoning_effort,
         reasoning_disabled,
+        google_media_resolution,
     )?;
     let budget_tokens = controls
         .get("thinking")
@@ -321,7 +330,7 @@ fn prepare_inner(
         }
         AdapterId::GoogleInteractions => (
             "/interactions".to_owned(),
-            json!({"input": render_interactions(&items, dialect, input.continuation_id.is_some())?, "model": model, "store": true, "stream": input.stream, "system_instruction": system, "tools": render_tools(dialect, &tools)?}),
+            json!({"input": render_interactions(&items, dialect, input.continuation_id.is_some(), google_media_resolution)?, "model": model, "store": true, "stream": input.stream, "system_instruction": system, "tools": render_tools(dialect, &tools)?}),
         ),
         AdapterId::ChatCompletion => (
             "/chat/completions".to_owned(),
@@ -439,9 +448,20 @@ fn prepare_inner(
                 }});
             }
             AdapterId::GoogleGeneration => {
-                body["toolConfig"] = json!({"functionCallingConfig":{"mode":match choice {
-                    ToolChoice::Auto => "AUTO", ToolChoice::Required => "ANY", ToolChoice::None => "NONE",
-                }}});
+                let mode = match choice {
+                    ToolChoice::Auto => "AUTO",
+                    ToolChoice::Required => "ANY",
+                    ToolChoice::None => "NONE",
+                };
+                let tool_config = body
+                    .as_object_mut()
+                    .expect("Generation body is an object")
+                    .entry("toolConfig".to_owned())
+                    .or_insert_with(|| json!({}));
+                tool_config
+                    .as_object_mut()
+                    .ok_or_else(|| invalid("toolConfig must be an object"))?
+                    .insert("functionCallingConfig".to_owned(), json!({"mode": mode}));
             }
             AdapterId::GoogleInteractions => {
                 let mode = match choice {
@@ -694,6 +714,12 @@ fn anthropic_budget_for_effort(effort: &str) -> Result<u64, PrepareError> {
     }
 }
 
+fn extract_google_media_resolution(
+    controls: &mut serde_json::Map<String, Value>,
+) -> Result<Option<&'static str>, PrepareError> {
+    parse_media_resolution(controls.remove("media_resolution").as_ref())
+}
+
 fn extract_google_builtin_tools(
     controls: &mut serde_json::Map<String, Value>,
 ) -> Result<Vec<&'static str>, PrepareError> {
@@ -716,13 +742,19 @@ fn append_google_builtin_tools(
     body: &mut Value,
     tools: &[&'static str],
 ) -> Result<(), PrepareError> {
-    let array = body
+    let body_obj = body
         .as_object_mut()
-        .ok_or_else(|| invalid("provider request body must be an object"))?
+        .ok_or_else(|| invalid("provider request body must be an object"))?;
+    let array = body_obj
         .entry("tools".to_owned())
         .or_insert_with(|| Value::Array(Vec::new()))
         .as_array_mut()
         .ok_or_else(|| invalid("tools must be an array"))?;
+    let has_function_declarations = dialect == DialectId::GoogleGenerationV1
+        && !tools.is_empty()
+        && array
+            .iter()
+            .any(|entry| entry.get("functionDeclarations").is_some());
     for tool in tools {
         let entry = match (dialect, *tool) {
             (DialectId::GoogleGenerationV1, "google_search") => json!({"googleSearch":{}}),
@@ -732,6 +764,17 @@ fn append_google_builtin_tools(
             _ => continue,
         };
         array.push(entry);
+    }
+    if has_function_declarations {
+        let tool_config = body_obj
+            .entry("toolConfig".to_owned())
+            .or_insert_with(|| json!({}))
+            .as_object_mut()
+            .ok_or_else(|| invalid("toolConfig must be an object"))?;
+        tool_config.insert(
+            "includeServerSideToolInvocations".to_owned(),
+            Value::Bool(true),
+        );
     }
     Ok(())
 }
@@ -765,16 +808,9 @@ fn apply_dialect_controls(
     controls: &mut serde_json::Map<String, Value>,
     reasoning_effort: Option<Value>,
     reasoning_disabled: bool,
+    google_media_resolution: Option<&'static str>,
 ) -> Result<(), PrepareError> {
     let dialect = profile.dialect;
-    let google_media_resolution = if matches!(
-        dialect,
-        DialectId::GoogleGenerationV1 | DialectId::GoogleInteractionsV1
-    ) {
-        parse_media_resolution(controls.remove("media_resolution").as_ref())?
-    } else {
-        None
-    };
     let google_json_schema = if matches!(
         dialect,
         DialectId::GoogleGenerationV1 | DialectId::GoogleInteractionsV1
@@ -971,14 +1007,6 @@ fn apply_dialect_controls(
             config.insert("responseJsonSchema".to_owned(), schema);
         }
     } else if dialect == DialectId::GoogleInteractionsV1 {
-        if let Some(level) = google_media_resolution {
-            let config = controls
-                .entry("generation_config".to_owned())
-                .or_insert_with(|| json!({}))
-                .as_object_mut()
-                .ok_or_else(|| invalid("generation_config must be an object"))?;
-            config.insert("media_resolution".to_owned(), json!(level));
-        }
         if let Some(schema) = google_json_schema {
             controls.insert(
                 "response_format".to_owned(),
@@ -1708,9 +1736,14 @@ fn google_function_response(result: Value) -> Value {
     }
 }
 
-fn render_interactions_file_part(block: &Value, dialect: DialectId) -> Result<Value, PrepareError> {
+fn render_interactions_file_part(
+    block: &Value,
+    dialect: DialectId,
+    default_media_resolution: Option<&'static str>,
+) -> Result<Value, PrepareError> {
     let mime = required_text(block, "mime")?;
-    let resolution = parse_media_resolution(block.get("media_resolution"))?;
+    let resolution =
+        parse_media_resolution(block.get("media_resolution"))?.or(default_media_resolution);
     let media_type = if mime.starts_with("image/") && dialect.input_blocks().contains(&"image") {
         Some("image")
     } else if mime == "application/pdf" && dialect.input_blocks().contains(&"file") {
@@ -1746,6 +1779,7 @@ fn render_interactions_file_part(block: &Value, dialect: DialectId) -> Result<Va
 fn render_interactions_tool_result(
     block: &Value,
     dialect: DialectId,
+    default_media_resolution: Option<&'static str>,
 ) -> Result<Value, PrepareError> {
     let call_id = required_text(block, "call_id")?;
     let name = required_text(block, "name")?;
@@ -1758,17 +1792,32 @@ fn render_interactions_tool_result(
             for item in items {
                 match item.get("type").and_then(Value::as_str) {
                     Some("file" | "image") if item.get("mime").is_some() => {
-                        extra_items.push(render_interactions_file_part(item, dialect)?);
+                        extra_items.push(render_interactions_file_part(
+                            item,
+                            dialect,
+                            default_media_resolution,
+                        )?);
                     }
                     Some("image" | "document") if item.get("mime_type").is_some() => {
-                        extra_items.push(item.clone());
+                        let mut cloned = item.clone();
+                        if cloned.get("resolution").is_none()
+                            && let Some(level) = default_media_resolution
+                            && let Some(obj) = cloned.as_object_mut()
+                        {
+                            obj.insert("resolution".to_owned(), json!(level));
+                        }
+                        extra_items.push(cloned);
                     }
                     Some("text") => {
                         extra_items
                             .push(json!({"text": required_text(item, "text")?, "type": "text"}));
                     }
                     None if item.get("mime").is_some() => {
-                        extra_items.push(render_interactions_file_part(item, dialect)?);
+                        extra_items.push(render_interactions_file_part(
+                            item,
+                            dialect,
+                            default_media_resolution,
+                        )?);
                     }
                     _ => return Err(invalid("unsupported tool_result media part")),
                 }
@@ -1788,7 +1837,11 @@ fn render_interactions_tool_result(
         for item in items {
             match item.get("type").and_then(Value::as_str) {
                 Some("file" | "image") => {
-                    result_items.push(render_interactions_file_part(item, dialect)?);
+                    result_items.push(render_interactions_file_part(
+                        item,
+                        dialect,
+                        default_media_resolution,
+                    )?);
                 }
                 Some("text") => {
                     result_items
@@ -1833,6 +1886,7 @@ fn render_interactions(
     items: &[Value],
     dialect: DialectId,
     continued: bool,
+    default_media_resolution: Option<&'static str>,
 ) -> Result<Vec<Value>, PrepareError> {
     let mut steps = Vec::new();
     for item in items {
@@ -1864,7 +1918,7 @@ fn render_interactions(
                     )));
                 }
                 "file" => steps.push(json!({
-                    "content": [render_interactions_file_part(block, dialect)?],
+                    "content": [render_interactions_file_part(block, dialect, default_media_resolution)?],
                     "type": "user_input"
                 })),
                 "tool_call" => steps.push(json!({
@@ -1875,7 +1929,11 @@ fn render_interactions(
                 })),
                 // The result is a content list, keyed by `call_id`, never the
                 // bare JSON the tool produced.
-                "tool_result" => steps.push(render_interactions_tool_result(block, dialect)?),
+                "tool_result" => steps.push(render_interactions_tool_result(
+                    block,
+                    dialect,
+                    default_media_resolution,
+                )?),
                 other => return Err(invalid(format!("unsupported Interactions block {other}"))),
             }
         }
@@ -2599,6 +2657,7 @@ mod file_degradation_tests {
             &user(file("text/csv", "t.csv", b"a,b")),
             DialectId::GoogleInteractionsV1,
             true,
+            None,
         )
         .unwrap();
         assert_eq!(

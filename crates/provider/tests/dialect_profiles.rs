@@ -2539,6 +2539,11 @@ fn google_catalog_parity_and_unlisted_sku_fallback_183() {
                 "{dialect}:{parity_sku} should advertise reasoning"
             );
         }
+        if dialect == "google_interactions_v1" {
+            let (_, _, lite25) = google_provider(dialect, "gemini-2.5-flash-lite");
+            assert_eq!(lite25.reasoning_efforts(), ["high"]);
+            assert_eq!(lite25.default_reasoning_effort(), Some("high"));
+        }
 
         // Unlisted gemini-4*/3* safely inherit GoogleLevel (no minimal, no GoogleBudget).
         for unlisted in ["gemini-4-future", "gemini-3.9-pro"] {
@@ -2809,21 +2814,95 @@ fn google_protocol_and_recovery_fixes_184() {
         Some("max_output_tokens")
     );
 
-    // 4. Google HTTP 400 INVALID_ARGUMENT context overflow -> FinishReason::ContextOverflow via HttpRuntime.
-    for msg in [
-        "The input token count (1200000) exceeds the maximum number of tokens allowed (1048576).",
-        "Input token count exceeds limit.",
-        "Request exceeds the maximum context window.",
-        "Total token count exceeds the limit for this model.",
+    let incomplete_tok_raw = serde_json_canonicalizer::to_vec(&json!({
+        "id": "int_inc_tok",
+        "object": "interaction",
+        "status": "incomplete",
+        "continuation_token": "tok_1",
+        "steps": []
+    }))
+    .unwrap();
+    let incomplete_tok_term =
+        normalize_dialect_response(DialectId::GoogleInteractionsV1, &incomplete_tok_raw).unwrap();
+    assert_eq!(incomplete_tok_term.finish_reason, FinishReason::Length);
+    assert_eq!(
+        incomplete_tok_term.incomplete_reason.as_deref(),
+        Some("max_output_tokens")
+    );
+
+    let incomplete_bare_raw = serde_json_canonicalizer::to_vec(&json!({
+        "id": "int_inc_bare",
+        "object": "interaction",
+        "status": "incomplete",
+        "steps": []
+    }))
+    .unwrap();
+    let incomplete_bare_term =
+        normalize_dialect_response(DialectId::GoogleInteractionsV1, &incomplete_bare_raw).unwrap();
+    assert_eq!(
+        incomplete_bare_term.finish_reason,
+        FinishReason::ProviderError
+    );
+    assert_eq!(incomplete_bare_term.incomplete_reason, None);
+
+    // 4. Google HTTP 400 INVALID_ARGUMENT / Interactions invalid_request context overflow -> FinishReason::ContextOverflow via HttpRuntime.
+    for (dialect, sku, body_json) in [
+        (
+            "google_generation_v1",
+            "gemini-4-neon",
+            json!({
+                "error": {
+                    "code": 400,
+                    "message": "The input token count (1200000) exceeds the maximum number of tokens allowed (1048576).",
+                    "status": "INVALID_ARGUMENT"
+                }
+            }),
+        ),
+        (
+            "google_generation_v1",
+            "gemini-4-neon",
+            json!({
+                "error": {
+                    "code": 400,
+                    "message": "Input token count exceeds limit.",
+                    "status": "INVALID_ARGUMENT"
+                }
+            }),
+        ),
+        (
+            "google_generation_v1",
+            "gemini-4-neon",
+            json!({
+                "error": {
+                    "code": 400,
+                    "message": "Request exceeds the maximum context window.",
+                    "status": "INVALID_ARGUMENT"
+                }
+            }),
+        ),
+        (
+            "google_generation_v1",
+            "gemini-4-neon",
+            json!({
+                "error": {
+                    "code": 400,
+                    "message": "Total token count exceeds the limit for this model.",
+                    "status": "INVALID_ARGUMENT"
+                }
+            }),
+        ),
+        (
+            "google_interactions_v1",
+            "gemini-4-hydrogen",
+            json!({
+                "error": {
+                    "code": "invalid_request",
+                    "message": "The input token count (1200000) exceeds the maximum number of tokens allowed (1048576)."
+                }
+            }),
+        ),
     ] {
-        let body = serde_json_canonicalizer::to_vec(&json!({
-            "error": {
-                "code": 400,
-                "message": msg,
-                "status": "INVALID_ARGUMENT"
-            }
-        }))
-        .unwrap();
+        let body = serde_json_canonicalizer::to_vec(&body_json).unwrap();
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let addr = listener.local_addr().unwrap();
         let handle = std::thread::spawn(move || {
@@ -2837,7 +2916,7 @@ fn google_protocol_and_recovery_fixes_184() {
             stream.write_all(resp.as_bytes()).unwrap();
             stream.write_all(&body).unwrap();
         });
-        let (provider, _, resolved) = google_provider("google_generation_v1", "gemini-4-neon");
+        let (provider, _, resolved) = google_provider(dialect, sku);
         let epoch = epoch_profile(&resolved, "sys", None).unwrap();
         let prepared = prepare(&PrepareInput {
             attempt_id: "overflow-400".to_owned(),
@@ -2853,7 +2932,7 @@ fn google_protocol_and_recovery_fixes_184() {
         let completion = HttpRuntime::new()
             .unwrap()
             .send_dialect_with_frames_and_wall_transport(
-                DialectId::GoogleGenerationV1,
+                resolved.dialect,
                 &prepared,
                 Some(&format!("http://{addr}")),
                 "test-key",
@@ -2868,7 +2947,7 @@ fn google_protocol_and_recovery_fixes_184() {
                 assert_eq!(
                     terminal.finish_reason,
                     FinishReason::ContextOverflow,
-                    "{msg}"
+                    "{body_json}"
                 );
                 assert_eq!(terminal.http_status, Some(400));
             }
@@ -2914,7 +2993,10 @@ fn google_protocol_and_recovery_fixes_184() {
 
 #[test]
 fn google_latest_features_multimodal_media_resolution_title_polling_and_tools_185() {
-    use provider::{FinishReason, HttpRuntime, ProviderCompletion, prepare_interaction_poll};
+    use provider::{
+        FinishReason, HttpRuntime, ProviderCompletion, ToolChoice, prepare_interaction_poll,
+        prepare_with_tool_choice,
+    };
     use std::io::{Read, Write};
     use std::net::TcpListener;
     use std::sync::Arc;
@@ -2997,6 +3079,49 @@ fn google_latest_features_multimodal_media_resolution_title_polling_and_tools_18
     assert_eq!(
         g_body["tools"],
         json!([{"googleSearch": {}}, {"urlContext": {}}, {"codeExecution": {}}])
+    );
+    assert!(
+        g_body.get("toolConfig").is_none(),
+        "built-in tools alone omit toolConfig when no ToolChoice or functionDeclarations exist"
+    );
+    // Mixed functionDeclarations + google_search sets toolConfig.includeServerSideToolInvocations = true
+    // and preserves functionCallingConfig when ToolChoice is supplied.
+    let mixed_catalog = ijson(&json!([{
+        "name": "ping",
+        "description": "Ping",
+        "strict": true,
+        "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": false}
+    }]));
+    let mixed_epoch = ijson(&json!({
+        "controls": {"google_search": true, "reasoning_effort": "low"},
+        "serializer_revision": g_resolved.serializer_revision,
+        "system": "sys",
+        "target": g_resolved.target,
+    }));
+    let mixed_input = PrepareInput {
+        attempt_id: "g-185-mixed".to_owned(),
+        target: g_resolved.target.clone(),
+        endpoint: g_provider.endpoint.clone(),
+        epoch_profile: mixed_epoch,
+        continuation_id: None,
+        rendered_items: vec![text("user", "hi")],
+        tool_catalog: mixed_catalog,
+        stream: false,
+    };
+    let mixed_no_choice = prepare(&mixed_input).unwrap();
+    let mixed_no_choice_body: Value = serde_json::from_slice(&mixed_no_choice.body).unwrap();
+    assert_eq!(
+        mixed_no_choice_body["toolConfig"],
+        json!({"includeServerSideToolInvocations": true})
+    );
+    let mixed_auto = prepare_with_tool_choice(&mixed_input, Some(ToolChoice::Auto)).unwrap();
+    let mixed_auto_body: Value = serde_json::from_slice(&mixed_auto.body).unwrap();
+    assert_eq!(
+        mixed_auto_body["toolConfig"],
+        json!({
+            "functionCallingConfig": {"mode": "AUTO"},
+            "includeServerSideToolInvocations": true
+        })
     );
     // functionResponse parts are sorted ahead of user parts; check both tool_result parts and user image part.
     let parts = g_body["contents"][0]["parts"].as_array().unwrap();
@@ -3094,7 +3219,8 @@ fn google_latest_features_multimodal_media_resolution_title_polling_and_tools_18
             ijson(&json!({
                 "role": "user",
                 "content": [
-                    {"type": "file", "mime": "application/pdf", "uri": "https://files.example.test/a.pdf", "media_resolution": "low"}
+                    {"type": "file", "mime": "application/pdf", "uri": "https://files.example.test/a.pdf", "media_resolution": "low"},
+                    {"type": "file", "mime": "image/png", "data": "AA=="}
                 ]
             })),
             ijson(&json!({
@@ -3105,7 +3231,8 @@ fn google_latest_features_multimodal_media_resolution_title_polling_and_tools_18
                     "name": "inspect",
                     "result": "checked",
                     "files": [
-                        {"type": "file", "mime": "image/png", "data": "CC==", "media_resolution": "medium"}
+                        {"type": "file", "mime": "image/png", "data": "CC==", "media_resolution": "medium"},
+                        {"type": "file", "mime": "image/png", "data": "DD=="}
                     ]
                 }]
             })),
@@ -3116,7 +3243,12 @@ fn google_latest_features_multimodal_media_resolution_title_polling_and_tools_18
     .unwrap();
     let i_body: Value = serde_json::from_slice(&i_req.body).unwrap();
     assert_eq!(i_body["background"], true);
-    assert_eq!(i_body["generation_config"]["media_resolution"], "high");
+    assert!(
+        i_body["generation_config"]
+            .get("media_resolution")
+            .is_none(),
+        "Interactions rejects generation_config.media_resolution; propagates to per-part resolution"
+    );
     assert_eq!(
         i_body["response_format"],
         json!({
@@ -3134,13 +3266,18 @@ fn google_latest_features_multimodal_media_resolution_title_polling_and_tools_18
         json!({"mime_type": "application/pdf", "resolution": "low", "type": "document", "uri": "https://files.example.test/a.pdf"})
     );
     assert_eq!(
-        i_body["input"][1],
+        i_body["input"][1]["content"][0],
+        json!({"data": "AA==", "mime_type": "image/png", "resolution": "high", "type": "image"})
+    );
+    assert_eq!(
+        i_body["input"][2],
         json!({
             "call_id": "c1",
             "name": "inspect",
             "result": [
                 {"text": "\"checked\"", "type": "text"},
-                {"data": "CC==", "mime_type": "image/png", "resolution": "medium", "type": "image"}
+                {"data": "CC==", "mime_type": "image/png", "resolution": "medium", "type": "image"},
+                {"data": "DD==", "mime_type": "image/png", "resolution": "high", "type": "image"}
             ],
             "type": "function_result"
         })

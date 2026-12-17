@@ -349,8 +349,11 @@ other parts, `tool_result` blocks may attach optional media `parts`/`files` as
 results, `file` blocks and request-level `media_resolution` (`low`/`medium`/`high`)
 map to per-part `mediaResolution.level` and `generationConfig.mediaResolution`
 (`MEDIA_RESOLUTION_LOW|MEDIUM|HIGH`), opt-in built-in tools (`google_search`,
-`url_context`, `code_execution`) map to `googleSearch`/`urlContext`/`codeExecution`,
-and opt-in `response_json_schema` maps to `generationConfig.responseMimeType` +
+`url_context`, `code_execution`) map to `googleSearch`/`urlContext`/`codeExecution`
+(and when combined with `functionDeclarations`, set
+`toolConfig.includeServerSideToolInvocations: true`, merged with
+`functionCallingConfig` when explicit `ToolChoice` is present), and opt-in
+`response_json_schema` maps to `generationConfig.responseMimeType` +
 `generationConfig.responseJsonSchema`. REST `fileData` uses camelCase (`fileUri`,
 `mimeType`), streamed completed `functionCall` parts yield recoverable
 `partial_fragments`, trailing metadata-only SSE chunks after `finishReason` are
@@ -375,8 +378,10 @@ top-level `type: "thought"` `summary` steps (and non-streaming normalization
 reads top-level `thought` `summary`/`content` steps),
 `generation_config.thinking_summaries: "auto"` whenever thinking is supported
 and `reasoning_disabled` is false (even if `reasoning_effort` is omitted),
-native `image` and PDF `document` user inputs (with optional per-part
-`resolution` and `generation_config.media_resolution`), multimodal
+native `image` and PDF `document` user inputs (with per-part
+`resolution` and request-level `media_resolution` propagating as the default
+per-part `resolution` on `image`/`document` user inputs and multimodal
+`function_result` items), multimodal
 `function_result.result` items (`image`/`document` alongside text), opt-in
 built-in tools (`google_search`, `url_context`, `code_execution`), opt-in
 `response_json_schema` (`response_format`), explicit
@@ -386,14 +391,16 @@ built-in tools (`google_search`, `url_context`, `code_execution`), opt-in
 accepts both `interaction.created`/`step.*`/`interaction.completed` and
 `interaction.start`/`content.start|delta|stop`/`interaction.complete`, emits
 completed step `partial_fragments`, and extracts `provider_error` /
-`incomplete_reason` on `failed` / `incomplete` interactions (`in_progress`
-normalizes as `paused`).
+`incomplete_reason` on `failed` / `incomplete` interactions (`status: "incomplete"`
+carrying `continuation_token` normalizes as `length` / `max_output_tokens`, and
+`in_progress` normalizes as `paused`).
 
 Cataloged Google models include `gemini-4-neon` and `gemini-4-hydrogen` (both
 `default: "high"`, `max_output_tokens: 65536` for Long Decode and 1M unified
 context), `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.6-flash`,
 `gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemini-2.5-pro`, and
-`gemini-2.5-flash-lite`, with `gemini-4-argon` and `gemini-2.5-flash` retained
+`gemini-2.5-flash-lite` (`google_interactions_v1:gemini-2.5-flash-lite`
+advertises `["high"]`, default `"high"`), with `gemini-4-argon` and `gemini-2.5-flash` retained
 as deprecated catalog rows for backward compatibility across both
 `google_generation_v1` and `google_interactions_v1`. Unlisted `gemini-4*` /
 `gemini-3*` SKUs on Google dialects safely inherit level-based thinking

@@ -242,7 +242,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `send_async` | `value.split(';').next` | [407](../../src/http.rs#L407) | receiver-type-required |
 | `send_async` | `value.split` | [407](../../src/http.rs#L407) | receiver-type-required |
 | `send_async` | `is_sse.then` | [408](../../src/http.rs#L408) | receiver-type-required |
-| `send_async` | `ProviderStreamDecoder::new` | [410](../../src/http.rs#L410) | [provider::normalize::ProviderStreamDecoder::new](../../src/normalize.rs#L736) |
+| `send_async` | `ProviderStreamDecoder::new` | [410](../../src/http.rs#L410) | [provider::normalize::ProviderStreamDecoder::new](../../src/normalize.rs#L751) |
 | `send_async` | `Instant::now` | [415](../../src/http.rs#L415), [506](../../src/http.rs#L506) | external-constructor-callback-or-unresolved |
 | `send_async` | `RESPONSE_IDLE.saturating_sub` | [423](../../src/http.rs#L423) | receiver-type-required |
 | `send_async` | `since_frame.elapsed` | [423](../../src/http.rs#L423) | receiver-type-required |
