@@ -6,6 +6,16 @@ workspace version in `Cargo.toml`.
 
 ## Unreleased
 
+## 0.9.26 - 2026-12-17
+
+### Changed
+
+- Gemini 4 / 3.x model capabilities, Interactions protocol recovery, and latest features (#183, #184, #185, #186):
+  - Catalog `gemini-4-neon`, `gemini-4-hydrogen` (`default: "high"`, `max_output_tokens: 65536`), `gemini-3.5-flash-lite`, and `google_interactions_v1` parity (`gemini-2.5-pro`, `gemini-2.5-flash-lite` scoped to `["high"]`, `gemini-3.1-pro-preview`, `gemini-3.6-flash`), with safe `GoogleLevel` fallback for unlisted `gemini-3*`/`4*` SKUs and `GoogleBudget` for unlisted `gemini-2.5*`.
+  - Normalize Interactions top-level `thought` steps, align `sealed_from_normalized()`, add `completed_fragments()` recovery, accept `interaction.start`/`content.*`/`interaction.complete` SSE aliases, normalize `status: "incomplete"` with `continuation_token` as `FinishReason::Length`, recognize Google HTTP 400 `INVALID_ARGUMENT` / Interactions `invalid_request` context-overflow errors as `FinishReason::ContextOverflow`, and emit `includeThoughts: true` / `thinking_summaries: "auto"` when `reasoning_effort` is omitted.
+  - Add multimodal `tool_result` parts (`functionResponse.parts` / `function_result.result`), `media_resolution` controls (per-part `resolution` propagation on `google_interactions_v1` and `generationConfig.mediaResolution` + per-part `mediaResolution.level` on `google_generation_v1`), automatic thread title support on eligible Google models, `background: true` polling (`prepare_interaction_poll` / `HttpRuntime::poll_interaction`), opt-in built-in tools (`google_search`, `url_context`, `code_execution`, automatically setting `toolConfig.includeServerSideToolInvocations` alongside `functionDeclarations`), `response_json_schema`, and empty `systemInstruction` omission.
+- Workspace service batching/pruning/`--serve` (#180), endpoint incremental projection cache and first-line journal retirement (#181), and schema/supervisor/`thread.list` contract improvements (#182).
+
 ## 0.9.25 - 2026-12-13
 
 ### Fixed
