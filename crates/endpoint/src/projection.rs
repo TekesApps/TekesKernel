@@ -641,22 +641,33 @@ impl Projector {
             EventKind::Error => {
                 let turn = turn(event)?;
                 let classification = text(&value, "classification")?;
+                let code = value.get("code").and_then(Value::as_str);
                 let detail = value.get("detail").and_then(Value::as_str);
+                let recoverable = value
+                    .get("recoverable")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(false);
+                let payload = if is_provider_http_401_error(classification, code, detail) {
+                    json!({
+                        "turn": turn,
+                        "message": PROVIDER_AUTH_FAILED_MESSAGE,
+                        "classification": classification,
+                        "code": PROVIDER_AUTH_FAILED_CODE,
+                        "httpStatus": 401,
+                        "recoverable": recoverable
+                    })
+                } else {
+                    json!({
+                        "turn": turn,
+                        "message": response_error_message(classification, detail),
+                        "classification": classification,
+                        "recoverable": recoverable
+                    })
+                };
                 output.push((
                     vec![event.seq()],
                     "response-error".to_owned(),
-                    session_event(
-                        "response/error",
-                        time,
-                        json!({
-                            "turn": turn,
-                            "message": response_error_message(classification, detail),
-                            "classification": classification,
-                            "recoverable": value.get("recoverable").and_then(Value::as_bool)
-                                .unwrap_or(false)
-                        }),
-                        true,
-                    )?,
+                    session_event("response/error", time, payload, true)?,
                 ));
             }
             EventKind::Settle => {
@@ -1100,6 +1111,27 @@ fn tool_error(code: &str, name: &str) -> Value {
 
 fn text_content(value: &str) -> Value {
     json!([{"type": "text", "text": value}])
+}
+
+const PROVIDER_AUTH_FAILED_CODE: &str = "provider_auth_failed";
+const PROVIDER_AUTH_FAILED_MESSAGE: &str =
+    "Provider authentication failed (401). Check this provider's API key or credentials and retry.";
+
+fn is_provider_http_401_error(
+    classification: &str,
+    code: Option<&str>,
+    detail: Option<&str>,
+) -> bool {
+    if classification != "provider_terminal" {
+        return false;
+    }
+    if code == Some(PROVIDER_AUTH_FAILED_CODE) {
+        return true;
+    }
+    if code.is_some() {
+        return false;
+    }
+    matches!(detail, Some("http_401")) || detail.is_some_and(|d| d.starts_with("http_401: "))
 }
 
 fn response_error_message(classification: &str, detail: Option<&str>) -> &'static str {
@@ -2069,5 +2101,276 @@ mod tests {
         );
         assert_eq!(inc.telemetry_counts(), full.telemetry_counts());
         assert_eq!(inc.telemetry_counts(), (events.len() as u64, 2));
+    }
+
+    #[test]
+    fn provider_http_401_projects_structured_safe_message_and_legacy_forms() {
+        let folder = tempfile::tempdir().expect("folder");
+        let journal = EndpointJournal::open(folder.path()).expect("journal");
+        let mut projector = Projector::default();
+
+        // 1. New structured event (code = "provider_auth_failed", clean detail = "http_401")
+        let structured = Event::decode(
+            br#"{"classification":"provider_terminal","code":"provider_auth_failed","detail":"http_401","kind":"error","recoverable":false,"seq":5,"ts":"2026-12-25T00:00:00.000Z","turn":1,"v":1}"#,
+        )
+        .expect("structured 401");
+        // 2. Legacy v0.9.26 exact detail = "http_401" (no code)
+        let legacy_bare = Event::decode(
+            br#"{"classification":"provider_terminal","detail":"http_401","kind":"error","recoverable":false,"seq":6,"ts":"2026-12-25T00:00:00.000Z","turn":1,"v":1}"#,
+        )
+        .expect("legacy bare 401");
+        // 3. Legacy v0.9.26 detail = "http_401: <provider body>" (no code) — body must NOT leak
+        let legacy_with_body = Event::decode(
+            br#"{"classification":"provider_terminal","detail":"http_401: {\"error\":{\"message\":\"TrialAuthorizationRejected\",\"url\":\"https://secret.example/v1\",\"auth\":\"Bearer sk-secret\"}}","kind":"error","recoverable":false,"seq":7,"ts":"2026-12-25T00:00:00.000Z","turn":1,"v":1}"#,
+        )
+        .expect("legacy 401 with body");
+
+        for event in [structured, legacy_bare, legacy_with_body] {
+            let projected = projector.project(&event, &journal).expect("project 401");
+            assert_eq!(projected.len(), 1);
+            let wire = &projected[0].2;
+            assert_eq!(wire.event_type, "response/error");
+            let data = serde_json::to_value(&wire.data).expect("wire data");
+            assert_eq!(
+                data,
+                json!({
+                    "turn": 1,
+                    "message": PROVIDER_AUTH_FAILED_MESSAGE,
+                    "classification": "provider_terminal",
+                    "code": PROVIDER_AUTH_FAILED_CODE,
+                    "httpStatus": 401,
+                    "recoverable": false,
+                })
+            );
+            let serialized = serde_json::to_string(&data).expect("serialize data");
+            for forbidden in [
+                "TrialAuthorizationRejected",
+                "sk-secret",
+                "Bearer",
+                "secret.example",
+            ] {
+                assert!(
+                    !serialized.contains(forbidden),
+                    "projected 401 leaked {forbidden:?}: {serialized}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn non_401_and_forged_details_never_generalize_to_provider_http_401() {
+        let folder = tempfile::tempdir().expect("folder");
+        let journal = EndpointJournal::open(folder.path()).expect("journal");
+        let mut projector = Projector::default();
+
+        let cases = [
+            (
+                "provider_terminal",
+                None,
+                Some("http_403"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("http_403: forbidden"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("http_4010"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("http_4010: fake"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("http_401_extra"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("http_401:no_space"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("http_400: message=http_401: forged"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("malformed_response: http_401"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("incomplete_reason=http_401"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("message=http_401"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "provider_terminal",
+                Some("other_code"),
+                Some("http_401"),
+                "The provider ended the response with an error.",
+            ),
+            (
+                "rate_limit",
+                None,
+                Some("http_429: rate limit"),
+                "The provider request failed.",
+            ),
+            (
+                "rate_limit",
+                None,
+                Some("http_401"),
+                "The provider request failed.",
+            ),
+            (
+                "transport",
+                None,
+                Some("http_500: internal"),
+                "The provider request failed.",
+            ),
+            (
+                "transport",
+                None,
+                Some("http_502: bad gateway"),
+                "The provider request failed.",
+            ),
+            (
+                "transport",
+                None,
+                Some("http_401"),
+                "The provider request failed.",
+            ),
+            (
+                "transport",
+                None,
+                Some("user_stop"),
+                "The response was stopped by the user.",
+            ),
+            (
+                "transport",
+                None,
+                Some("supervisor_lost"),
+                "The local runtime connection was lost before the provider response finished; the provider request outcome is unknown.",
+            ),
+            (
+                "provider_terminal",
+                None,
+                Some("network_disabled"),
+                "Network access is disabled for this workspace.",
+            ),
+        ];
+
+        for (classification, code, detail, expected) in cases {
+            let mut raw = json!({
+                "v": 1, "seq": 5, "kind": "error", "ts": "2026-12-25T00:00:00.000Z",
+                "turn": 1, "classification": classification, "recoverable": false
+            });
+            if let Some(code) = code {
+                raw["code"] = json!(code);
+            }
+            if let Some(detail) = detail {
+                raw["detail"] = json!(detail);
+            }
+            let event = Event::decode(&serde_json::to_vec(&raw).expect("raw")).expect("event");
+            let projected = projector.project(&event, &journal).expect("project");
+            let data = serde_json::to_value(&projected[0].2.data).expect("wire data");
+            assert_eq!(
+                data,
+                json!({
+                    "turn": 1,
+                    "message": expected,
+                    "classification": classification,
+                    "recoverable": false,
+                }),
+                "unexpected projection for ({classification:?}, {code:?}, {detail:?})"
+            );
+            assert!(data.get("code").is_none());
+            assert!(data.get("httpStatus").is_none());
+            assert_ne!(data["message"], PROVIDER_AUTH_FAILED_MESSAGE);
+        }
+    }
+
+    #[test]
+    fn provider_http_401_retires_prior_v7_projection_cache_after_upgrade() {
+        use std::fs;
+
+        let folder = tempfile::tempdir().expect("folder");
+        let journal = EndpointJournal::open(folder.path()).expect("journal");
+        let event = Event::decode(
+            br#"{"classification":"provider_terminal","detail":"http_401: TrialAuthorizationRejected","kind":"error","recoverable":false,"seq":5,"ts":"2026-12-25T00:00:00.000Z","turn":1,"v":1}"#,
+        )
+        .expect("legacy 401 event");
+        let original_semantic = event.raw().canonical_bytes().expect("semantic bytes");
+        let mut projector = Projector::default();
+        let projected = projector.project(&event, &journal).expect("project");
+        let mut stale = projected[0].2.clone();
+        stale.data = schema::IJsonValue::parse(
+            &serde_json::to_vec(&json!({
+                "turn": 1,
+                "classification": "provider_terminal",
+                "recoverable": false,
+                "message": "The provider ended the response with an error."
+            }))
+            .expect("stale data JSON"),
+        )
+        .expect("stale I-JSON");
+        let stale_record = crate::JournalRecord {
+            v: 7,
+            event: stale,
+            kernel_seqs: vec![5],
+            slot: "response-error".to_owned(),
+        };
+        drop(journal);
+
+        let mut line = serde_json_canonicalizer::to_vec(&stale_record).expect("canonical");
+        line.push(b'\n');
+        fs::write(folder.path().join(crate::journal::JOURNAL_FILE), line).expect("seed v7 journal");
+        fs::write(folder.path().join("main.jsonl"), &original_semantic).expect("seed ledger");
+
+        let upgraded = EndpointJournal::open(folder.path()).expect("retire v7 journal");
+        let mut upgraded_projector = Projector::default();
+        upgraded_projector
+            .reconcile(&[event], &upgraded)
+            .expect("rebuild from upgraded journal");
+        let records = upgraded.records().expect("records");
+        assert_eq!(records.len(), 1);
+        assert_eq!(records[0].v, crate::journal::JOURNAL_RECORD_VERSION);
+        assert_eq!(records[0].v, 8);
+        let data = serde_json::to_value(&records[0].event.data).expect("rebuilt data");
+        assert_eq!(
+            data,
+            json!({
+                "turn": 1,
+                "classification": "provider_terminal",
+                "code": PROVIDER_AUTH_FAILED_CODE,
+                "httpStatus": 401,
+                "recoverable": false,
+                "message": PROVIDER_AUTH_FAILED_MESSAGE,
+            })
+        );
+        assert_eq!(
+            fs::read(folder.path().join("main.jsonl")).expect("ledger intact"),
+            original_semantic
+        );
     }
 }

@@ -401,7 +401,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `card_updated_ms` | `projection         .events         .last` | [179](../../src/service.rs#L179) | receiver-type-required |
 | `card_updated_ms` | `event.string_field` | [182](../../src/service.rs#L182) | receiver-type-required |
 | `card_updated_ms` | `timestamp_millis(value).map_err` | [184](../../src/service.rs#L184) | receiver-type-required |
-| `card_updated_ms` | `timestamp_millis` | [184](../../src/service.rs#L184) | [endpoint::projection::timestamp_millis](../../src/projection.rs#L1163) |
+| `card_updated_ms` | `timestamp_millis` | [184](../../src/service.rs#L184) | [endpoint::projection::timestamp_millis](../../src/projection.rs#L1195) |
 | `last_record_updated_ms` | `fs::File::open(path).ok` | [196](../../src/service.rs#L196) | receiver-type-required |
 | `last_record_updated_ms` | `fs::File::open` | [196](../../src/service.rs#L196) | external-constructor-callback-or-unresolved |
 | `last_record_updated_ms` | `file.metadata().ok()?.len` | [197](../../src/service.rs#L197) | receiver-type-required |
@@ -425,7 +425,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `last_record_updated_ms` | `serde_json::from_slice(&bytes[line_start..end]).ok` | [209](../../src/service.rs#L209) | receiver-type-required |
 | `last_record_updated_ms` | `serde_json::from_slice` | [209](../../src/service.rs#L209) | external-constructor-callback-or-unresolved |
 | `last_record_updated_ms` | `timestamp_millis(record.get("ts")?.as_str()?).ok` | [210](../../src/service.rs#L210) | receiver-type-required |
-| `last_record_updated_ms` | `timestamp_millis` | [210](../../src/service.rs#L210) | [endpoint::projection::timestamp_millis](../../src/projection.rs#L1163) |
+| `last_record_updated_ms` | `timestamp_millis` | [210](../../src/service.rs#L210) | [endpoint::projection::timestamp_millis](../../src/projection.rs#L1195) |
 | `last_record_updated_ms` | `record.get("ts")?.as_str` | [210](../../src/service.rs#L210) | receiver-type-required |
 | `last_record_updated_ms` | `record.get` | [210](../../src/service.rs#L210) | receiver-type-required |
 | `last_record_updated_ms` | `Some` | [211](../../src/service.rs#L211) | external-constructor-callback-or-unresolved |
@@ -850,7 +850,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `try_incremental_catchup` | `new_events.is_empty` | [1279](../../src/service.rs#L1279) | receiver-type-required |
 | `try_incremental_catchup` | `Some` | [1281](../../src/service.rs#L1281), [1296](../../src/service.rs#L1296) | external-constructor-callback-or-unresolved |
 | `try_incremental_catchup` | `entry             .projector             .project_incremental_records` | [1285](../../src/service.rs#L1285) | receiver-type-required |
-| `try_incremental_catchup` | `EndpointJournal::append_verified_tail` | [1289](../../src/service.rs#L1289) | [endpoint::journal::EndpointJournal::append_verified_tail](../../src/journal.rs#L640) |
+| `try_incremental_catchup` | `EndpointJournal::append_verified_tail` | [1289](../../src/service.rs#L1289) | [endpoint::journal::EndpointJournal::append_verified_tail](../../src/journal.rs#L704) |
 | `try_incremental_catchup` | `Arc::make_mut(&mut entry.records).extend` | [1293](../../src/service.rs#L1293) | receiver-type-required |
 | `try_incremental_catchup` | `Arc::make_mut` | [1293](../../src/service.rs#L1293) | external-constructor-callback-or-unresolved |
 | `reconcile_cold` | `fs::File::open` | [1304](../../src/service.rs#L1304) | external-constructor-callback-or-unresolved |

@@ -15,7 +15,7 @@ use crate::types::{EndpointTypeError, MAX_SAFE_SEQUENCE, SessionEvent};
 /// projection of an existing ledger changes bytes, including fixed text; a journal written under an
 /// earlier version is retired on open and rebuilt from the ledger (endpoint
 /// seqs are reassigned, clients re-baseline), never merged.
-pub const JOURNAL_RECORD_VERSION: u64 = 7;
+pub const JOURNAL_RECORD_VERSION: u64 = 8;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -552,7 +552,71 @@ impl EndpointJournal {
     /// Atomically replaces `endpoint.jsonl` with a complete set of records
     /// freshly projected from a verified semantic ledger.
     pub fn replace_verified(&self, records: Vec<JournalRecord>) -> Result<(), JournalError> {
+        let _ = self.replace_verified_locked(records, false, || Ok(true))?;
+        Ok(())
+    }
+
+    /// Atomically replaces an empty `endpoint.jsonl` with records freshly
+    /// projected from a verified offline ledger, refusing to overwrite any
+    /// concurrent write or stale snapshot.
+    ///
+    /// Returns `Ok(true)` when replaced (or when both the empty file and
+    /// `records` are empty), and `Ok(false)` when the on-disk journal is no
+    /// longer empty or `still_current` returns `Ok(false)` under the exclusive
+    /// journal lock.
+    pub fn replace_verified_if_empty<F>(
+        &self,
+        records: Vec<JournalRecord>,
+        still_current: F,
+    ) -> Result<bool, JournalError>
+    where
+        F: FnOnce() -> Result<bool, JournalError>,
+    {
+        self.replace_verified_locked(records, true, still_current)
+    }
+
+    /// Atomically replaces `endpoint.jsonl` only when `still_current` returns
+    /// `Ok(true)` under the exclusive journal lock.
+    pub fn replace_verified_if_current<F>(
+        &self,
+        records: Vec<JournalRecord>,
+        still_current: F,
+    ) -> Result<bool, JournalError>
+    where
+        F: FnOnce() -> Result<bool, JournalError>,
+    {
+        self.replace_verified_locked(records, false, still_current)
+    }
+
+    fn replace_verified_locked<F>(
+        &self,
+        records: Vec<JournalRecord>,
+        require_empty: bool,
+        still_current: F,
+    ) -> Result<bool, JournalError>
+    where
+        F: FnOnce() -> Result<bool, JournalError>,
+    {
         let _lock = NamedLock::exclusive(&self.lock_path)?;
+        if require_empty {
+            match fs::metadata(&self.path) {
+                Ok(meta) if meta.is_file() && meta.len() == 0 => {}
+                Ok(_) => return Ok(false),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(false),
+                Err(error) => return Err(error.into()),
+            }
+        }
+        if !still_current()? {
+            return Ok(false);
+        }
+        if require_empty && records.is_empty() {
+            *self
+                .cache
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner) =
+                Some(JournalCache::new(0, Sha256::new(), Vec::new())?);
+            return Ok(true);
+        }
         let mut bytes = Vec::new();
         for (index, record) in records.iter().enumerate() {
             record.validate(index as u64)?;
@@ -581,7 +645,7 @@ impl EndpointJournal {
             .cache
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(new_cache);
-        Ok(())
+        Ok(true)
     }
 
     fn repair_tail(&self) -> Result<(), JournalError> {
@@ -887,6 +951,124 @@ mod tests {
         fs::write(folder.path().join(JOURNAL_FILE), &current_line).expect("current");
         let reopened = EndpointJournal::open(folder.path()).expect("reopen current");
         assert_eq!(reopened.records().expect("records").len(), 1);
+    }
+
+    fn make_record(seq: u64, kernel_seq: u64, slot: &str) -> JournalRecord {
+        JournalRecord {
+            v: JOURNAL_RECORD_VERSION,
+            event: SessionEvent {
+                seq,
+                ..event("turn/start")
+            },
+            kernel_seqs: vec![kernel_seq],
+            slot: slot.to_owned(),
+        }
+    }
+
+    #[test]
+    fn replace_verified_if_empty_populates_empty_journal_atomically_and_updates_cache() {
+        let folder = tempfile::tempdir().expect("folder");
+        let journal = EndpointJournal::open(folder.path()).expect("journal");
+        let records = vec![
+            make_record(0, 1, "turn-start"),
+            make_record(1, 2, "turn-end"),
+        ];
+        let replaced = journal
+            .replace_verified_if_empty(records.clone(), || Ok(true))
+            .expect("replace");
+        assert!(replaced);
+        let tail = journal.tail_summary().expect("tail");
+        assert_eq!(tail.rows, 2);
+        assert_eq!(tail.last_seq, Some(1));
+        assert_eq!(tail.last_kernel_seq, 2);
+        assert_eq!(journal.records().expect("cached records"), records);
+
+        let reopened = EndpointJournal::open(folder.path()).expect("reopen");
+        assert_eq!(reopened.records().expect("disk records"), records);
+    }
+
+    #[test]
+    fn replace_verified_if_empty_refuses_to_overwrite_non_empty_journal() {
+        let folder = tempfile::tempdir().expect("folder");
+        let journal = EndpointJournal::open(folder.path()).expect("journal");
+        let writer = EndpointJournal::open(folder.path()).expect("writer");
+        writer
+            .append_kernel(vec![10], "turn-start", event("turn/start"))
+            .expect("concurrent append");
+        let expected = fs::read(folder.path().join(JOURNAL_FILE)).expect("existing bytes");
+
+        let mut called = false;
+        let replaced = journal
+            .replace_verified_if_empty(vec![make_record(0, 1, "stale")], || {
+                called = true;
+                Ok(true)
+            })
+            .expect("refuse non-empty");
+        assert!(!replaced);
+        assert!(!called, "must bail before still_current when non-empty");
+        assert_eq!(
+            fs::read(folder.path().join(JOURNAL_FILE)).expect("after"),
+            expected
+        );
+    }
+
+    #[test]
+    fn replace_verified_if_empty_aborts_when_source_snapshot_is_stale() {
+        let folder = tempfile::tempdir().expect("folder");
+        let journal = EndpointJournal::open(folder.path()).expect("journal");
+        let replaced = journal
+            .replace_verified_if_empty(vec![make_record(0, 1, "stale")], || Ok(false))
+            .expect("stale abort");
+        assert!(!replaced);
+        assert_eq!(
+            fs::metadata(folder.path().join(JOURNAL_FILE))
+                .expect("meta")
+                .len(),
+            0
+        );
+        assert!(journal.records().expect("records").is_empty());
+    }
+
+    #[test]
+    fn replace_verified_if_empty_handles_empty_record_set_without_mutating_file() {
+        let folder = tempfile::tempdir().expect("folder");
+        let journal = EndpointJournal::open(folder.path()).expect("journal");
+        let before = fs::metadata(folder.path().join(JOURNAL_FILE)).expect("meta");
+        #[cfg(unix)]
+        let before_ino = {
+            use std::os::unix::fs::MetadataExt;
+            before.ino()
+        };
+        let replaced = journal
+            .replace_verified_if_empty(Vec::new(), || Ok(true))
+            .expect("empty replace");
+        assert!(replaced);
+        let after = fs::metadata(folder.path().join(JOURNAL_FILE)).expect("meta after");
+        assert_eq!(after.len(), 0);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            assert_eq!(after.ino(), before_ino);
+        }
+        assert_eq!(journal.tail_summary().expect("tail").rows, 0);
+    }
+
+    #[test]
+    fn replace_verified_if_current_aborts_when_stale_without_overwriting_existing_rows() {
+        let folder = tempfile::tempdir().expect("folder");
+        let journal = EndpointJournal::open(folder.path()).expect("journal");
+        journal
+            .append_kernel(vec![10], "turn-start", event("turn/start"))
+            .expect("seed existing");
+        let expected = fs::read(folder.path().join(JOURNAL_FILE)).expect("existing bytes");
+        let replaced = journal
+            .replace_verified_if_current(vec![make_record(0, 1, "stale")], || Ok(false))
+            .expect("stale abort");
+        assert!(!replaced);
+        assert_eq!(
+            fs::read(folder.path().join(JOURNAL_FILE)).expect("after"),
+            expected
+        );
     }
 }
 

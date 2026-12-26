@@ -45,7 +45,8 @@ pub fn client_sync_frames(frame: &SessionSyncFrame) -> Vec<Value> {
             return vec![json!({"type":"snapshot","snapshot":{
             "generation":generation,"sessionId":snapshot.address.session_id,
             "throughSequence":snapshot.through_sequence,"windowLimit":snapshot.window_limit,
-            "entries":snapshot.entries,"hasMoreBefore":snapshot.has_more_before,"projections":snapshot.projections}})];
+            "entries":snapshot.entries,"hasMoreBefore":snapshot.has_more_before,"projections":snapshot.projections,
+            "historyRevision":format!("projection-v{}", crate::journal::JOURNAL_RECORD_VERSION)}})];
         }
         JournalEvent {
             address,
@@ -165,6 +166,43 @@ mod tests {
             vec![
                 json!({"type":"resolved","generation":"2","actionableId":"approval","revision":0})
             ]
+        );
+    }
+
+    #[test]
+    fn journal_snapshot_carries_projection_version_as_history_revision() {
+        let frame = SessionSyncFrame::JournalSnapshot {
+            generation: 3,
+            snapshot: crate::SessionJournalSnapshot {
+                window_limit: 200,
+                address: crate::SessionAddress {
+                    session_id: "s1".into(),
+                },
+                through_sequence: 0,
+                entries: vec![],
+                has_more_before: false,
+                projections: IJsonValue::parse(br#"{"asOfSeq":0,"values":{}}"#).unwrap(),
+            },
+        };
+        let expected = format!("projection-v{}", crate::journal::JOURNAL_RECORD_VERSION);
+        let frames = client_sync_frames(&frame);
+        assert_eq!(frames.len(), 1);
+        assert_eq!(frames[0]["snapshot"]["historyRevision"], json!(expected));
+        assert_eq!(
+            frames[0]["snapshot"]["historyRevision"],
+            json!("projection-v8")
+        );
+
+        let mux = client_mux_frames(&SessionMuxServerFrame::Stream {
+            stream_id: "journal:s1".into(),
+            frame,
+        })
+        .expect("mux frame");
+        assert_eq!(mux.len(), 1);
+        assert_eq!(mux[0]["type"], json!("stream"));
+        assert_eq!(
+            mux[0]["frame"]["snapshot"]["historyRevision"],
+            json!("projection-v8")
         );
     }
 }

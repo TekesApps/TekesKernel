@@ -577,10 +577,21 @@ impl LedgerSyncGate {
     }
 
     pub(crate) fn ensure_durable_bytes(&self, path: &Path) -> io::Result<Vec<u8>> {
-        let metadata = fs::metadata(path)?;
-        let dev = metadata.dev();
-        let ino = metadata.ino();
-        let len = metadata.len();
+        self.ensure_durable_bytes_with_identity(path)
+            .map(|(bytes, _)| bytes)
+    }
+
+    pub(crate) fn ensure_durable_bytes_with_identity(
+        &self,
+        path: &Path,
+    ) -> io::Result<(Vec<u8>, (u64, u64))> {
+        let mut file = fs::File::open(path)?;
+        let file_meta = file.metadata()?;
+        let dev = file_meta.dev();
+        let ino = file_meta.ino();
+        let mut bytes = Vec::new();
+        file.read_to_end(&mut bytes)?;
+        let actual_len = bytes.len() as u64;
         let cached = self
             .synced
             .lock()
@@ -590,31 +601,20 @@ impl LedgerSyncGate {
         if let Some((cached_dev, cached_ino, cached_len)) = cached
             && cached_dev == dev
             && cached_ino == ino
-            && len <= cached_len
+            && actual_len <= cached_len
         {
-            let bytes = fs::read(path)?;
-            let actual_len = bytes.len() as u64;
-            if actual_len <= cached_len {
-                if actual_len != cached_len {
-                    let mut guard = self
-                        .synced
-                        .lock()
-                        .unwrap_or_else(std::sync::PoisonError::into_inner);
-                    if guard.get(path).copied() == Some((dev, ino, cached_len)) {
-                        guard.insert(path.to_path_buf(), (dev, ino, actual_len));
-                    }
+            if actual_len != cached_len {
+                let mut guard = self
+                    .synced
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                if guard.get(path).copied() == Some((dev, ino, cached_len)) {
+                    guard.insert(path.to_path_buf(), (dev, ino, actual_len));
                 }
-                return Ok(bytes);
             }
+            return Ok((bytes, (dev, ino)));
         }
-        let mut file = fs::File::open(path)?;
-        let file_meta = file.metadata()?;
-        let dev = file_meta.dev();
-        let ino = file_meta.ino();
-        let mut bytes = Vec::new();
-        file.read_to_end(&mut bytes)?;
         self.sync.full_sync(&file)?;
-        let synced_len = bytes.len() as u64;
         let mut guard = self
             .synced
             .lock()
@@ -623,12 +623,12 @@ impl LedgerSyncGate {
             Some((cached_dev, cached_ino, cached_len))
                 if cached_dev == dev && cached_ino == ino =>
             {
-                cached_len.max(synced_len)
+                cached_len.max(actual_len)
             }
-            _ => synced_len,
+            _ => actual_len,
         };
         guard.insert(path.to_path_buf(), (dev, ino, next_len));
-        Ok(bytes)
+        Ok((bytes, (dev, ino)))
     }
 
     pub(crate) fn read_durable_prefix(&self, path: &Path) -> io::Result<Vec<u8>> {

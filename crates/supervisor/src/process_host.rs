@@ -619,6 +619,8 @@ pub struct ProductionProcessHost {
     #[cfg(test)]
     last_publish_attempt_checks: AtomicU64,
     #[cfg(test)]
+    atomic_empty_rebuilds: AtomicU64,
+    #[cfg(test)]
     file_authority_full_scans: Arc<AtomicU64>,
     #[cfg(test)]
     verify_order: Mutex<Vec<String>>,
@@ -701,6 +703,13 @@ impl SessionProjectionCache {
         Some(boundary.seq()) == self.last_projected_seq
             && boundary.canonical_bytes().ok().as_ref() == self.last_projected_bytes.as_ref()
     }
+}
+
+#[derive(Clone, Copy)]
+struct OfflineWholeLedger<'a> {
+    ledger_path: &'a Path,
+    ledger_id: (u64, u64),
+    kernel_file_len: u64,
 }
 
 struct RebuiltProjection {
@@ -1226,6 +1235,8 @@ impl ProductionProcessHost {
             last_publish_projected_events: AtomicU64::new(0),
             #[cfg(test)]
             last_publish_attempt_checks: AtomicU64::new(0),
+            #[cfg(test)]
+            atomic_empty_rebuilds: AtomicU64::new(0),
             #[cfg(test)]
             file_authority_full_scans: Arc::new(AtomicU64::new(0)),
             #[cfg(test)]
@@ -2447,6 +2458,13 @@ impl ProductionProcessHost {
             return Ok(worker);
         }
         self.wait_for_worker(session_id)
+    }
+
+    fn worker_is_starting(&self, session_id: &str) -> bool {
+        self.starting_workers
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .contains(session_id)
     }
 
     fn live_worker(&self, session_id: &str) -> Option<Arc<WorkerHandle>> {
@@ -3996,6 +4014,15 @@ impl ProductionProcessHost {
         session_id: &str,
         after_decode: Option<&dyn Fn()>,
     ) -> Result<(), DaemonError> {
+        self.publish_appended_with_hooks(session_id, after_decode, None)
+    }
+
+    fn publish_appended_with_hooks(
+        &self,
+        session_id: &str,
+        after_decode: Option<&dyn Fn()>,
+        before_empty_replace: Option<&dyn Fn()>,
+    ) -> Result<(), DaemonError> {
         let streams = self
             .streams
             .lock()
@@ -4003,91 +4030,140 @@ impl ProductionProcessHost {
             .clone();
         let folder = self.root.join("threads").join(session_id);
         let ledger_path = folder.join("main.jsonl");
-        // Phase 1, no lock: read and fold the ledger and build the card. This is the part that
-        // grows with the thread, so concurrent folds of different threads (a cold List, the
-        // upgrade pass) run in parallel and never hold up a live session's doorbell (E832 M2).
-        let mut bytes = self
-            .sync_gate
-            .ensure_durable_bytes(&ledger_path)
-            .map_err(DaemonError::io)?;
-        let mut scan = scan_valid_prefix(&bytes, schema::READER_VERSION);
-        // A complete line that does not validate (or a ledger with no valid genesis) is damage a
-        // repair cannot fix: quarantine the thread (E832 M3). A torn tail -- no complete line
-        // after the valid prefix -- is a partial append and only needs repair. The decision is
-        // taken on a read under the line's lock: one unlocked read can straddle another process's
-        // repair or append and show a record that never existed (O-final m3); while a live holder
-        // owns the line the decision is deferred.
-        if ledger_damage_from_scan(&bytes, &scan).is_some() {
-            match damage_under_lock(&ledger_path) {
-                DamageVerdict::Damaged(offset) => {
-                    let reason = format!("main.jsonl: no valid record at byte {offset}");
-                    eprintln!("process-host-quarantined: session={session_id} {reason}");
-                    self.catalog.mark_corrupt(session_id, &reason);
-                    return Err(DaemonError::corrupt(format!("quarantined: {reason}")));
-                }
-                DamageVerdict::Sound | DamageVerdict::Deferred => {
-                    // Not damage (now): the new read is the truth.
-                    bytes = self
-                        .sync_gate
-                        .ensure_durable_bytes(&ledger_path)
-                        .map_err(DaemonError::io)?;
-                    scan = scan_valid_prefix(&bytes, schema::READER_VERSION);
+        let mut retried_inode_swap = false;
+        let mut ran_after_decode = false;
+        let (
+            projection,
+            kernel_file_len,
+            read_ledger_id,
+            clean_read,
+            advanced_light,
+            prepared,
+            due,
+            journal,
+            reconciled,
+            _projection_guard,
+        ) = loop {
+            // Phase 1, no lock: read and fold the ledger and build the card. This is the part that
+            // grows with the thread, so concurrent folds of different threads (a cold List, the
+            // upgrade pass) run in parallel and never hold up a live session's doorbell (E832 M2).
+            let (mut bytes, mut read_ledger_id) = self
+                .sync_gate
+                .ensure_durable_bytes_with_identity(&ledger_path)
+                .map_err(DaemonError::io)?;
+            let mut scan = scan_valid_prefix(&bytes, schema::READER_VERSION);
+            // A complete line that does not validate (or a ledger with no valid genesis) is damage a
+            // repair cannot fix: quarantine the thread (E832 M3). A torn tail -- no complete line
+            // after the valid prefix -- is a partial append and only needs repair. The decision is
+            // taken on a read under the line's lock: one unlocked read can straddle another process's
+            // repair or append and show a record that never existed (O-final m3); while a live holder
+            // owns the line the decision is deferred.
+            if ledger_damage_from_scan(&bytes, &scan).is_some() {
+                match damage_under_lock(&ledger_path) {
+                    DamageVerdict::Damaged(offset) => {
+                        let reason = format!("main.jsonl: no valid record at byte {offset}");
+                        eprintln!("process-host-quarantined: {reason}");
+                        self.catalog.mark_corrupt(session_id, &reason);
+                        return Err(DaemonError::corrupt(format!("quarantined: {reason}")));
+                    }
+                    DamageVerdict::Sound | DamageVerdict::Deferred => {
+                        // Not damage (now): the new read is the truth.
+                        (bytes, read_ledger_id) = self
+                            .sync_gate
+                            .ensure_durable_bytes_with_identity(&ledger_path)
+                            .map_err(DaemonError::io)?;
+                        scan = scan_valid_prefix(&bytes, schema::READER_VERSION);
+                    }
                 }
             }
-        }
-        let kernel_file_len = bytes.len() as u64;
-        let valid_bytes = usize::try_from(scan.valid_bytes).unwrap_or(usize::MAX);
-        // The shared-decode fast paths below are only taken for a clean read (no torn tail,
-        // which the separate-read paths reject with "requires tail recovery") and only while
-        // the ledger has not grown since this decode; otherwise the previous behaviour applies.
-        let clean_read = !scan.needs_repair();
-        let projection = scan
-            .projection
-            .ok_or_else(|| DaemonError::corrupt("active thread has no projection"))?;
-        let due = self.card_writer.is_due(session_id);
-        // Between card writes the catalog entry is advanced from the fold without rebuilding
-        // the card view (K6); the writer re-folds the thread when its window expires.
-        let advanced_light =
-            clean_read && !due && self.catalog.refresh_light(session_id, &projection);
-        #[cfg(test)]
-        if clean_read && !advanced_light {
-            self.card_builds.fetch_add(1, Ordering::Relaxed);
-        }
-        let prepared = if clean_read && !advanced_light {
-            crate::thread_card::prepare(
+            let kernel_file_len = bytes.len() as u64;
+            let valid_bytes = usize::try_from(scan.valid_bytes).unwrap_or(usize::MAX);
+            // The shared-decode fast paths below are only taken for a clean read (no torn tail,
+            // which the separate-read paths reject with "requires tail recovery") and only while
+            // the ledger has not grown since this decode; otherwise the previous behaviour applies.
+            let clean_read = !scan.needs_repair();
+            let projection = scan
+                .projection
+                .ok_or_else(|| DaemonError::corrupt("active thread has no projection"))?;
+            let due = self.card_writer.is_due(session_id);
+            // Between card writes the catalog entry is advanced from the fold without rebuilding
+            // the card view (K6); the writer re-folds the thread when its window expires.
+            let advanced_light =
+                clean_read && !due && self.catalog.refresh_light(session_id, &projection);
+            #[cfg(test)]
+            if clean_read && !advanced_light {
+                self.card_builds.fetch_add(1, Ordering::Relaxed);
+            }
+            let prepared = if clean_read && !advanced_light {
+                crate::thread_card::prepare(
+                    session_id,
+                    folder.clone(),
+                    bytes,
+                    valid_bytes,
+                    &projection,
+                    None,
+                )
+            } else {
+                None
+            };
+            if !ran_after_decode {
+                ran_after_decode = true;
+                if let Some(after_decode) = after_decode {
+                    after_decode();
+                }
+            }
+            // Phase 2, under the projection lock: the journal, the published frames, the
+            // actionables and the card hand-off. Lock order:
+            // projection_lock -> DirectoryLock::shared -> NamedLock::exclusive ->
+            // {workers (leaf), starting_workers (leaf), sync_gate.synced (leaf), journal.cache (leaf)}.
+            // A fold that finished after a newer one (two callers raced) only re-describes older
+            // bytes: the journal reconcile appends nothing, the actionables guard (K9) refuses it,
+            // and the catalog refuses an older view.
+            let projection_guard = self
+                .projection_lock
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let current_ledger_id = file_dev_ino(&ledger_path)?;
+            if current_ledger_id != read_ledger_id {
+                drop(projection_guard);
+                if retried_inode_swap {
+                    return Err(DaemonError::corrupt(
+                        "main ledger inode changed during projection",
+                    ));
+                }
+                retried_inode_swap = true;
+                continue;
+            }
+            let journal = EndpointJournal::open(&folder)
+                .map_err(|error| DaemonError::corrupt(error.to_string()))?;
+            let reconciled = self.reconcile_cached_projection(
                 session_id,
-                folder.clone(),
-                bytes,
-                valid_bytes,
-                &projection,
-                None,
-            )
-        } else {
-            None
+                &projection.events,
+                kernel_file_len,
+                read_ledger_id,
+                &journal,
+                streams.is_some(),
+                clean_read,
+                clean_read.then_some(OfflineWholeLedger {
+                    ledger_path: &ledger_path,
+                    ledger_id: read_ledger_id,
+                    kernel_file_len,
+                }),
+                before_empty_replace,
+            )?;
+            break (
+                projection,
+                kernel_file_len,
+                read_ledger_id,
+                clean_read,
+                advanced_light,
+                prepared,
+                due,
+                journal,
+                reconciled,
+                projection_guard,
+            );
         };
-        if let Some(after_decode) = after_decode {
-            after_decode();
-        }
-        // Phase 2, under the projection lock: the journal, the published frames, the
-        // actionables and the card hand-off. A fold that finished after a newer one (two
-        // callers raced) only re-describes older bytes: the journal reconcile appends nothing,
-        // the actionables guard (K9) refuses it, and the catalog refuses an older view.
-        let _projection_guard = self
-            .projection_lock
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        let ledger_id = file_dev_ino(&ledger_path)?;
-        let journal = EndpointJournal::open(&folder)
-            .map_err(|error| DaemonError::corrupt(error.to_string()))?;
-        let reconciled = self.reconcile_cached_projection(
-            session_id,
-            &projection.events,
-            kernel_file_len,
-            ledger_id,
-            &journal,
-            streams.is_some(),
-            clean_read,
-        )?;
         #[cfg(test)]
         {
             self.last_publish_projected_events
@@ -4100,10 +4176,12 @@ impl ProductionProcessHost {
         let preserved_next_frames = reconciled.preserved_next_frames;
         // The ledger may grow while the journal is reconciled (a respond appends its
         // `approval_response` and reconciles the actionables itself, outside `projection_lock`).
-        // The shared projection is only trusted while the file still has the length it was
-        // decoded at; otherwise the decode-per-call path runs, exactly as before this change.
+        // The shared projection is only trusted while the file still has the identity and length
+        // it was decoded at; otherwise the decode-per-call path runs, exactly as before.
         let ledger_unchanged = |len: u64| {
-            clean_read && fs::metadata(&ledger_path).is_ok_and(|metadata| metadata.len() == len)
+            clean_read
+                && file_dev_ino(&ledger_path).ok() == Some(read_ledger_id)
+                && fs::metadata(&ledger_path).is_ok_and(|metadata| metadata.len() == len)
         };
         if let Some(streams) = &streams {
             let reconciled = if ledger_unchanged(kernel_file_len) {
@@ -4224,7 +4302,7 @@ impl ProductionProcessHost {
             projector,
             preserved_next_frames,
             kernel_file_len,
-            ledger_id,
+            read_ledger_id,
             &journal,
             &projection.events,
             streams.is_some(),
@@ -4243,6 +4321,8 @@ impl ProductionProcessHost {
         journal: &EndpointJournal,
         has_streams: bool,
         clean_read: bool,
+        offline_whole_ledger: Option<OfflineWholeLedger<'_>>,
+        before_empty_replace: Option<&dyn Fn()>,
     ) -> Result<CachedReconcileOutcome, DaemonError> {
         let pre_tail = journal
             .tail_summary()
@@ -4281,11 +4361,14 @@ impl ProductionProcessHost {
                 {
                     Ok(appended) => (cached.projector, appended, before, cached.next_frames),
                     Err(_) => {
-                        let rebuilt = Self::reconcile_full_or_rebuild_verified(
+                        let rebuilt = self.reconcile_full_or_rebuild_verified(
                             session_id,
                             events,
                             journal,
                             clean_read,
+                            &pre_tail,
+                            None,
+                            None,
                             cached.next_frames,
                         )?;
                         (
@@ -4298,11 +4381,14 @@ impl ProductionProcessHost {
                 }
             }
             other => {
-                let rebuilt = Self::reconcile_full_or_rebuild_verified(
+                let rebuilt = self.reconcile_full_or_rebuild_verified(
                     session_id,
                     events,
                     journal,
                     clean_read,
+                    &pre_tail,
+                    offline_whole_ledger,
+                    before_empty_replace,
                     other.map(|cache| cache.next_frames).unwrap_or_default(),
                 )?;
                 (
@@ -4332,13 +4418,66 @@ impl ProductionProcessHost {
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn reconcile_full_or_rebuild_verified(
+        &self,
         session_id: &str,
         events: &[Event],
         journal: &EndpointJournal,
         clean_read: bool,
+        pre_tail: &endpoint::JournalTail,
+        offline_whole_ledger: Option<OfflineWholeLedger<'_>>,
+        before_empty_replace: Option<&dyn Fn()>,
         next_frames: HashMap<String, u64>,
     ) -> Result<RebuiltProjection, DaemonError> {
+        let ledger_matches_snapshot = |offline: OfflineWholeLedger<'_>| {
+            !self.sync_gate.is_unsynced(offline.ledger_path)
+                && file_dev_ino(offline.ledger_path).ok() == Some(offline.ledger_id)
+                && fs::metadata(offline.ledger_path)
+                    .is_ok_and(|meta| meta.len() == offline.kernel_file_len)
+        };
+        let mut empty_replace_aborted = false;
+        if clean_read
+            && pre_tail.rows == 0
+            && pre_tail.len == 0
+            && let Some(offline) = offline_whole_ledger
+            && self.live_worker(session_id).is_none()
+            && !self.worker_is_starting(session_id)
+            && !self.sync_gate.is_unsynced(offline.ledger_path)
+        {
+            let mut rebuilt = Projector::default();
+            let records = rebuilt
+                .project_verified_records(events, journal.thread_folder())
+                .map_err(|rebuild_error| DaemonError::corrupt(rebuild_error.to_string()))?;
+            let appended: Vec<endpoint::SessionEvent> =
+                records.iter().map(|record| record.event.clone()).collect();
+            if let Some(hook) = before_empty_replace {
+                hook();
+            }
+            let replaced = journal
+                .replace_verified_if_empty(records, || {
+                    Ok(self.live_worker(session_id).is_none()
+                        && !self.worker_is_starting(session_id)
+                        && ledger_matches_snapshot(offline))
+                })
+                .map_err(|replace_error| DaemonError::corrupt(replace_error.to_string()))?;
+            if replaced {
+                #[cfg(test)]
+                self.atomic_empty_rebuilds.fetch_add(1, Ordering::Relaxed);
+                return Ok(RebuiltProjection {
+                    projector: rebuilt,
+                    appended,
+                    before_counts: (0, 0),
+                    next_frames,
+                });
+            }
+            empty_replace_aborted = true;
+            if file_dev_ino(offline.ledger_path).ok() != Some(offline.ledger_id) {
+                return Err(DaemonError::corrupt(
+                    "main ledger inode changed during projection",
+                ));
+            }
+        }
         let mut fresh = Projector::default();
         match fresh.reconcile(events, journal) {
             Ok(appended) => Ok(RebuiltProjection {
@@ -4352,7 +4491,7 @@ impl ProductionProcessHost {
                     endpoint::JournalError::IdentityConflict(_)
                     | endpoint::JournalError::Corruption(_),
                 ),
-            ) if clean_read => {
+            ) if clean_read && !empty_replace_aborted => {
                 let existing_identities: HashSet<(u64, String)> = journal
                     .records()
                     .unwrap_or_default()
@@ -4379,9 +4518,20 @@ impl ProductionProcessHost {
                     })
                     .map(|record| record.event.clone())
                     .collect();
-                journal
-                    .replace_verified(records)
-                    .map_err(|replace_error| DaemonError::corrupt(replace_error.to_string()))?;
+                if let Some(offline) = offline_whole_ledger {
+                    let replaced = journal
+                        .replace_verified_if_current(records, || {
+                            Ok(ledger_matches_snapshot(offline))
+                        })
+                        .map_err(|replace_error| DaemonError::corrupt(replace_error.to_string()))?;
+                    if !replaced {
+                        return Err(DaemonError::corrupt(error.to_string()));
+                    }
+                } else {
+                    journal
+                        .replace_verified(records)
+                        .map_err(|replace_error| DaemonError::corrupt(replace_error.to_string()))?;
+                }
                 eprintln!(
                     "process-host-journal-corruption-rebuilt: session={session_id} reason={error} rows={rebuilt_len}"
                 );
@@ -4420,7 +4570,12 @@ impl ProductionProcessHost {
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         match projection_cache.remove(session_id) {
             // A caller that folded a newer ledger finished first: keep its cache.
-            Some(previous) if previous.kernel_file_len > kernel_file_len => {
+            Some(previous)
+                if previous.kernel_file_len > kernel_file_len
+                    || (previous.ledger_id != ledger_id
+                        && file_dev_ino(&journal.thread_folder().join("main.jsonl")).ok()
+                            == Some(previous.ledger_id)) =>
+            {
                 projection_cache.insert(session_id.to_owned(), previous);
             }
             previous => {
@@ -4538,6 +4693,8 @@ impl ProductionProcessHost {
                 &journal,
                 streams.is_some(),
                 clean_read,
+                None,
+                None,
             )?;
             for event in reconciled.appended {
                 if let Some(streams) = &streams {
@@ -14742,5 +14899,507 @@ mod tests {
         assert_eq!(final_text.matches("\"kind\":\"input\"").count(), 1);
 
         host.shutdown();
+    }
+
+    fn build_turns_ledger(session: &str, turns: u64) -> (Vec<Value>, u64) {
+        let mut lines = vec![json!({
+            "v": 1, "seq": 1, "kind": "genesis", "ts": "2026-08-28T00:00:00.000Z",
+            "format": 1, "min_reader": 1, "min_writer": 1, "thread": session,
+            "workspace": "w", "origin_key": format!("c-{session}"),
+            "origin_tuple": {"principal":"p","client":"c","target":session,"op":"create","key":format!("c-{session}")},
+            "resume": "never", "config": {"digest": "test"}
+        })];
+        let mut seq = 1_u64;
+        for turn in 1..=turns {
+            seq += 1;
+            let input_seq = seq;
+            lines.push(json!({
+                "v": 1, "seq": seq, "ts": "2026-08-28T00:00:01.000Z", "kind": "input",
+                "content": [{"type": "text", "text": format!("q{turn}")}],
+                "origin_key": format!("k-{turn}"),
+                "origin_tuple": {"principal":"p","client":"c","target":session,"op":"session.prompt","key":format!("k-{turn}")}
+            }));
+            seq += 1;
+            lines.push(json!({
+                "v": 1, "seq": seq, "ts": "2026-08-28T00:00:01.000Z", "kind": "run_start",
+                "run": format!("r-{turn}"), "mode": "ordinary", "binary": "w",
+                "config_digest": "cfg", "instruction_digest": "ins", "policy": "p",
+                "recovery_ordinal": 0
+            }));
+            seq += 1;
+            lines.push(json!({
+                "v": 1, "seq": seq, "ts": "2026-08-28T00:00:01.000Z", "turn": turn,
+                "kind": "turn_open", "trigger": {"inputs": [input_seq]}
+            }));
+            seq += 1;
+            lines.push(json!({
+                "v": 1, "seq": seq, "ts": "2026-08-28T00:00:01.000Z", "kind": "epoch",
+                "id": format!("e-{turn}"), "adapter": "fake", "model": "m",
+                "reason": "initial", "renderer": 1,
+                "system": {"asset": "sha256-aa", "digest": "d"},
+                "tools": {"asset": "sha256-td", "digest": "td"}
+            }));
+            seq += 1;
+            lines.push(json!({
+                "v": 1, "seq": seq, "ts": "2026-08-28T00:00:01.000Z", "turn": turn,
+                "kind": "attempt", "attempt": format!("a-{turn}-0"),
+                "epoch": format!("e-{turn}"),
+                "request": {"asset": "sha256-abababababababababababababababababababababababababababababababab", "bytes": 64},
+                "wire_digest": "wd", "admits": [{"from": input_seq, "to": input_seq}]
+            }));
+            seq += 1;
+            lines.push(json!({
+                "v": 1, "seq": seq, "ts": "2026-08-28T00:00:01.000Z", "turn": turn,
+                "kind": "output", "attempt": format!("a-{turn}-0"),
+                "content": [{"type": "text", "text": format!("reply-{turn}")}],
+                "final_answer": true,
+                "usage": {"availability": "reported", "input_tokens": "1", "output_tokens": "1"},
+                "sealed": {"version": 1, "adapter": "fake", "fragments": "[]"}
+            }));
+            let out_seq = seq;
+            seq += 1;
+            lines.push(json!({
+                "v": 1, "seq": seq, "ts": "2026-08-28T00:00:02.000Z", "turn": turn,
+                "kind": "settle", "outcome": "completed", "promoted_output_seq": out_seq
+            }));
+        }
+        (lines, seq)
+    }
+
+    fn encode_jsonl(lines: &[Value]) -> String {
+        lines
+            .iter()
+            .map(|v| serde_json_canonicalizer::to_string(v).unwrap() + "\n")
+            .collect()
+    }
+
+    #[test]
+    fn v7_to_v8_offline_upgrade_uses_atomic_empty_rebuild_with_byte_exact_parity_and_preserves_main()
+     {
+        let root = tempfile::tempdir().unwrap();
+        let session = "018f0000-0000-7000-8000-000000000188";
+        let folder = root.path().join("threads").join(session);
+        fs::create_dir_all(folder.join("assets")).unwrap();
+        let ledger = folder.join("main.jsonl");
+        let (lines, seq) = build_turns_ledger(session, 25);
+        let original_main = encode_jsonl(&lines);
+        fs::write(&ledger, &original_main).unwrap();
+
+        // Seed an outdated v7 endpoint.jsonl so open() retires it to an empty v8 file.
+        let v7_line = "{\"event\":{\"data\":{\"turn\":1},\"eventType\":\"turn/start\",\"seq\":0,\"time\":1.0},\"kernel_seqs\":[4],\"slot\":\"turn-start\",\"v\":7}\n";
+        fs::write(folder.join("endpoint.jsonl"), v7_line).unwrap();
+
+        let host = ProductionProcessHost::open(
+            root.path(),
+            std::env::current_exe().unwrap(),
+            "test-build",
+            root.path().join("missing-agent"),
+        )
+        .unwrap();
+        let streams = ProductionCarrierStreams::new(root.path());
+        host.attach_streams(streams.clone());
+        host.release_for_test(session);
+
+        // Exercise the real client-open path (`open_mux` -> `verify_session_carrier` -> `hydrate` -> `publish_appended_with`).
+        let mut live = streams
+            .open_mux(
+                1,
+                endpoint::SessionStreamTarget::SessionJournal {
+                    address: endpoint::SessionAddress {
+                        session_id: session.to_owned(),
+                    },
+                    max_messages: 200,
+                },
+            )
+            .expect("open_mux upgrades v7 journal atomically");
+        let snapshot_frame = block_on_ready(endpoint::SessionStream::recv(&mut *live))
+            .expect("snapshot recv")
+            .expect("snapshot frame");
+        let endpoint::SessionSyncFrame::JournalSnapshot { snapshot, .. } = snapshot_frame else {
+            panic!("expected JournalSnapshot");
+        };
+        assert_eq!(snapshot.entries.len(), 150);
+        assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 1);
+        assert_eq!(fs::read_to_string(&ledger).unwrap(), original_main);
+
+        // Compare byte-for-byte against fresh Projector::default().reconcile.
+        let ref_dir = tempfile::tempdir().unwrap();
+        let ref_journal = EndpointJournal::open(ref_dir.path()).unwrap();
+        let scan = scan_valid_prefix(original_main.as_bytes(), schema::READER_VERSION);
+        Projector::default()
+            .reconcile(&scan.projection.unwrap().events, &ref_journal)
+            .unwrap();
+        let upgraded_bytes = fs::read(folder.join("endpoint.jsonl")).unwrap();
+        assert_eq!(
+            upgraded_bytes,
+            fs::read(ref_dir.path().join("endpoint.jsonl")).unwrap()
+        );
+        let upgraded_rows: Vec<Value> = upgraded_bytes
+            .split(|b| *b == b'\n')
+            .filter(|l| !l.is_empty())
+            .map(|l| serde_json::from_slice(l).unwrap())
+            .collect();
+        assert_eq!(upgraded_rows.len(), 150);
+        assert!(upgraded_rows.iter().all(|row| row["v"] == 8));
+
+        // Second open_mux reopen does not trigger another atomic empty rebuild.
+        drop(live);
+        let _reopened = streams
+            .open_mux(
+                2,
+                endpoint::SessionStreamTarget::SessionJournal {
+                    address: endpoint::SessionAddress {
+                        session_id: session.to_owned(),
+                    },
+                    max_messages: 200,
+                },
+            )
+            .expect("reopen v8 journal");
+        assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 1);
+
+        // Subsequent append takes the normal incremental path (no second atomic empty rebuild).
+        {
+            let mut f = fs::OpenOptions::new().append(true).open(&ledger).unwrap();
+            let extra = [
+                json!({"v":1,"seq":seq+1,"ts":"2026-08-28T00:00:03.000Z","kind":"input","content":[{"type":"text","text":"q26"}],"origin_key":"k-26","origin_tuple":{"principal":"p","client":"c","target":session,"op":"session.prompt","key":"k-26"}}),
+                json!({"v":1,"seq":seq+2,"ts":"2026-08-28T00:00:03.000Z","turn":26,"kind":"turn_open","trigger":{"inputs":[seq+1]}}),
+            ];
+            f.write_all(encode_jsonl(&extra).as_bytes()).unwrap();
+        }
+        host.publish_appended(session).unwrap();
+        assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 1);
+        assert_eq!(
+            host.last_publish_projected_events.load(Ordering::Relaxed),
+            2
+        );
+        host.shutdown();
+    }
+
+    #[test]
+    fn offline_atomic_rebuild_never_overwrites_concurrent_writer_or_grown_ledger() {
+        // Case A: concurrent publish_appended populates endpoint.jsonl with turn 4 before the
+        // outer 3-turn fold commits.
+        {
+            let root = tempfile::tempdir().unwrap();
+            let session = "018f0000-0000-7000-8000-000000000189";
+            let folder = root.path().join("threads").join(session);
+            fs::create_dir_all(folder.join("assets")).unwrap();
+            let ledger = folder.join("main.jsonl");
+            let (base, seq) = build_turns_ledger(session, 3);
+            fs::write(&ledger, encode_jsonl(&base)).unwrap();
+
+            let host = ProductionProcessHost::open(
+                root.path(),
+                std::env::current_exe().unwrap(),
+                "test-build",
+                root.path().join("missing-agent"),
+            )
+            .unwrap();
+            host.release_for_test(session);
+
+            let concurrent_write = || {
+                let mut f = fs::OpenOptions::new().append(true).open(&ledger).unwrap();
+                let extra = [
+                    json!({"v":1,"seq":seq+1,"ts":"2026-08-28T00:00:03.000Z","kind":"input","content":[{"type":"text","text":"q4-live"}],"origin_key":"k-4","origin_tuple":{"principal":"p","client":"c","target":session,"op":"session.prompt","key":"k-4"}}),
+                    json!({"v":1,"seq":seq+2,"ts":"2026-08-28T00:00:03.000Z","turn":4,"kind":"turn_open","trigger":{"inputs":[seq+1]}}),
+                ];
+                f.write_all(encode_jsonl(&extra).as_bytes()).unwrap();
+                host.publish_appended(session).unwrap();
+            };
+            host.publish_appended_with(session, Some(&concurrent_write))
+                .unwrap();
+
+            let journal_text = fs::read_to_string(folder.join("endpoint.jsonl")).unwrap();
+            assert!(
+                journal_text.contains("q4-live"),
+                "outer stale fold must not overwrite concurrent turn 4: {journal_text}"
+            );
+            let cache = host.projection_cache.lock().unwrap();
+            assert_eq!(cache[session].projected_event_count, base.len() + 2);
+            drop(cache);
+            host.shutdown();
+        }
+
+        // Case B: main.jsonl grows while endpoint.jsonl stays empty -> still_current rejects
+        // the stale atomic empty rebuild; a subsequent publish catches up cleanly.
+        {
+            let root = tempfile::tempdir().unwrap();
+            let session = "018f0000-0000-7000-8000-000000000190";
+            let folder = root.path().join("threads").join(session);
+            fs::create_dir_all(folder.join("assets")).unwrap();
+            let ledger = folder.join("main.jsonl");
+            let (base, seq) = build_turns_ledger(session, 3);
+            fs::write(&ledger, encode_jsonl(&base)).unwrap();
+
+            let host = ProductionProcessHost::open(
+                root.path(),
+                std::env::current_exe().unwrap(),
+                "test-build",
+                root.path().join("missing-agent"),
+            )
+            .unwrap();
+            host.release_for_test(session);
+
+            let grow_only = || {
+                let mut f = fs::OpenOptions::new().append(true).open(&ledger).unwrap();
+                let extra = [
+                    json!({"v":1,"seq":seq+1,"ts":"2026-08-28T00:00:03.000Z","kind":"input","content":[{"type":"text","text":"q4-grown"}],"origin_key":"k-4","origin_tuple":{"principal":"p","client":"c","target":session,"op":"session.prompt","key":"k-4"}}),
+                    json!({"v":1,"seq":seq+2,"ts":"2026-08-28T00:00:03.000Z","turn":4,"kind":"turn_open","trigger":{"inputs":[seq+1]}}),
+                ];
+                f.write_all(encode_jsonl(&extra).as_bytes()).unwrap();
+            };
+            host.publish_appended_with(session, Some(&grow_only))
+                .unwrap();
+
+            assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 0);
+            host.publish_appended(session).unwrap();
+            let journal_text = fs::read_to_string(folder.join("endpoint.jsonl")).unwrap();
+            assert!(journal_text.contains("q4-grown"), "{journal_text}");
+            host.shutdown();
+        }
+
+        // Case C: same-length inode swap during after_decode must detect read_ledger_id mismatch
+        // before entering reconcile, re-read the new inode, and NEVER overwrite the new journal
+        // with the old inode's bytes.
+        {
+            let root = tempfile::tempdir().unwrap();
+            let session = "018f0000-0000-7000-8000-000000000195";
+            let folder = root.path().join("threads").join(session);
+            fs::create_dir_all(folder.join("assets")).unwrap();
+            let ledger = folder.join("main.jsonl");
+            let (base, _) = build_turns_ledger(session, 2);
+            let old_text = encode_jsonl(&base).replace("reply-1", "OLD_V1X");
+            let new_text = encode_jsonl(&base).replace("reply-1", "NEW_V2Y");
+            assert_eq!(old_text.len(), new_text.len());
+            fs::write(&ledger, &old_text).unwrap();
+            let v7_line = "{\"event\":{\"data\":{\"turn\":1},\"eventType\":\"turn/start\",\"seq\":0,\"time\":1.0},\"kernel_seqs\":[4],\"slot\":\"turn-start\",\"v\":7}\n";
+            fs::write(folder.join("endpoint.jsonl"), v7_line).unwrap();
+
+            let host = ProductionProcessHost::open(
+                root.path(),
+                std::env::current_exe().unwrap(),
+                "test-build",
+                root.path().join("missing-agent"),
+            )
+            .unwrap();
+            host.release_for_test(session);
+
+            let swap_same_len = || {
+                let temp = folder.join("main.swap.tmp");
+                fs::write(&temp, &new_text).unwrap();
+                fs::rename(&temp, &ledger).unwrap();
+            };
+            host.publish_appended_with(session, Some(&swap_same_len))
+                .unwrap();
+
+            let journal_text = fs::read_to_string(folder.join("endpoint.jsonl")).unwrap();
+            assert!(!journal_text.contains("OLD_V1X"), "{journal_text}");
+            assert!(journal_text.contains("NEW_V2Y"), "{journal_text}");
+            host.shutdown();
+        }
+
+        // Case D: replace_verified_if_empty returns false because an external writer wrote
+        // conflicting bytes at the same (anchor, slot) right before commit -> MUST fail closed
+        // without looping back into unconditional replace_verified.
+        {
+            let root = tempfile::tempdir().unwrap();
+            let session = "018f0000-0000-7000-8000-000000000196";
+            let folder = root.path().join("threads").join(session);
+            fs::create_dir_all(folder.join("assets")).unwrap();
+            let ledger = folder.join("main.jsonl");
+            let (base, _) = build_turns_ledger(session, 2);
+            fs::write(&ledger, encode_jsonl(&base)).unwrap();
+
+            let host = ProductionProcessHost::open(
+                root.path(),
+                std::env::current_exe().unwrap(),
+                "test-build",
+                root.path().join("missing-agent"),
+            )
+            .unwrap();
+            host.release_for_test(session);
+
+            let conflict_bytes = std::cell::RefCell::new(Vec::new());
+            let external_conflict = || {
+                let ext = EndpointJournal::open(&folder).unwrap();
+                let wire = endpoint::SessionEvent {
+                    event_type: "turn/start".to_owned(),
+                    seq: 0,
+                    time: 1.0,
+                    data: schema::IJsonValue::parse_str(r#"{"turn":999}"#).unwrap(),
+                    ignorable: None,
+                    source_event_seqs: None,
+                    surface_op: None,
+                };
+                ext.append_kernel(vec![4], "turn-start", wire).unwrap();
+                *conflict_bytes.borrow_mut() = fs::read(folder.join("endpoint.jsonl")).unwrap();
+            };
+
+            let res = host.publish_appended_with_hooks(session, None, Some(&external_conflict));
+            assert!(
+                res.is_err(),
+                "conflicting concurrent write after empty-replace abort must fail closed"
+            );
+            assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 0);
+            assert_eq!(
+                fs::read(folder.join("endpoint.jsonl")).unwrap(),
+                *conflict_bytes.borrow(),
+                "stale snapshot must never overwrite concurrent writer's conflicting bytes"
+            );
+            host.shutdown();
+        }
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn offline_atomic_rebuild_skips_partial_cache_live_worker_torn_tail_and_stream_prefix() {
+        // 1. Partial v8 cache (pre_tail.rows > 0) must not enter atomic empty rebuild.
+        {
+            let root = tempfile::tempdir().unwrap();
+            let session = "018f0000-0000-7000-8000-000000000191";
+            let folder = root.path().join("threads").join(session);
+            fs::create_dir_all(folder.join("assets")).unwrap();
+            let ledger = folder.join("main.jsonl");
+            let (base, seq) = build_turns_ledger(session, 2);
+            fs::write(&ledger, encode_jsonl(&base)).unwrap();
+
+            let ref_dir = tempfile::tempdir().unwrap();
+            let ref_journal = EndpointJournal::open(ref_dir.path()).unwrap();
+            let scan =
+                scan_valid_prefix(encode_jsonl(&base[..5]).as_bytes(), schema::READER_VERSION);
+            Projector::default()
+                .reconcile(&scan.projection.unwrap().events, &ref_journal)
+                .unwrap();
+            fs::copy(
+                ref_dir.path().join("endpoint.jsonl"),
+                folder.join("endpoint.jsonl"),
+            )
+            .unwrap();
+
+            let host = ProductionProcessHost::open(
+                root.path(),
+                std::env::current_exe().unwrap(),
+                "test-build",
+                root.path().join("missing-agent"),
+            )
+            .unwrap();
+            host.release_for_test(session);
+            host.publish_appended(session).unwrap();
+            assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 0);
+            let rows = EndpointJournal::open(&folder).unwrap().records().unwrap();
+            assert_eq!(rows.len(), 12);
+            assert!(seq > 0);
+            host.shutdown();
+        }
+
+        // 2. Live worker owning the session must skip atomic empty rebuild.
+        {
+            let root = tempfile::tempdir().unwrap();
+            let project_root = tempfile::tempdir().unwrap();
+            let workspace = project_root.path().to_path_buf();
+            fs::create_dir_all(&workspace).unwrap();
+            write_test_execution_config(
+                root.path(),
+                json!({"format":1,"revision":1,"id":"ws","name":"ws","cwd":[workspace],
+                    "policy":{"allowed_tools":[],"writable_roots":[],"network":false}}),
+            );
+            let bin = root.path().join("fake-worker");
+            fs::write(
+                &bin,
+                "#!/bin/sh\nprintf '%s\\n' '{\"hello\":{\"max\":2,\"min\":2,\"proto\":\"tekes-worker\"}}'\nwhile IFS= read -r _; do :; done\n",
+            )
+            .unwrap();
+            fs::set_permissions(&bin, fs::Permissions::from_mode(0o700)).unwrap();
+            let helper = root.path().join("tekes-helper");
+            fs::write(&helper, "#!/bin/sh\nexit 0\n").unwrap();
+            fs::set_permissions(&helper, fs::Permissions::from_mode(0o700)).unwrap();
+            let session = "018f0000-0000-7000-8000-000000000192";
+            let folder = root.path().join("threads").join(session);
+            fs::create_dir_all(folder.join("assets")).unwrap();
+            let ledger = folder.join("main.jsonl");
+            write_test_genesis(&ledger, session);
+
+            let host = ProductionProcessHost::open(
+                root.path(),
+                &bin,
+                "test-build",
+                root.path().join("missing-agent"),
+            )
+            .unwrap();
+            let worker = host
+                .spawn_worker_at(session, session, ledger.clone(), None)
+                .unwrap();
+            assert!(worker.alive.load(Ordering::Acquire));
+            host.workers.lock().unwrap().insert(session.into(), worker);
+            host.publish_appended(session).unwrap();
+            assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 0);
+            host.shutdown();
+        }
+
+        // 3. Torn tail in main.jsonl (clean_read == false) must skip atomic empty rebuild.
+        {
+            let root = tempfile::tempdir().unwrap();
+            let session = "018f0000-0000-7000-8000-000000000193";
+            let folder = root.path().join("threads").join(session);
+            fs::create_dir_all(folder.join("assets")).unwrap();
+            let ledger = folder.join("main.jsonl");
+            let (base, _) = build_turns_ledger(session, 2);
+            let mut content = encode_jsonl(&base);
+            content.push_str("{\"torn\":");
+            fs::write(&ledger, content).unwrap();
+
+            let host = ProductionProcessHost::open(
+                root.path(),
+                std::env::current_exe().unwrap(),
+                "test-build",
+                root.path().join("missing-agent"),
+            )
+            .unwrap();
+            host.release_for_test(session);
+            host.publish_appended(session).unwrap();
+            assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 0);
+            host.shutdown();
+        }
+
+        // 4. publish_frame (stream prefix) with empty journal must skip atomic empty rebuild.
+        {
+            let root = tempfile::tempdir().unwrap();
+            let session = "018f0000-0000-7000-8000-000000000194";
+            let folder = root.path().join("threads").join(session);
+            fs::create_dir_all(folder.join("assets")).unwrap();
+            let ledger = folder.join("main.jsonl");
+            let (base, seq) = build_turns_ledger(session, 1);
+            let mut lines = base;
+            lines.push(json!({"v":1,"seq":seq+1,"ts":"2026-08-28T00:00:03.000Z","kind":"input","content":[{"type":"text","text":"q2"}],"origin_key":"k-2","origin_tuple":{"principal":"p","client":"c","target":session,"op":"session.prompt","key":"k-2"}}));
+            lines.push(json!({"v":1,"seq":seq+2,"ts":"2026-08-28T00:00:03.000Z","kind":"run_start","run":"r-2","mode":"ordinary","binary":"w","config_digest":"cfg","instruction_digest":"ins","policy":"p","recovery_ordinal":0}));
+            lines.push(json!({"v":1,"seq":seq+3,"ts":"2026-08-28T00:00:03.000Z","turn":2,"kind":"turn_open","trigger":{"inputs":[seq+1]}}));
+            lines.push(json!({"v":1,"seq":seq+4,"ts":"2026-08-28T00:00:03.000Z","kind":"epoch","id":"e-2","adapter":"fake","model":"m","reason":"initial","renderer":1,"system":{"asset":"sha256-aa","digest":"d"},"tools":{"asset":"sha256-td","digest":"td"}}));
+            lines.push(json!({"v":1,"seq":seq+5,"ts":"2026-08-28T00:00:03.000Z","turn":2,"kind":"attempt","attempt":"a-2-0","epoch":"e-2","request":{"asset":"sha256-abababababababababababababababababababababababababababababababab","bytes":64},"wire_digest":"wd","admits":[{"from":seq+1,"to":seq+1}]}));
+            fs::write(&ledger, encode_jsonl(&lines)).unwrap();
+
+            let host = ProductionProcessHost::open(
+                root.path(),
+                std::env::current_exe().unwrap(),
+                "test-build",
+                root.path().join("missing-agent"),
+            )
+            .unwrap();
+            host.publish_frame(
+                session,
+                Frame {
+                    attempt: "a-2-0".to_owned(),
+                    channel: FrameChannel::Text,
+                    block: 0,
+                    delta: "hi".to_owned(),
+                    call_id: None,
+                    name: None,
+                    arguments_complete: None,
+                    ledger_seq: Some(seq + 5),
+                },
+            )
+            .unwrap();
+            assert_eq!(host.atomic_empty_rebuilds.load(Ordering::Relaxed), 0);
+            host.shutdown();
+        }
     }
 }

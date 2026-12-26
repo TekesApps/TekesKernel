@@ -220,7 +220,13 @@ pub(crate) fn append_provider_terminal_error(
             .provider_error
             .as_ref()
             .and_then(provider_error_detail)
-            .or_else(|| terminal.incomplete_reason.clone())
+            .or_else(|| {
+                terminal
+                    .incomplete_reason
+                    .as_deref()
+                    .filter(|s| !s.is_empty())
+                    .map(|s| format!("incomplete_reason={s}"))
+            })
             .map(|value| bounded_ledger_detail(&value))
     };
     let detail = match (terminal.http_status, detail) {
@@ -298,13 +304,12 @@ pub(crate) fn append_provider_failure(
     dialect: DialectId,
     eager: &EagerDispatch,
 ) -> Result<ProviderOutcome, Box<dyn std::error::Error>> {
-    let (classification, detail, recoverable, retry, settle) = match &failure {
-        ProviderFailure::AuthFailure { status, detail } => (
+    let (classification, code, detail, recoverable, retry, settle) = match &failure {
+        ProviderFailure::AuthFailure { status, .. } => (
             "provider_terminal",
-            detail.as_ref().map_or_else(
-                || format!("http_{status}"),
-                |detail| format!("http_{status}: {detail}"),
-            ),
+            (*status == 401).then_some("provider_auth_failed"),
+            // Do not persist raw upstream 401/403 response bodies in the local ledger.
+            format!("http_{status}"),
             false,
             false,
             Some(("error", Some("provider_terminal"))),
@@ -315,6 +320,7 @@ pub(crate) fn append_provider_failure(
             retry_after_seconds,
         } => (
             "rate_limit",
+            None,
             format!(
                 "http_{status}{}; retry_after_seconds={}",
                 detail
@@ -329,6 +335,7 @@ pub(crate) fn append_provider_failure(
         ),
         ProviderFailure::Transport { status, detail, .. } => (
             "transport",
+            None,
             status.map_or_else(
                 || detail.clone(),
                 |status| format!("http_{status}: {detail}"),
@@ -339,6 +346,7 @@ pub(crate) fn append_provider_failure(
         ),
         ProviderFailure::Malformed { detail } => (
             "provider_terminal",
+            None,
             format!("malformed_response: {detail}"),
             false,
             false,
@@ -346,6 +354,7 @@ pub(crate) fn append_provider_failure(
         ),
         ProviderFailure::Cancelled if cancellation.supervisor_lost() => (
             "transport",
+            None,
             "supervisor_lost".to_owned(),
             false,
             false,
@@ -353,12 +362,15 @@ pub(crate) fn append_provider_failure(
         ),
         ProviderFailure::Cancelled if cancellation.stop_requested() => (
             "transport",
+            None,
             "user_stop".to_owned(),
             false,
             false,
             Some(("interrupted", Some("user_stop"))),
         ),
-        ProviderFailure::Cancelled => ("transport", "cancelled".to_owned(), true, false, None),
+        ProviderFailure::Cancelled => {
+            ("transport", None, "cancelled".to_owned(), true, false, None)
+        }
     };
     let detail = bounded_ledger_detail(&detail);
     let mut error = json!({
@@ -366,6 +378,12 @@ pub(crate) fn append_provider_failure(
         "ts":options.event_timestamp(),"attempt":attempt,"recoverable":recoverable,
         "classification":classification,"detail":detail,"usage":usage_object(None)
     });
+    if let Some(code) = code {
+        error
+            .as_object_mut()
+            .expect("error object")
+            .insert("code".to_owned(), Value::String(code.to_owned()));
+    }
     if let ProviderFailure::Transport {
         partial_fragments: Some(partial),
         ..

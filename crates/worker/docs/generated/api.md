@@ -150,17 +150,17 @@ Includes pub, pub(crate), pub(super), and other restricted declarations; a pub m
 | [tekes-worker::turn_terminal::TerminalAppend](../../src/turn_terminal.rs#L86) | `pub(crate)` | not a function |
 | [tekes-worker::turn_terminal::append_terminal](../../src/turn_terminal.rs#L96) | `pub(crate)` | no resolved direct caller |
 | [tekes-worker::turn_terminal::append_provider_terminal_error](../../src/turn_terminal.rs#L192) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::append_context_overflow](../../src/turn_terminal.rs#L265) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::append_provider_failure](../../src/turn_terminal.rs#L291) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::ProviderAdmissionRetry](../../src/turn_terminal.rs#L445) | `pub(crate)` | not a function |
-| [tekes-worker::turn_terminal::wait_provider_admission](../../src/turn_terminal.rs#L459) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L499) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L531) | `pub(crate)` | [tekes-worker::turn_terminal::append_provider_terminal_error](../../src/turn_terminal.rs#L192); [tekes-worker::turn_terminal::append_provider_failure](../../src/turn_terminal.rs#L291) |
-| [tekes-worker::turn_terminal::usage_object](../../src/turn_terminal.rs#L553) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L575) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L595) | `pub(crate)` | [tekes-worker::turn_terminal::partial_carrier_for_eager_calls](../../src/turn_terminal.rs#L408); [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L575); [tekes-worker::turn_terminal::append_terminal](../../src/turn_terminal.rs#L96) |
-| [tekes-worker::turn_terminal::spill_json](../../src/turn_terminal.rs#L609) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::append_settle](../../src/turn_terminal.rs#L622) | `pub(crate)` | [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L499) |
+| [tekes-worker::turn_terminal::append_context_overflow](../../src/turn_terminal.rs#L271) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::append_provider_failure](../../src/turn_terminal.rs#L297) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::ProviderAdmissionRetry](../../src/turn_terminal.rs#L463) | `pub(crate)` | not a function |
+| [tekes-worker::turn_terminal::wait_provider_admission](../../src/turn_terminal.rs#L477) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L517) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L549) | `pub(crate)` | [tekes-worker::turn_terminal::append_provider_terminal_error](../../src/turn_terminal.rs#L192); [tekes-worker::turn_terminal::append_provider_failure](../../src/turn_terminal.rs#L297) |
+| [tekes-worker::turn_terminal::usage_object](../../src/turn_terminal.rs#L571) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L593) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L613) | `pub(crate)` | [tekes-worker::turn_terminal::partial_carrier_for_eager_calls](../../src/turn_terminal.rs#L426); [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L593); [tekes-worker::turn_terminal::append_terminal](../../src/turn_terminal.rs#L96) |
+| [tekes-worker::turn_terminal::spill_json](../../src/turn_terminal.rs#L627) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::append_settle](../../src/turn_terminal.rs#L640) | `pub(crate)` | [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L517) |
 | [tekes-worker::validation_runtime::JUDGE_SYSTEM](../../src/validation_runtime.rs#L6) | `pub(super)` | not a function |
 | [tekes-worker::validation_runtime::validator_workspace_paths](../../src/validation_runtime.rs#L8) | `pub(super)` | [tekes-worker::validation_runtime::ensure_validator](../../src/validation_runtime.rs#L1107); [tekes-worker::validation_runtime::activate_validator_profile](../../src/validation_runtime.rs#L135) |
 | [tekes-worker::validation_runtime::has_pending_validation](../../src/validation_runtime.rs#L107) | `pub(super)` | no resolved direct caller |

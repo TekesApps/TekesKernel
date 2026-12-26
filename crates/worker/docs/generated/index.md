@@ -46,14 +46,14 @@ File-derived paths below are lexical navigation, not a compiler-resolved module 
 | [crates/worker/src/lifecycle_hooks.rs](../../src/lifecycle_hooks.rs) | 11 | 135 | [Symbols and calls](src--lifecycle_hooks.md) |
 | [crates/worker/src/live_tests.rs](../../src/live_tests.rs) | 17 | 795 | [Symbols and calls](src--live_tests.md) |
 | [crates/worker/src/main.rs](../../src/main.rs) | 14 | 317 | [Symbols and calls](src--main.md) |
-| [crates/worker/src/provider_context_tests.rs](../../src/provider_context_tests.rs) | 221 | 5540 | [Symbols and calls](src--provider_context_tests.md) |
+| [crates/worker/src/provider_context_tests.rs](../../src/provider_context_tests.rs) | 222 | 5627 | [Symbols and calls](src--provider_context_tests.md) |
 | [crates/worker/src/provider_turn.rs](../../src/provider_turn.rs) | 35 | 640 | [Symbols and calls](src--provider_turn.md) |
 | [crates/worker/src/queue.rs](../../src/queue.rs) | 8 | 232 | [Symbols and calls](src--queue.md) |
 | [crates/worker/src/recovery.rs](../../src/recovery.rs) | 14 | 427 | [Symbols and calls](src--recovery.md) |
 | [crates/worker/src/result_presentation.rs](../../src/result_presentation.rs) | 16 | 158 | [Symbols and calls](src--result_presentation.md) |
 | [crates/worker/src/tool_backends.rs](../../src/tool_backends.rs) | 30 | 346 | [Symbols and calls](src--tool_backends.md) |
 | [crates/worker/src/tool_calls.rs](../../src/tool_calls.rs) | 6 | 145 | [Symbols and calls](src--tool_calls.md) |
-| [crates/worker/src/turn_terminal.rs](../../src/turn_terminal.rs) | 21 | 280 | [Symbols and calls](src--turn_terminal.md) |
+| [crates/worker/src/turn_terminal.rs](../../src/turn_terminal.rs) | 21 | 288 | [Symbols and calls](src--turn_terminal.md) |
 | [crates/worker/src/validation_runtime.rs](../../src/validation_runtime.rs) | 37 | 857 | [Symbols and calls](src--validation_runtime.md) |
 | [crates/worker/src/validation_tests.rs](../../src/validation_tests.rs) | 19 | 451 | [Symbols and calls](src--validation_tests.md) |
 | [crates/worker/src/web_search.rs](../../src/web_search.rs) | 14 | 159 | [Symbols and calls](src--web_search.md) |
