@@ -4062,7 +4062,7 @@ impl ProductionProcessHost {
                 match damage_under_lock(&ledger_path) {
                     DamageVerdict::Damaged(offset) => {
                         let reason = format!("main.jsonl: no valid record at byte {offset}");
-                        eprintln!("process-host-quarantined: session={session_id} {reason}");
+                        eprintln!("process-host-quarantined: {reason}");
                         self.catalog.mark_corrupt(session_id, &reason);
                         return Err(DaemonError::corrupt(format!("quarantined: {reason}")));
                     }
