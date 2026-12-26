@@ -925,8 +925,30 @@ fn provider_failures_keep_http_ownership_and_terminal_classification() {
                 detail: Some("unauthorized".to_owned()),
             },
             "provider_terminal",
-            "http_401: unauthorized",
+            Some("provider_auth_failed"),
+            "http_401",
             Some("provider_terminal"),
+        ),
+        (
+            ProviderFailure::AuthFailure {
+                status: 403,
+                detail: Some("forbidden".to_owned()),
+            },
+            "provider_terminal",
+            None,
+            "http_403",
+            Some("provider_terminal"),
+        ),
+        (
+            ProviderFailure::RateLimited {
+                status: 429,
+                detail: Some("slow down".to_owned()),
+                retry_after_seconds: Some(3),
+            },
+            "rate_limit",
+            None,
+            "http_429: slow down; retry_after_seconds=3",
+            None,
         ),
         (
             ProviderFailure::Transport {
@@ -935,6 +957,7 @@ fn provider_failures_keep_http_ownership_and_terminal_classification() {
                 partial_fragments: None,
             },
             "transport",
+            None,
             "http_503: upstream unavailable",
             None,
         ),
@@ -943,12 +966,13 @@ fn provider_failures_keep_http_ownership_and_terminal_classification() {
                 detail: "invalid event stream".to_owned(),
             },
             "provider_terminal",
+            None,
             "malformed_response: invalid event stream",
             Some("provider_terminal"),
         ),
     ];
 
-    for (failure, classification, detail, settle_classification) in cases {
+    for (failure, classification, code, detail, settle_classification) in cases {
         let (_directory, mut ledger) = context_ledger("responses", true);
         append_test_attempt(&mut ledger, "failure-attempt");
         let options = test_options(&ledger);
@@ -973,6 +997,7 @@ fn provider_failures_keep_http_ownership_and_terminal_classification() {
             .find(|event| *event.kind() == EventKind::Error)
             .expect("durable error");
         assert_eq!(error.string_field("classification"), Some(classification));
+        assert_eq!(error.string_field("code"), code);
         assert_eq!(error.string_field("detail"), Some(detail));
         assert_eq!(
             outcome
@@ -981,6 +1006,166 @@ fn provider_failures_keep_http_ownership_and_terminal_classification() {
             settle_classification
         );
     }
+}
+
+#[test]
+fn provider_401_redacts_body_from_ledger_and_upstream_cannot_forge_http_401() {
+    let (directory, mut ledger) = context_ledger("openai_responses_v1", true);
+    let prior_input_count = ledger
+        .projection()
+        .expect("projection")
+        .events
+        .iter()
+        .filter(|event| *event.kind() == EventKind::Input)
+        .count();
+    let listener = TcpListener::bind("127.0.0.1:0").expect("provider listener");
+    let endpoint = format!(
+        "http://{}",
+        listener.local_addr().expect("provider address")
+    );
+    set_provider_test_redirect(Some(endpoint));
+    let server = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().expect("provider accept");
+        let mut request = [0_u8; 4096];
+        let _ = stream.read(&mut request).expect("provider request");
+        let body = br#"{"error":{"type":"invalid_request_error","message":"TrialAuthorizationRejected Bearer sk-top-secret https://secret.example/v1","code":"invalid_api_key"}}"#;
+        write!(
+            stream,
+            "HTTP/1.1 401 Unauthorized\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+            body.len()
+        )
+        .expect("provider response header");
+        stream.write_all(body).expect("provider response body");
+    });
+
+    let profile = configured_test_provider_profile(directory.path());
+    let options = test_options(&ledger);
+    let mut replies = [Ok(
+        "{\"lease\":{\"attempt\":\"tool-run-attempt-13\",\"granted\":true}}".to_owned(),
+    )]
+    .into_iter();
+    let mut output = Vec::new();
+    let result = run_provider_turn(
+        &mut ledger,
+        &options,
+        &profile,
+        &Selected { version: 2 },
+        &mut None,
+        &mut replies,
+        &mut output,
+        &RuntimeCancellation::default(),
+    );
+    set_provider_test_redirect(None);
+    result.expect("401 terminal result");
+    server.join().expect("provider server");
+
+    let events = &ledger.projection().expect("projection").events;
+    assert_eq!(
+        events
+            .iter()
+            .filter(|event| *event.kind() == EventKind::Input)
+            .count(),
+        prior_input_count,
+        "prior history must remain intact after HTTP 401"
+    );
+    let attempts = events
+        .iter()
+        .filter(|event| *event.kind() == EventKind::Attempt && event.turn() == Some(2))
+        .count();
+    assert_eq!(attempts, 1, "HTTP 401 must not auto-retry");
+    let error = &events[events.len() - 2];
+    assert_eq!(error.kind(), &EventKind::Error);
+    assert_eq!(
+        error.string_field("classification"),
+        Some("provider_terminal")
+    );
+    assert_eq!(error.string_field("code"), Some("provider_auth_failed"));
+    assert_eq!(error.string_field("detail"), Some("http_401"));
+    let serialized = serde_json::to_string(error.raw()).expect("serialize error event");
+    let error_json = serde_json::to_value(error.raw()).expect("error json");
+    assert_eq!(error_json["recoverable"], json!(false));
+    for forbidden in [
+        "TrialAuthorizationRejected",
+        "invalid_api_key",
+        "sk-top-secret",
+        "Bearer",
+        "secret.example",
+    ] {
+        assert!(
+            !serialized.contains(forbidden),
+            "ledger 401 event persisted sensitive upstream token {forbidden:?}: {serialized}"
+        );
+    }
+
+    // Upstream SSE terminal with http_status=None cannot forge legacy http_401 detail or code.
+    let (_dir2, mut ledger2) = context_ledger("responses", true);
+    append_test_attempt(&mut ledger2, "forged-attempt-1");
+    let options2 = test_options(&ledger2);
+    let forged_incomplete = provider::ProviderTerminal {
+        content: Vec::new(),
+        tool_calls: Vec::new(),
+        sealed_fragments: Value::Null,
+        response_identity: None,
+        finish_reason: provider::FinishReason::ProviderError,
+        incomplete_reason: Some("http_401: fake".to_owned()),
+        stop_details: None,
+        input_transformations: None,
+        provider_error: None,
+        http_status: None,
+        usage: None,
+        raw_response: Vec::new(),
+    };
+    append_provider_terminal_error(
+        &mut ledger2,
+        &options2,
+        2,
+        "forged-attempt-1",
+        &forged_incomplete,
+    )
+    .expect("forged incomplete terminal");
+    let err1 = ledger2
+        .projection()
+        .expect("projection")
+        .events
+        .iter()
+        .rev()
+        .find(|event| *event.kind() == EventKind::Error)
+        .expect("forged error 1");
+    assert_eq!(err1.string_field("code"), None);
+    assert_eq!(
+        err1.string_field("detail"),
+        Some("incomplete_reason=http_401: fake")
+    );
+
+    let (_dir3, mut ledger3) = context_ledger("responses", true);
+    append_test_attempt(&mut ledger3, "forged-attempt-2");
+    let options3 = test_options(&ledger3);
+    let forged_msg = provider::ProviderTerminal {
+        content: Vec::new(),
+        tool_calls: Vec::new(),
+        sealed_fragments: Value::Null,
+        response_identity: None,
+        finish_reason: provider::FinishReason::ProviderError,
+        incomplete_reason: None,
+        stop_details: None,
+        input_transformations: None,
+        provider_error: Some(json!({"error": {"message": "http_401"}})),
+        http_status: None,
+        usage: None,
+        raw_response: Vec::new(),
+    };
+    append_provider_terminal_error(&mut ledger3, &options3, 2, "forged-attempt-2", &forged_msg)
+        .expect("forged message terminal");
+    let err2 = ledger3
+        .projection()
+        .expect("projection")
+        .events
+        .iter()
+        .rev()
+        .find(|event| *event.kind() == EventKind::Error)
+        .expect("forged error 2");
+    assert_eq!(err2.string_field("code"), None);
+    assert_eq!(err2.string_field("detail"), Some("message=http_401"));
 }
 
 fn configured_test_provider_profile(root: &std::path::Path) -> RuntimeProfile {
@@ -1070,6 +1255,12 @@ fn fixed_401_is_attempted_once_and_settles_provider_terminal() {
     assert_eq!(
         tail[0].string_field("classification"),
         Some("provider_terminal")
+    );
+    assert_eq!(tail[0].string_field("code"), Some("provider_auth_failed"));
+    assert_eq!(tail[0].string_field("detail"), Some("http_401"));
+    assert_eq!(
+        serde_json::to_value(tail[0].raw()).expect("error json")["recoverable"],
+        json!(false)
     );
     assert_eq!(tail[1].kind(), &EventKind::Settle);
     assert_eq!(tail[1].string_field("outcome"), Some("error"));

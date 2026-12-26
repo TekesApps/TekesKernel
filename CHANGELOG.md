@@ -6,6 +6,12 @@ workspace version in `Cargo.toml`.
 
 ## Unreleased
 
+## 0.9.27 - 2026-12-26
+
+### Fixed
+
+- Report provider authentication failures without exposing upstream response bodies. Rebuild older projection journals atomically on first open while preserving the source event ledger (Refs #188).
+
 ## 0.9.26 - 2026-12-17
 
 ### Changed

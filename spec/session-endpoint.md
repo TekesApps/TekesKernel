@@ -158,7 +158,10 @@ Opening `session-journal` is follow-first:
    empty journal).
 3. Read a message-aligned latest window frozen at that cut.
 4. Emit `snapshot` containing `sessionId`, `generation`, `throughSequence`,
-   `windowLimit`, `entries`, `hasMoreBefore`, and projections. The snapshot
+   `windowLimit`, `entries`, `hasMoreBefore`, `projections`, and
+   `historyRevision` (`"projection-v<JOURNAL_RECORD_VERSION>"`, matching the
+   durable `endpoint.jsonl` projection generation so clients re-baseline cleanly
+   across deterministic projection upgrades). The snapshot
    `projections` carry the thread's current `contextUsage` and `contextDetails`
    values with an `asOfSeq` that is a label clamped to `throughSequence` (a
    client rejects a projection beyond the frozen cut); it is not the context
@@ -308,13 +311,13 @@ clients re-baseline.
 Each line is canonical I-JSON plus LF:
 
 ```text
-{v: 7, event: SessionEvent, kernel_seqs: [int], slot: str}
+{v: 8, event: SessionEvent, kernel_seqs: [int], slot: str}
 ```
 
 `v` is the projection record version. It is bumped whenever the deterministic
 projection of an existing ledger changes bytes, including fixed error text (v3: durable reasoning folds
 into `assistant/message`; v4: `tool/result.error` is absent on success and a
-structured `{code, name}` on failure instead of a boolean; v6: exact user-stop errors carry a cancellation message; v7: `transport/supervisor_lost` projects `"The local runtime connection was lost before the provider response finished; the provider request outcome is unknown."`); a journal whose records carry an earlier `v` is
+structured `{code, name}` on failure instead of a boolean; v6: exact user-stop errors carry a cancellation message; v7: `transport/supervisor_lost` projects `"The local runtime connection was lost before the provider response finished; the provider request outcome is unknown."`; v8: provider HTTP `401` errors emit structured `code: "provider_auth_failed"`, `httpStatus: 401`, and `"Provider authentication failed (401). Check this provider's API key or credentials and retry."` without exposing upstream response bodies); a journal whose records carry an earlier `v` is
 retired when the folder is next opened and rebuilt from the ledger, its
 endpoint seqs are reassigned and clients re-baseline, exactly like the
 `endpoint-v2.jsonl` retirement. Only derived cache files are retired; semantic
