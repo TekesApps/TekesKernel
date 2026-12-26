@@ -13,9 +13,10 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | [endpoint::client_wire::jobs](../../src/client_wire.rs#L13) | function_item | `private` |  |
 | [endpoint::client_wire::projection](../../src/client_wire.rs#L16) | function_item | `private` |  |
 | [endpoint::client_wire::client_sync_frames](../../src/client_wire.rs#L20) | function_item | `pub` |  |
-| [endpoint::client_wire::client_mux_frames](../../src/client_wire.rs#L107) | function_item | `pub` |  |
-| [endpoint::client_wire::tests::control_replacements_keep_empty_arrays_to_clear_client_state](../../src/client_wire.rs#L130) | function_item | `private` | test; #[cfg(test)] |
-| [endpoint::client_wire::tests::actionable_resolution_preserves_zero_revision_and_public_identity](../../src/client_wire.rs#L157) | function_item | `private` | test; #[cfg(test)] |
+| [endpoint::client_wire::client_mux_frames](../../src/client_wire.rs#L108) | function_item | `pub` |  |
+| [endpoint::client_wire::tests::control_replacements_keep_empty_arrays_to_clear_client_state](../../src/client_wire.rs#L131) | function_item | `private` | test; #[cfg(test)] |
+| [endpoint::client_wire::tests::actionable_resolution_preserves_zero_revision_and_public_identity](../../src/client_wire.rs#L158) | function_item | `private` | test; #[cfg(test)] |
+| [endpoint::client_wire::tests::journal_snapshot_carries_projection_version_as_history_revision](../../src/client_wire.rs#L173) | function_item | `private` | test; #[cfg(test)] |
 
 ## Imports / reexports
 
@@ -63,20 +64,27 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 |---|---|---|---|
 | `client_sync_frames` | `frame.generation().to_string` | [22](../../src/client_wire.rs#L22) | receiver-type-required |
 | `client_sync_frames` | `frame.generation` | [22](../../src/client_wire.rs#L22) | receiver-type-required |
-| `client_sync_frames` | `values.extend` | [84](../../src/client_wire.rs#L84) | receiver-type-required |
-| `client_sync_frames` | `items                     .iter()                     .map` | [85](../../src/client_wire.rs#L85) | receiver-type-required |
-| `client_sync_frames` | `items                     .iter` | [85](../../src/client_wire.rs#L85) | receiver-type-required |
-| `client_sync_frames` | `frames         .into_iter()         .map(&#124;mut frame&#124; {             frame["generation"] = json!(generation);             frame         })         .collect` | [98](../../src/client_wire.rs#L98) | receiver-type-required |
-| `client_sync_frames` | `frames         .into_iter()         .map` | [98](../../src/client_wire.rs#L98) | receiver-type-required |
-| `client_sync_frames` | `frames         .into_iter` | [98](../../src/client_wire.rs#L98) | receiver-type-required |
-| `client_mux_frames` | `Ok` | [109](../../src/client_wire.rs#L109), [113](../../src/client_wire.rs#L113), [117](../../src/client_wire.rs#L117), [120](../../src/client_wire.rs#L120) | external-constructor-callback-or-unresolved |
-| `client_mux_frames` | `client_sync_frames(frame)             .into_iter()             .map(&#124;frame&#124; json!({"type":"stream","streamId":stream_id,"frame":frame}))             .collect` | [109](../../src/client_wire.rs#L109) | receiver-type-required |
-| `client_mux_frames` | `client_sync_frames(frame)             .into_iter()             .map` | [109](../../src/client_wire.rs#L109) | receiver-type-required |
-| `client_mux_frames` | `client_sync_frames(frame)             .into_iter` | [109](../../src/client_wire.rs#L109) | receiver-type-required |
-| `client_mux_frames` | `client_sync_frames` | [109](../../src/client_wire.rs#L109) | [endpoint::client_wire::client_sync_frames](../../src/client_wire.rs#L20) |
-| `control_replacements_keep_empty_arrays_to_clear_client_state` | `"session".into` | [134](../../src/client_wire.rs#L134) | receiver-type-required |
-| `control_replacements_keep_empty_arrays_to_clear_client_state` | `IJsonValue::parse(br#"{}"#).unwrap` | [137](../../src/client_wire.rs#L137) | receiver-type-required |
-| `control_replacements_keep_empty_arrays_to_clear_client_state` | `IJsonValue::parse` | [137](../../src/client_wire.rs#L137) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
-| `control_replacements_keep_empty_arrays_to_clear_client_state` | `client_sync_frames` | [140](../../src/client_wire.rs#L140) | external-constructor-callback-or-unresolved |
-| `actionable_resolution_preserves_zero_revision_and_public_identity` | `client_sync_frames` | [158](../../src/client_wire.rs#L158) | external-constructor-callback-or-unresolved |
-| `actionable_resolution_preserves_zero_revision_and_public_identity` | `"approval".into` | [160](../../src/client_wire.rs#L160) | receiver-type-required |
+| `client_sync_frames` | `values.extend` | [85](../../src/client_wire.rs#L85) | receiver-type-required |
+| `client_sync_frames` | `items                     .iter()                     .map` | [86](../../src/client_wire.rs#L86) | receiver-type-required |
+| `client_sync_frames` | `items                     .iter` | [86](../../src/client_wire.rs#L86) | receiver-type-required |
+| `client_sync_frames` | `frames         .into_iter()         .map(&#124;mut frame&#124; {             frame["generation"] = json!(generation);             frame         })         .collect` | [99](../../src/client_wire.rs#L99) | receiver-type-required |
+| `client_sync_frames` | `frames         .into_iter()         .map` | [99](../../src/client_wire.rs#L99) | receiver-type-required |
+| `client_sync_frames` | `frames         .into_iter` | [99](../../src/client_wire.rs#L99) | receiver-type-required |
+| `client_mux_frames` | `Ok` | [110](../../src/client_wire.rs#L110), [114](../../src/client_wire.rs#L114), [118](../../src/client_wire.rs#L118), [121](../../src/client_wire.rs#L121) | external-constructor-callback-or-unresolved |
+| `client_mux_frames` | `client_sync_frames(frame)             .into_iter()             .map(&#124;frame&#124; json!({"type":"stream","streamId":stream_id,"frame":frame}))             .collect` | [110](../../src/client_wire.rs#L110) | receiver-type-required |
+| `client_mux_frames` | `client_sync_frames(frame)             .into_iter()             .map` | [110](../../src/client_wire.rs#L110) | receiver-type-required |
+| `client_mux_frames` | `client_sync_frames(frame)             .into_iter` | [110](../../src/client_wire.rs#L110) | receiver-type-required |
+| `client_mux_frames` | `client_sync_frames` | [110](../../src/client_wire.rs#L110) | [endpoint::client_wire::client_sync_frames](../../src/client_wire.rs#L20) |
+| `control_replacements_keep_empty_arrays_to_clear_client_state` | `"session".into` | [135](../../src/client_wire.rs#L135) | receiver-type-required |
+| `control_replacements_keep_empty_arrays_to_clear_client_state` | `IJsonValue::parse(br#"{}"#).unwrap` | [138](../../src/client_wire.rs#L138) | receiver-type-required |
+| `control_replacements_keep_empty_arrays_to_clear_client_state` | `IJsonValue::parse` | [138](../../src/client_wire.rs#L138) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
+| `control_replacements_keep_empty_arrays_to_clear_client_state` | `client_sync_frames` | [141](../../src/client_wire.rs#L141) | external-constructor-callback-or-unresolved |
+| `actionable_resolution_preserves_zero_revision_and_public_identity` | `client_sync_frames` | [159](../../src/client_wire.rs#L159) | external-constructor-callback-or-unresolved |
+| `actionable_resolution_preserves_zero_revision_and_public_identity` | `"approval".into` | [161](../../src/client_wire.rs#L161) | receiver-type-required |
+| `journal_snapshot_carries_projection_version_as_history_revision` | `"s1".into` | [179](../../src/client_wire.rs#L179) | receiver-type-required |
+| `journal_snapshot_carries_projection_version_as_history_revision` | `IJsonValue::parse(br#"{"asOfSeq":0,"values":{}}"#).unwrap` | [184](../../src/client_wire.rs#L184) | receiver-type-required |
+| `journal_snapshot_carries_projection_version_as_history_revision` | `IJsonValue::parse` | [184](../../src/client_wire.rs#L184) | [schema::ijson::IJsonValue::parse](../../../schema/src/ijson.rs#L16) |
+| `journal_snapshot_carries_projection_version_as_history_revision` | `client_sync_frames` | [188](../../src/client_wire.rs#L188) | external-constructor-callback-or-unresolved |
+| `journal_snapshot_carries_projection_version_as_history_revision` | `client_mux_frames(&SessionMuxServerFrame::Stream {             stream_id: "journal:s1".into(),             frame,         })         .expect` | [196](../../src/client_wire.rs#L196) | receiver-type-required |
+| `journal_snapshot_carries_projection_version_as_history_revision` | `client_mux_frames` | [196](../../src/client_wire.rs#L196) | external-constructor-callback-or-unresolved |
+| `journal_snapshot_carries_projection_version_as_history_revision` | `"journal:s1".into` | [197](../../src/client_wire.rs#L197) | receiver-type-required |

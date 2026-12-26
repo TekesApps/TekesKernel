@@ -682,7 +682,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `remote_mux_loop` | `BTreeMap::<String, (u64, JoinHandle<()>)>::new` | [846](../../src/server.rs#L846) | external-constructor-callback-or-unresolved |
 | `remote_mux_loop` | `shared.drain.subscribe` | [848](../../src/server.rs#L848) | receiver-type-required |
 | `send_mux` | `endpoint::client_mux_frames(frame).map_err` | [1061](../../src/server.rs#L1061) | receiver-type-required |
-| `send_mux` | `endpoint::client_mux_frames` | [1061](../../src/server.rs#L1061) | [endpoint::client_wire::client_mux_frames](../../../endpoint/src/client_wire.rs#L107) |
+| `send_mux` | `endpoint::client_mux_frames` | [1061](../../src/server.rs#L1061) | [endpoint::client_wire::client_mux_frames](../../../endpoint/src/client_wire.rs#L108) |
 | `send_mux` | `serde_json_canonicalizer::to_vec(&frame).map_err` | [1062](../../src/server.rs#L1062) | receiver-type-required |
 | `send_mux` | `serde_json_canonicalizer::to_vec` | [1062](../../src/server.rs#L1062) | external-constructor-callback-or-unresolved |
 | `send_mux` | `bytes.len` | [1063](../../src/server.rs#L1063) | receiver-type-required |

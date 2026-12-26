@@ -47,6 +47,7 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | [tekes-supervisor::endpoint_carrier::LedgerSyncGate::system](../../src/endpoint_carrier.rs#L558) | function_item | `pub(crate)` |  |
 | [tekes-supervisor::endpoint_carrier::LedgerSyncGate::is_unsynced](../../src/endpoint_carrier.rs#L562) | function_item | `pub(crate)` |  |
 | [tekes-supervisor::endpoint_carrier::LedgerSyncGate::ensure_durable_bytes](../../src/endpoint_carrier.rs#L579) | function_item | `pub(crate)` |  |
+| [tekes-supervisor::endpoint_carrier::LedgerSyncGate::ensure_durable_bytes_with_identity](../../src/endpoint_carrier.rs#L584) | function_item | `pub(crate)` |  |
 | [tekes-supervisor::endpoint_carrier::LedgerSyncGate::read_durable_prefix](../../src/endpoint_carrier.rs#L634) | function_item | `pub(crate)` |  |
 | [tekes-supervisor::endpoint_carrier::ProductionCarrierStreams](../../src/endpoint_carrier.rs#L668) | struct_item | `pub` |  |
 | [tekes-supervisor::endpoint_carrier::CarrierStreamsInner](../../src/endpoint_carrier.rs#L672) | struct_item | `private` |  |
@@ -372,7 +373,7 @@ flowchart TD
 
 </details>
 
-<details><summary>Functions 21–40: 17 direct edges</summary>
+<details><summary>Functions 21–40: 18 direct edges</summary>
 
 ```mermaid
 flowchart TD
@@ -385,16 +386,16 @@ flowchart TD
   n6["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::with_description"]
   n7["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_sync_gate"]
   n8["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::sync_gate"]
-  n9["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_session_authority"]
-  n10["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_session_frame"]
-  n11["tekes-supervisor::endpoint_carrier::line_requests"]
-  n12["tekes-supervisor::endpoint_carrier::actionable_projection"]
-  n13["tekes-supervisor::endpoint_carrier::actionable_projection_mode"]
-  n14["tekes-supervisor::endpoint_carrier::internal_carrier"]
-  n15["tekes-supervisor::endpoint_carrier::LedgerSyncGate::new"]
-  n16["tekes-supervisor::endpoint_carrier::LedgerSyncGate::system"]
-  n17["tekes-supervisor::endpoint_carrier::LedgerSyncGate::is_unsynced"]
-  n18["tekes-supervisor::endpoint_carrier::LedgerSyncGate::ensure_durable_bytes"]
+  n9["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_session_frame"]
+  n10["tekes-supervisor::endpoint_carrier::line_requests"]
+  n11["tekes-supervisor::endpoint_carrier::actionable_projection"]
+  n12["tekes-supervisor::endpoint_carrier::actionable_projection_mode"]
+  n13["tekes-supervisor::endpoint_carrier::internal_carrier"]
+  n14["tekes-supervisor::endpoint_carrier::LedgerSyncGate::new"]
+  n15["tekes-supervisor::endpoint_carrier::LedgerSyncGate::system"]
+  n16["tekes-supervisor::endpoint_carrier::LedgerSyncGate::is_unsynced"]
+  n17["tekes-supervisor::endpoint_carrier::LedgerSyncGate::ensure_durable_bytes"]
+  n18["tekes-supervisor::endpoint_carrier::LedgerSyncGate::ensure_durable_bytes_with_identity"]
   n19["tekes-supervisor::endpoint_carrier::LedgerSyncGate::read_durable_prefix"]
   n20["tekes-supervisor::endpoint_carrier::read_queue_projection"]
   n21["tekes-supervisor::endpoint_carrier::queue_projection_is_older_than"]
@@ -406,26 +407,27 @@ flowchart TD
   n27["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::reconcile_actionables_from"]
   n5 --> n0
   n5 --> n6
-  n6 --> n16
-  n16 --> n15
-  n19 --> n18
+  n6 --> n15
+  n15 --> n14
+  n17 --> n18
+  n19 --> n17
   n22 --> n2
   n24 --> n1
+  n24 --> n12
   n24 --> n13
-  n24 --> n14
   n24 --> n27
-  n25 --> n12
+  n25 --> n11
   n25 --> n27
-  n26 --> n14
+  n26 --> n13
   n26 --> n27
   n27 --> n3
+  n27 --> n9
   n27 --> n10
-  n27 --> n11
 ```
 
 </details>
 
-<details><summary>Functions 41–60: 47 direct edges</summary>
+<details><summary>Functions 41–60: 46 direct edges</summary>
 
 ```mermaid
 flowchart TD
@@ -437,27 +439,27 @@ flowchart TD
   n5["store::platform::NamedLock::exclusive"]
   n6["store::tail::scan_valid_prefix"]
   n7["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::sync_gate"]
-  n8["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_session_admission"]
-  n9["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::archive_session"]
-  n10["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::session_authority"]
-  n11["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::live_sessions"]
-  n12["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_session_status"]
-  n13["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_workspace_changed"]
-  n14["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_session"]
-  n15["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_everywhere"]
-  n16["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_everywhere_with"]
-  n17["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::lacks_registration"]
-  n18["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::touch"]
-  n19["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::pinned_sessions"]
-  n20["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::claim_journal"]
-  n21["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::detach_for_archive"]
-  n22["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_host_frame"]
-  n23["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_session_frame"]
-  n24["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_queue_snapshot"]
-  n25["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_queue_projection_for_delivery"]
-  n26["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_for_publish"]
-  n27["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::update_control_cache"]
-  n28["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::update_control_frames"]
+  n8["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_session_authority"]
+  n9["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_session_admission"]
+  n10["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::archive_session"]
+  n11["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::session_authority"]
+  n12["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::live_sessions"]
+  n13["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_session_status"]
+  n14["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_workspace_changed"]
+  n15["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_session"]
+  n16["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_everywhere"]
+  n17["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_everywhere_with"]
+  n18["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::lacks_registration"]
+  n19["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::touch"]
+  n20["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::pinned_sessions"]
+  n21["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::claim_journal"]
+  n22["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::detach_for_archive"]
+  n23["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_host_frame"]
+  n24["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_session_frame"]
+  n25["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_queue_snapshot"]
+  n26["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_queue_projection_for_delivery"]
+  n27["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::attach_for_publish"]
+  n28["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::update_control_cache"]
   n29["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::next_rpc_id"]
   n30["tekes-supervisor::endpoint_carrier::load_mux_session"]
   n31["tekes-supervisor::endpoint_carrier::semantic_line_projection_mode"]
@@ -465,58 +467,57 @@ flowchart TD
   n33["tekes-supervisor::endpoint_carrier::read_queue_projection"]
   n34["tekes-supervisor::endpoint_carrier::queue_projection_is_older_than"]
   n35["tekes-supervisor::endpoint_carrier::public_queue_items"]
-  n9 --> n1
-  n9 --> n21
-  n9 --> n32
-  n11 --> n10
-  n12 --> n0
-  n12 --> n2
-  n12 --> n22
+  n10 --> n1
+  n10 --> n22
+  n10 --> n32
+  n12 --> n11
   n13 --> n0
   n13 --> n2
-  n13 --> n22
+  n13 --> n23
   n14 --> n0
   n14 --> n2
-  n14 --> n15
-  n14 --> n22
-  n14 --> n31
+  n14 --> n23
+  n15 --> n0
+  n15 --> n2
   n15 --> n16
+  n15 --> n23
+  n15 --> n31
   n16 --> n17
-  n16 --> n18
-  n16 --> n19
-  n16 --> n29
-  n16 --> n30
-  n16 --> n32
+  n17 --> n18
+  n17 --> n19
+  n17 --> n20
+  n17 --> n29
+  n17 --> n30
   n17 --> n32
-  n19 --> n11
-  n20 --> n19
-  n20 --> n32
-  n21 --> n0
-  n21 --> n2
-  n21 --> n3
-  n21 --> n22
+  n18 --> n32
+  n20 --> n12
+  n21 --> n20
   n21 --> n32
-  n22 --> n29
+  n22 --> n0
+  n22 --> n2
+  n22 --> n3
+  n22 --> n23
   n22 --> n32
-  n23 --> n26
-  n23 --> n27
   n23 --> n29
-  n24 --> n6
-  n24 --> n7
-  n24 --> n25
-  n25 --> n4
-  n25 --> n5
-  n25 --> n23
-  n25 --> n33
-  n25 --> n34
-  n25 --> n35
-  n26 --> n15
-  n27 --> n28
+  n23 --> n32
+  n24 --> n27
+  n24 --> n28
+  n24 --> n29
+  n25 --> n6
+  n25 --> n7
+  n25 --> n26
+  n26 --> n4
+  n26 --> n5
+  n26 --> n24
+  n26 --> n33
+  n26 --> n34
+  n26 --> n35
+  n27 --> n16
 ```
 
 </details>
 
-<details><summary>Functions 61–80: 60 direct edges</summary>
+<details><summary>Functions 61–80: 59 direct edges</summary>
 
 ```mermaid
 flowchart TD
@@ -537,26 +538,26 @@ flowchart TD
   n14["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::live_sessions"]
   n15["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::pinned_sessions"]
   n16["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_queue_snapshot"]
-  n17["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::update_control_frames"]
-  n18["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_durable_session_event"]
-  n19["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_durable_session_event_from_journal"]
-  n20["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::close_mux_generations"]
-  n21["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_legacy_mux"]
-  n22["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_host"]
-  n23["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::next_rpc_id"]
-  n24["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_all_context_projections"]
-  n25["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection"]
-  n26["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection_shared"]
-  n27["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection_locked"]
-  n28["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::session_items"]
-  n29["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::inventory_baseline"]
-  n30["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::inventory_row"]
-  n31["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::control_baseline"]
-  n32["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::actionables_baseline"]
-  n33["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::index_holds"]
-  n34["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::sessions_with_published_requests"]
-  n35["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::requests"]
-  n36["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::index_catalog_holds"]
+  n17["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::update_control_cache"]
+  n18["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::update_control_frames"]
+  n19["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_durable_session_event"]
+  n20["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::publish_durable_session_event_from_journal"]
+  n21["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::close_mux_generations"]
+  n22["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_legacy_mux"]
+  n23["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_host"]
+  n24["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::next_rpc_id"]
+  n25["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_all_context_projections"]
+  n26["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection"]
+  n27["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection_shared"]
+  n28["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::refresh_context_projection_locked"]
+  n29["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::session_items"]
+  n30["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::inventory_baseline"]
+  n31["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::inventory_row"]
+  n32["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::control_baseline"]
+  n33["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::actionables_baseline"]
+  n34["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::index_holds"]
+  n35["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::sessions_with_published_requests"]
+  n36["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::requests"]
   n37["tekes-supervisor::endpoint_carrier::active_session_ids"]
   n38["tekes-supervisor::endpoint_carrier::inventory_row"]
   n39["tekes-supervisor::endpoint_carrier::semantic_projection_with_gate"]
@@ -566,71 +567,70 @@ flowchart TD
   n43["tekes-supervisor::endpoint_carrier::public_queue_items"]
   n44["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::recover_actionables"]
   n45["tekes-supervisor::request_index::may_hold_requests"]
-  n17 --> n6
-  n17 --> n7
-  n17 --> n41
-  n18 --> n1
-  n18 --> n19
-  n19 --> n23
-  n20 --> n41
-  n21 --> n0
+  n17 --> n18
+  n18 --> n6
+  n18 --> n7
+  n18 --> n41
+  n19 --> n1
+  n19 --> n20
+  n20 --> n24
   n21 --> n41
-  n22 --> n4
+  n22 --> n0
   n22 --> n41
-  n24 --> n15
-  n24 --> n25
-  n24 --> n37
-  n24 --> n41
-  n25 --> n1
-  n25 --> n5
-  n25 --> n12
-  n25 --> n27
-  n25 --> n39
+  n23 --> n4
+  n23 --> n41
+  n25 --> n15
+  n25 --> n26
+  n25 --> n37
   n25 --> n41
+  n26 --> n1
   n26 --> n5
-  n26 --> n27
+  n26 --> n12
+  n26 --> n28
+  n26 --> n39
   n26 --> n41
-  n27 --> n2
-  n27 --> n6
-  n27 --> n9
-  n27 --> n10
-  n27 --> n17
-  n27 --> n23
+  n27 --> n5
+  n27 --> n28
   n27 --> n41
   n28 --> n2
-  n28 --> n13
-  n28 --> n14
-  n29 --> n3
-  n29 --> n28
-  n29 --> n38
+  n28 --> n6
+  n28 --> n9
+  n28 --> n10
+  n28 --> n18
+  n28 --> n24
+  n28 --> n41
+  n29 --> n2
+  n29 --> n13
+  n29 --> n14
   n30 --> n3
-  n30 --> n13
+  n30 --> n29
   n30 --> n38
-  n31 --> n7
-  n31 --> n8
-  n31 --> n11
-  n31 --> n12
+  n31 --> n3
   n31 --> n13
-  n31 --> n16
-  n31 --> n25
-  n31 --> n37
-  n31 --> n41
-  n31 --> n42
-  n31 --> n43
+  n31 --> n38
+  n32 --> n7
+  n32 --> n8
+  n32 --> n11
+  n32 --> n12
   n32 --> n13
-  n32 --> n33
-  n32 --> n34
+  n32 --> n16
+  n32 --> n26
   n32 --> n37
-  n32 --> n40
-  n32 --> n44
-  n32 --> n45
-  n36 --> n13
-  n36 --> n33
+  n32 --> n41
+  n32 --> n42
+  n32 --> n43
+  n33 --> n13
+  n33 --> n34
+  n33 --> n35
+  n33 --> n37
+  n33 --> n40
+  n33 --> n44
+  n33 --> n45
 ```
 
 </details>
 
-<details><summary>Functions 81–100: 37 direct edges</summary>
+<details><summary>Functions 81–100: 39 direct edges</summary>
 
 ```mermaid
 flowchart TD
@@ -649,75 +649,78 @@ flowchart TD
   n12["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::inventory_baseline"]
   n13["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::control_baseline"]
   n14["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::actionables_baseline"]
-  n15["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::index_unverified_and_archived"]
-  n16["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::examine"]
-  n17["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::fold_into_index"]
-  n18["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::verify_session_carrier"]
-  n19["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::verify_session"]
-  n20["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux_journal"]
-  n21["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::snapshot_projections"]
-  n22["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux"]
-  n23["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::mux_journal_page"]
-  n24["tekes-supervisor::endpoint_carrier::ProductionStream::map_source"]
-  n25["tekes-supervisor::endpoint_carrier::ProductionStream::recv"]
-  n26["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_stream"]
-  n27["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::stream_error"]
-  n28["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::mux_description"]
-  n29["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux_stream"]
-  n30["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::journal_page"]
-  n31["tekes-supervisor::endpoint_carrier::LeasedStream::recv"]
-  n32["tekes-supervisor::endpoint_carrier::LeasedStream::drop"]
-  n33["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::new"]
-  n34["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::capabilities"]
-  n35["tekes-supervisor::endpoint_carrier::active_session_ids"]
-  n36["tekes-supervisor::endpoint_carrier::load_mux_journal"]
-  n37["tekes-supervisor::endpoint_carrier::session_requests_mode"]
-  n38["tekes-supervisor::endpoint_carrier::poisoned"]
-  n39["tekes-supervisor::request_index::ledger_signature"]
-  n40["tekes-supervisor::request_index::children_may_hold_requests"]
-  n41["tekes-supervisor::request_index::may_hold_requests"]
-  n15 --> n4
-  n15 --> n7
-  n15 --> n16
-  n15 --> n35
-  n16 --> n17
-  n16 --> n39
-  n16 --> n40
-  n16 --> n41
-  n17 --> n37
-  n18 --> n7
-  n19 --> n18
-  n20 --> n0
-  n20 --> n2
-  n20 --> n3
+  n15["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::index_holds"]
+  n16["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::index_catalog_holds"]
+  n17["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::index_unverified_and_archived"]
+  n18["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::examine"]
+  n19["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::fold_into_index"]
+  n20["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::verify_session_carrier"]
+  n21["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::verify_session"]
+  n22["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux_journal"]
+  n23["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::snapshot_projections"]
+  n24["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux"]
+  n25["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::mux_journal_page"]
+  n26["tekes-supervisor::endpoint_carrier::ProductionStream::map_source"]
+  n27["tekes-supervisor::endpoint_carrier::ProductionStream::recv"]
+  n28["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_stream"]
+  n29["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::stream_error"]
+  n30["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::mux_description"]
+  n31["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::open_mux_stream"]
+  n32["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::journal_page"]
+  n33["tekes-supervisor::endpoint_carrier::LeasedStream::recv"]
+  n34["tekes-supervisor::endpoint_carrier::LeasedStream::drop"]
+  n35["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::new"]
+  n36["tekes-supervisor::endpoint_carrier::active_session_ids"]
+  n37["tekes-supervisor::endpoint_carrier::load_mux_journal"]
+  n38["tekes-supervisor::endpoint_carrier::session_requests_mode"]
+  n39["tekes-supervisor::endpoint_carrier::poisoned"]
+  n40["tekes-supervisor::request_index::ledger_signature"]
+  n41["tekes-supervisor::request_index::children_may_hold_requests"]
+  n42["tekes-supervisor::request_index::may_hold_requests"]
+  n16 --> n7
+  n16 --> n15
+  n17 --> n4
+  n17 --> n7
+  n17 --> n18
+  n17 --> n36
+  n18 --> n19
+  n18 --> n40
+  n18 --> n41
+  n18 --> n42
+  n19 --> n38
   n20 --> n7
-  n20 --> n8
-  n20 --> n11
-  n20 --> n18
-  n20 --> n21
-  n20 --> n36
-  n21 --> n5
-  n21 --> n6
-  n21 --> n38
-  n22 --> n9
-  n22 --> n10
-  n22 --> n12
-  n22 --> n13
-  n22 --> n14
+  n21 --> n20
+  n22 --> n0
+  n22 --> n2
+  n22 --> n3
+  n22 --> n7
+  n22 --> n8
+  n22 --> n11
   n22 --> n20
-  n23 --> n2
-  n23 --> n3
-  n23 --> n7
-  n23 --> n18
-  n23 --> n36
-  n24 --> n38
-  n25 --> n1
-  n27 --> n5
+  n22 --> n23
+  n22 --> n37
+  n23 --> n5
+  n23 --> n6
+  n23 --> n39
+  n24 --> n9
+  n24 --> n10
+  n24 --> n12
+  n24 --> n13
+  n24 --> n14
+  n24 --> n22
+  n25 --> n2
+  n25 --> n3
+  n25 --> n7
+  n25 --> n20
+  n25 --> n37
+  n26 --> n39
+  n27 --> n1
+  n29 --> n5
 ```
 
 </details>
 
-<details><summary>Functions 101–120: 19 direct edges</summary>
+<details><summary>Functions 101–120: 18 direct edges</summary>
 
 ```mermaid
 flowchart TD
@@ -731,55 +734,53 @@ flowchart TD
   n7["tekes-supervisor::endpoint_carrier::ProductionCarrierStreams::with_description"]
   n8["tekes-supervisor::endpoint_carrier::ProductionRespondAuthority::open"]
   n9["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::new"]
-  n10["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::extension_capabilities"]
-  n11["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::method_class"]
-  n12["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::validate_request"]
-  n13["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::reconcile_legacy_internal_prompt"]
-  n14["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::call"]
-  n15["tekes-supervisor::endpoint_carrier::lifecycle_target"]
-  n16["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::assemble"]
-  n17["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::host"]
-  n18["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::with_file_changes"]
-  n19["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::streams"]
-  n20["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::server"]
-  n21["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::into_server"]
-  n22["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::mark_ready"]
-  n23["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::finish_recovery"]
-  n24["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::begin_drain"]
-  n25["tekes-supervisor::endpoint_carrier::active_session_ids"]
-  n26["tekes-supervisor::endpoint_carrier::load_mux_journal"]
-  n27["tekes-supervisor::endpoint_carrier::load_mux_session"]
-  n28["tekes-supervisor::endpoint_carrier::inventory_row"]
-  n29["tekes-supervisor::endpoint_carrier::semantic_projection_with_gate"]
-  n30["tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate"]
-  n31["tekes-supervisor::endpoint_carrier::pending_session_requests_mode"]
-  n32["tekes-supervisor::endpoint_carrier::payload_session_id"]
-  n33["tekes-supervisor::file_leases::SessionFileTransfer::open"]
-  n34["transport::server::TransportServer::new"]
-  n14 --> n15
-  n15 --> n32
-  n16 --> n0
-  n16 --> n1
-  n16 --> n2
-  n16 --> n7
-  n16 --> n8
-  n16 --> n9
-  n16 --> n33
-  n16 --> n34
-  n23 --> n22
-  n25 --> n4
-  n26 --> n3
+  n10["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::capabilities"]
+  n11["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::extension_capabilities"]
+  n12["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::method_class"]
+  n13["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::validate_request"]
+  n14["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::reconcile_legacy_internal_prompt"]
+  n15["tekes-supervisor::endpoint_carrier::LifecycleCarrierHost::call"]
+  n16["tekes-supervisor::endpoint_carrier::lifecycle_target"]
+  n17["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::assemble"]
+  n18["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::host"]
+  n19["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::with_file_changes"]
+  n20["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::streams"]
+  n21["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::server"]
+  n22["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::into_server"]
+  n23["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::mark_ready"]
+  n24["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::finish_recovery"]
+  n25["tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::begin_drain"]
+  n26["tekes-supervisor::endpoint_carrier::active_session_ids"]
+  n27["tekes-supervisor::endpoint_carrier::load_mux_journal"]
+  n28["tekes-supervisor::endpoint_carrier::load_mux_session"]
+  n29["tekes-supervisor::endpoint_carrier::inventory_row"]
+  n30["tekes-supervisor::endpoint_carrier::pending_session_requests_mode"]
+  n31["tekes-supervisor::endpoint_carrier::payload_session_id"]
+  n32["tekes-supervisor::file_leases::SessionFileTransfer::open"]
+  n33["transport::server::TransportServer::new"]
+  n15 --> n16
+  n16 --> n31
+  n17 --> n0
+  n17 --> n1
+  n17 --> n2
+  n17 --> n7
+  n17 --> n8
+  n17 --> n9
+  n17 --> n32
+  n17 --> n33
+  n24 --> n23
   n26 --> n4
-  n27 --> n26
-  n27 --> n31
-  n28 --> n5
-  n28 --> n6
-  n29 --> n30
+  n27 --> n3
+  n27 --> n4
+  n28 --> n27
+  n28 --> n30
+  n29 --> n5
+  n29 --> n6
 ```
 
 </details>
 
-<details><summary>Functions 121–138: 19 direct edges</summary>
+<details><summary>Functions 121–139: 20 direct edges</summary>
 
 ```mermaid
 flowchart TD
@@ -788,43 +789,45 @@ flowchart TD
   n2["endpoint::types::validate_session_id"]
   n3["schema::ijson::IJsonValue::parse"]
   n4["store::tail::scan_valid_prefix"]
-  n5["tekes-supervisor::endpoint_carrier::semantic_line_projection_mode"]
-  n6["tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate"]
-  n7["tekes-supervisor::endpoint_carrier::line_requests"]
-  n8["tekes-supervisor::endpoint_carrier::session_requests_mode"]
-  n9["tekes-supervisor::endpoint_carrier::pending_session_requests_mode"]
-  n10["tekes-supervisor::endpoint_carrier::actionable_projection"]
-  n11["tekes-supervisor::endpoint_carrier::actionable_projection_mode"]
-  n12["tekes-supervisor::endpoint_carrier::validate_request_binding"]
-  n13["tekes-supervisor::endpoint_carrier::unresolved_hold_turn"]
-  n14["tekes-supervisor::endpoint_carrier::payload_session_id"]
-  n15["tekes-supervisor::endpoint_carrier::result_session_id"]
-  n16["tekes-supervisor::endpoint_carrier::route_failure"]
-  n17["tekes-supervisor::endpoint_carrier::public_question"]
-  n18["tekes-supervisor::endpoint_carrier::internal"]
-  n19["tekes-supervisor::endpoint_carrier::carrier_failure"]
-  n20["tekes-supervisor::endpoint_carrier::internal_carrier"]
-  n21["tekes-supervisor::endpoint_carrier::poisoned"]
-  n22["tekes-supervisor::endpoint_carrier::system_timestamp"]
-  n5 --> n6
-  n6 --> n2
-  n6 --> n4
-  n6 --> n18
-  n7 --> n0
-  n7 --> n1
-  n7 --> n3
-  n7 --> n18
-  n8 --> n2
-  n8 --> n5
-  n8 --> n7
-  n8 --> n18
+  n5["tekes-supervisor::endpoint_carrier::semantic_projection_with_gate"]
+  n6["tekes-supervisor::endpoint_carrier::semantic_line_projection_mode"]
+  n7["tekes-supervisor::endpoint_carrier::semantic_line_projection_with_gate"]
+  n8["tekes-supervisor::endpoint_carrier::line_requests"]
+  n9["tekes-supervisor::endpoint_carrier::session_requests_mode"]
+  n10["tekes-supervisor::endpoint_carrier::pending_session_requests_mode"]
+  n11["tekes-supervisor::endpoint_carrier::actionable_projection"]
+  n12["tekes-supervisor::endpoint_carrier::actionable_projection_mode"]
+  n13["tekes-supervisor::endpoint_carrier::validate_request_binding"]
+  n14["tekes-supervisor::endpoint_carrier::unresolved_hold_turn"]
+  n15["tekes-supervisor::endpoint_carrier::payload_session_id"]
+  n16["tekes-supervisor::endpoint_carrier::result_session_id"]
+  n17["tekes-supervisor::endpoint_carrier::route_failure"]
+  n18["tekes-supervisor::endpoint_carrier::public_question"]
+  n19["tekes-supervisor::endpoint_carrier::internal"]
+  n20["tekes-supervisor::endpoint_carrier::carrier_failure"]
+  n21["tekes-supervisor::endpoint_carrier::internal_carrier"]
+  n22["tekes-supervisor::endpoint_carrier::poisoned"]
+  n23["tekes-supervisor::endpoint_carrier::system_timestamp"]
+  n5 --> n7
+  n6 --> n7
+  n7 --> n2
+  n7 --> n4
+  n7 --> n19
+  n8 --> n0
+  n8 --> n1
+  n8 --> n3
+  n8 --> n19
+  n9 --> n2
+  n9 --> n6
   n9 --> n8
-  n10 --> n11
-  n11 --> n5
-  n11 --> n18
-  n17 --> n3
-  n17 --> n18
-  n19 --> n18
+  n9 --> n19
+  n10 --> n9
+  n11 --> n12
+  n12 --> n6
+  n12 --> n19
+  n18 --> n3
+  n18 --> n19
+  n20 --> n19
 ```
 
 </details>
@@ -987,32 +990,29 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `is_unsynced` | `self.synced             .lock()             .unwrap_or_else(std::sync::PoisonError::into_inner)             .get` | [569](../../src/endpoint_carrier.rs#L569) | receiver-type-required |
 | `is_unsynced` | `self.synced             .lock()             .unwrap_or_else` | [569](../../src/endpoint_carrier.rs#L569) | receiver-type-required |
 | `is_unsynced` | `self.synced             .lock` | [569](../../src/endpoint_carrier.rs#L569) | receiver-type-required |
-| `ensure_durable_bytes` | `fs::metadata` | [580](../../src/endpoint_carrier.rs#L580) | external-constructor-callback-or-unresolved |
-| `ensure_durable_bytes` | `metadata.dev` | [581](../../src/endpoint_carrier.rs#L581) | receiver-type-required |
-| `ensure_durable_bytes` | `metadata.ino` | [582](../../src/endpoint_carrier.rs#L582) | receiver-type-required |
-| `ensure_durable_bytes` | `metadata.len` | [583](../../src/endpoint_carrier.rs#L583) | receiver-type-required |
-| `ensure_durable_bytes` | `self             .synced             .lock()             .unwrap_or_else(std::sync::PoisonError::into_inner)             .get(path)             .copied` | [584](../../src/endpoint_carrier.rs#L584) | receiver-type-required |
-| `ensure_durable_bytes` | `self             .synced             .lock()             .unwrap_or_else(std::sync::PoisonError::into_inner)             .get` | [584](../../src/endpoint_carrier.rs#L584) | receiver-type-required |
-| `ensure_durable_bytes` | `self             .synced             .lock()             .unwrap_or_else` | [584](../../src/endpoint_carrier.rs#L584), [618](../../src/endpoint_carrier.rs#L618) | receiver-type-required |
-| `ensure_durable_bytes` | `self             .synced             .lock` | [584](../../src/endpoint_carrier.rs#L584), [618](../../src/endpoint_carrier.rs#L618) | receiver-type-required |
-| `ensure_durable_bytes` | `fs::read` | [595](../../src/endpoint_carrier.rs#L595) | external-constructor-callback-or-unresolved |
-| `ensure_durable_bytes` | `bytes.len` | [596](../../src/endpoint_carrier.rs#L596), [617](../../src/endpoint_carrier.rs#L617) | receiver-type-required |
-| `ensure_durable_bytes` | `self                         .synced                         .lock()                         .unwrap_or_else` | [599](../../src/endpoint_carrier.rs#L599) | receiver-type-required |
-| `ensure_durable_bytes` | `self                         .synced                         .lock` | [599](../../src/endpoint_carrier.rs#L599) | receiver-type-required |
-| `ensure_durable_bytes` | `guard.get(path).copied` | [603](../../src/endpoint_carrier.rs#L603), [622](../../src/endpoint_carrier.rs#L622) | receiver-type-required |
-| `ensure_durable_bytes` | `guard.get` | [603](../../src/endpoint_carrier.rs#L603), [622](../../src/endpoint_carrier.rs#L622) | receiver-type-required |
-| `ensure_durable_bytes` | `Some` | [603](../../src/endpoint_carrier.rs#L603) | external-constructor-callback-or-unresolved |
-| `ensure_durable_bytes` | `guard.insert` | [604](../../src/endpoint_carrier.rs#L604), [630](../../src/endpoint_carrier.rs#L630) | receiver-type-required |
-| `ensure_durable_bytes` | `path.to_path_buf` | [604](../../src/endpoint_carrier.rs#L604), [630](../../src/endpoint_carrier.rs#L630) | receiver-type-required |
-| `ensure_durable_bytes` | `Ok` | [607](../../src/endpoint_carrier.rs#L607), [631](../../src/endpoint_carrier.rs#L631) | external-constructor-callback-or-unresolved |
-| `ensure_durable_bytes` | `fs::File::open` | [610](../../src/endpoint_carrier.rs#L610) | external-constructor-callback-or-unresolved |
-| `ensure_durable_bytes` | `file.metadata` | [611](../../src/endpoint_carrier.rs#L611) | receiver-type-required |
-| `ensure_durable_bytes` | `file_meta.dev` | [612](../../src/endpoint_carrier.rs#L612) | receiver-type-required |
-| `ensure_durable_bytes` | `file_meta.ino` | [613](../../src/endpoint_carrier.rs#L613) | receiver-type-required |
-| `ensure_durable_bytes` | `Vec::new` | [614](../../src/endpoint_carrier.rs#L614) | external-constructor-callback-or-unresolved |
-| `ensure_durable_bytes` | `file.read_to_end` | [615](../../src/endpoint_carrier.rs#L615) | receiver-type-required |
-| `ensure_durable_bytes` | `self.sync.full_sync` | [616](../../src/endpoint_carrier.rs#L616) | receiver-type-required |
-| `ensure_durable_bytes` | `cached_len.max` | [626](../../src/endpoint_carrier.rs#L626) | receiver-type-required |
+| `ensure_durable_bytes` | `self.ensure_durable_bytes_with_identity(path)             .map` | [580](../../src/endpoint_carrier.rs#L580) | receiver-type-required |
+| `ensure_durable_bytes` | `self.ensure_durable_bytes_with_identity` | [580](../../src/endpoint_carrier.rs#L580) | [tekes-supervisor::endpoint_carrier::LedgerSyncGate::ensure_durable_bytes_with_identity](../../src/endpoint_carrier.rs#L584) |
+| `ensure_durable_bytes_with_identity` | `fs::File::open` | [588](../../src/endpoint_carrier.rs#L588) | external-constructor-callback-or-unresolved |
+| `ensure_durable_bytes_with_identity` | `file.metadata` | [589](../../src/endpoint_carrier.rs#L589) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `file_meta.dev` | [590](../../src/endpoint_carrier.rs#L590) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `file_meta.ino` | [591](../../src/endpoint_carrier.rs#L591) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `Vec::new` | [592](../../src/endpoint_carrier.rs#L592) | external-constructor-callback-or-unresolved |
+| `ensure_durable_bytes_with_identity` | `file.read_to_end` | [593](../../src/endpoint_carrier.rs#L593) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `bytes.len` | [594](../../src/endpoint_carrier.rs#L594) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `self             .synced             .lock()             .unwrap_or_else(std::sync::PoisonError::into_inner)             .get(path)             .copied` | [595](../../src/endpoint_carrier.rs#L595) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `self             .synced             .lock()             .unwrap_or_else(std::sync::PoisonError::into_inner)             .get` | [595](../../src/endpoint_carrier.rs#L595) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `self             .synced             .lock()             .unwrap_or_else` | [595](../../src/endpoint_carrier.rs#L595), [618](../../src/endpoint_carrier.rs#L618) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `self             .synced             .lock` | [595](../../src/endpoint_carrier.rs#L595), [618](../../src/endpoint_carrier.rs#L618) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `self                     .synced                     .lock()                     .unwrap_or_else` | [607](../../src/endpoint_carrier.rs#L607) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `self                     .synced                     .lock` | [607](../../src/endpoint_carrier.rs#L607) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `guard.get(path).copied` | [611](../../src/endpoint_carrier.rs#L611), [622](../../src/endpoint_carrier.rs#L622) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `guard.get` | [611](../../src/endpoint_carrier.rs#L611), [622](../../src/endpoint_carrier.rs#L622) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `Some` | [611](../../src/endpoint_carrier.rs#L611) | external-constructor-callback-or-unresolved |
+| `ensure_durable_bytes_with_identity` | `guard.insert` | [612](../../src/endpoint_carrier.rs#L612), [630](../../src/endpoint_carrier.rs#L630) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `path.to_path_buf` | [612](../../src/endpoint_carrier.rs#L612), [630](../../src/endpoint_carrier.rs#L630) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `Ok` | [615](../../src/endpoint_carrier.rs#L615), [631](../../src/endpoint_carrier.rs#L631) | external-constructor-callback-or-unresolved |
+| `ensure_durable_bytes_with_identity` | `self.sync.full_sync` | [617](../../src/endpoint_carrier.rs#L617) | receiver-type-required |
+| `ensure_durable_bytes_with_identity` | `cached_len.max` | [626](../../src/endpoint_carrier.rs#L626) | receiver-type-required |
 | `read_durable_prefix` | `self.ensure_durable_bytes` | [635](../../src/endpoint_carrier.rs#L635) | [tekes-supervisor::endpoint_carrier::LedgerSyncGate::ensure_durable_bytes](../../src/endpoint_carrier.rs#L579) |
 | `read_durable_prefix` | `Ok` | [636](../../src/endpoint_carrier.rs#L636), [658](../../src/endpoint_carrier.rs#L658) | external-constructor-callback-or-unresolved |
 | `read_durable_prefix` | `fs::metadata` | [638](../../src/endpoint_carrier.rs#L638) | external-constructor-callback-or-unresolved |
