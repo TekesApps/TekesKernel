@@ -33,6 +33,18 @@ Kernel 是可以独立使用的文件型 Harness。命令行、备份工具、�
 - 核对同一份数据在独立解析器、Kernel 读取库和在线投影里的语义对应。对比的是来源与结果，不能要求投影逐行原样等同原始日志。线程目录的独立回放与整个数据根备份分开验证，Goal 等跨目录依赖不得漏报。授权查看原始内容不自动允许转发到模型或外部服务。
 - 验收样本至少包含一个有子线、目标、附件、一次批准和一次失败的真实可重放线程。停止所有桌面客户端后，独立程序从只读根还原事件和关联。重新联机能从同一线程接续，失联时不重发未核对的命令。新功能如果只能由一个桌面产品解释，文件契约仍未完成。
 
+<a id="hooks"></a>
+### 原生 Hooks 和外部消费者
+
+Kernel 保持原生协议与文件格式的所有权。外部可参考 [AgentKit 的统一语义](https://github.com/TekesApps/TekesAgentKit/blob/docs/p0-agent-workflows/docs/unified-hooks.md) 做适配。Kernel 不依赖该库，不要求 CLI 或第三方程序注册外部调度器。下列前两项为现有源码核对，清单和跨端验收仍是提案。
+
+- [format 1](../crates/tools/src/hook.rs) 由 [worker](../crates/worker/src/tool_calls.rs) 按获授权的指令快照装入。[工具管线](../crates/tools/src/pipeline.rs) 在执行前支持允许、拒绝、改写、询问。保留原 tool_call 和存在时的 effective_execution。执行后可注释或扣留结果。故障策略可放行或拒绝，不能只以「启用了 hook」证明强限制。
+- [format 2](../crates/tools/src/lifecycle_hook.rs) 的 [worker 实现](../crates/worker/src/lifecycle_hooks.rs) 区分 turn.before、context.prepare、tool.completed、context.before_compact、turn.settled。只有 context.prepare 返回上下文增补。外部处理者以 event_id 去重，已有成功收据与效果完成但未记账的崩溃窗口分开处理。
+- #192 需列明 hooks 来源与版本、冻结快照引用、生命周期基线与收据、原调用及实际执行记录的关联和敏感字段边界。离线读取既不触发回调，也不写基线或补齐收据。在线监听与文件读取同源时只核对事实。正在等待的审批必须向在线执行者确认。
+- #190 通过类型化服务操作返回真实仓库及 generation。收到工作区变化只能触发 inspect，不能隐式创建或回收。#191 的审批绑定所有变换后的参数和操作键。强制限制不能依赖可失败放行的回调。post 扣留结果后仍须查外部效果。
+
+**独立验收。** 使用不带 AgentKit 的命令行查看同一调用的原始参数、实际参数、授权引用、结果和生命周期收据。只读前后目录内容不变，普通聊天和既有钩子仍工作。再由外部消费者核对同一批事实，模拟重投不产生第二次外部操作。
+
 ### 下文的调用方含义
 
 「宿主」指使用 Kernel 公开服务的任意调用程序或组件，可以是独立 CLI、MCP 中继或工作区协调组件。Kernel 自己持有原生执行事实和服务端权限。调用方不需要另外实现 Session、运行日志、Git 结果库或审批状态机。工作树服务独立于会话使用，受限 MCP 也可单独协商。
