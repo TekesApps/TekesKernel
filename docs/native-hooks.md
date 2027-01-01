@@ -1,10 +1,10 @@
 # Kernel 原生 Hooks 与公开访问设计
 
-2027-01-01 · [#193](https://github.com/TekesApps/TekesKernel/issues/193) · 待办。本文提出目标和验收方案，未改变现行协议、配置、文件或运行行为。
+2027-01-01 · [#193](https://github.com/TekesApps/TekesKernel/issues/193) · 设计基线。原生 v1 已在独立候选上验证，尚未合入主线。本文保留原目标与验收方案。
 
 ## 1　先完成可独立使用的原生能力
 
-优先贯通两条消费路径。第一条是外部程序直接使用 Kernel，第二条是同一类程序通过 AgentKit 的 NativeSessionEndpoint 使用 Kernel。前者给出对照依据。任何只有经过 SDK 才成立的引擎保证，都要回到 Kernel 补齐。更高层的工作区、多角色和审阅只作为用例，验证完成后再决定组件边界。
+优先贯通两条消费路径。第一条是外部程序直接使用 Kernel，第二条是同一类程序通过 AgentKit 的 NativeSessionEndpoint 使用 Kernel。前者给出对照依据。任何只有经过 SDK 才成立的引擎保证，都要回到 Kernel 补齐。本地候选对照结果见 [#193](https://github.com/TekesApps/TekesKernel/issues/193)。[P0 复评](https://github.com/TekesApps/TekesAgentKit/blob/docs/p0-agent-workflows/docs/p0-component-boundaries.md)将工作区计划、多角色关系和版本接收留在可选组件。
 
 Kernel 负责原生事件的产生、执行顺序、取消、权限、等待、回执、落盘及可恢复边界。公开在线协议提供事实、干预和查询，获授权的外部程序也能独立读取公开文件。只读文件不触发脚本、决策、补写或自动修复。连接丢失和客户端自己尚未发送的请求仍由相应客户端报告，标明来源。Kernel 无须依赖 AgentKit 的类型、注册器或数据文件。
 

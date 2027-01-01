@@ -2,7 +2,10 @@
 
 2027-01-01 · 修订提案 · [#192](https://github.com/TekesApps/TekesKernel/issues/192)、[#190](https://github.com/TekesApps/TekesKernel/issues/190)、[#191](https://github.com/TekesApps/TekesKernel/issues/191) · 待办。本文定义目标和验收，不宣称新接口已可用。正式改动先更新 spec 与兼容样例。
 
-**当前优先级。** 先验证 [独立原生 Hooks #193](native-hooks.md) 与初始直接客户端，再对照 NativeSessionEndpoint。以下工作树和受限工具案例供检查原生边界，不要求先交付多仓组件、桌面中继或领域 Kit。文件清单中与原生事件、决策和恢复直接有关的部分随主线核对。
+**原生 Hooks 验收后复评。** [#193](https://github.com/TekesApps/TekesKernel/issues/193) 已在本地候选完成直连和 Native 透传对照。[五项 P0 的职责分解](https://github.com/TekesApps/TekesAgentKit/blob/docs/p0-agent-workflows/docs/p0-component-boundaries.md)保留两项执行端缺口。两项都应能从独立客户端使用，不依赖 AgentKit 的领域文件。
+
+- **#190** 现有 Git 与文件接口继续可用。受管单仓服务需要独立检查、准备、按键查询、切换有效写者和保守回收。服务核验实际仓库与授权代次，多仓计划留给调用者。guard 通过无法防止旧写者继续通过终端或其他工具写入。缺少实际写路径约束时只承诺协作占用。
+- **#191** 工具前后控制与原生操作可查询，仍须核对最终参数、许可和服务效果。受限操作若依赖持续强制条件，应由执行路径保障。已绑定等待失联时拒绝，不足以证明未来未绑定的请求也会拒绝。不得根据扣留结果宣称外部动作已经撤销。
 
 <a id="files"></a>
 ## 0　独立运行和完整外部访问
@@ -74,7 +77,10 @@ Kernel 保持原生协议与文件格式的所有权。外部可参考 [AgentKit
 | gitWorktreeInspect | 可选 treeId、预期起点引用 | 返回 repoId、精确 baseOid、分支占用、treeId、generation、当前 HEAD 和阻塞原因。对释放返回一次检查版本 |
 | gitWorktreePrepare | operationId、baseOid、可选 sourceRef、独立新 branch、授权代次 | 仅从已确认提交创建新分支和工作树。验证引用仍解析至 baseOid。不得复用或重置已有分支。返回 treeId、工作区引用、generation 与实际 HEAD |
 | gitWorktreeOperation | operationId | 只读返回原请求的状态和可见回执。仅在同一授权域可查询，未知或丢失不能当作未执行 |
+| gitWorktreeSetWriter（单独协商） | operationId、treeId、预期 generation、预期写者、目标写者或解除、授权引用 | 服务在锁内核对旧占用与停写依据，冲突则保持原状。成功返回新代次和有效写者，旧代次失效。解除占用保留目录 |
 | gitWorktreeRelease | 新 operationId、treeId、预期 generation、检查版本、预期 HEAD、宿主释放许可 | 在锁内重新核对后仅移除本服务创建且仍拥有的干净目录。保留分支，禁止强制移除或自动 prune |
+
+写者变更另需明确授权。inspect 同时返回当前受管占用或未知。只支持准备和释放的旧服务不接收写者变更。一次交接若只完成部分仓库，调用者必须重查全组，不能恢复旧引用。受管占用只约束核验该代次的路径。
 
 例如同一源库的两个 prepare 使用不同 operationId 和分支，自同一 baseOid 创建两个目标。一个分支被其他工作树占用时仅该请求失败，另一个的身份不会改变。新目录需经宿主重新注册为工作区才能用于后续工具执行，不自动扩大源会话权限。
 
