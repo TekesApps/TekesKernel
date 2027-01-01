@@ -231,8 +231,8 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `send_async` | `redacted.as_slice` | [357](../../src/http.rs#L357) | receiver-type-required |
 | `send_async` | `failure_body.as_slice` | [359](../../src/http.rs#L359) | receiver-type-required |
 | `send_async` | `dialect.map_or_else` | [361](../../src/http.rs#L361), [409](../../src/http.rs#L409), [532](../../src/http.rs#L532) | receiver-type-required |
-| `send_async` | `normalize_response` | [362](../../src/http.rs#L362), [533](../../src/http.rs#L533) | [provider::normalize::normalize_response](../../src/normalize.rs#L184) |
-| `send_async` | `normalize_dialect_response` | [363](../../src/http.rs#L363), [534](../../src/http.rs#L534) | [provider::normalize::normalize_dialect_response](../../src/normalize.rs#L218) |
+| `send_async` | `normalize_response` | [362](../../src/http.rs#L362), [533](../../src/http.rs#L533) | [provider::normalize::normalize_response](../../src/normalize.rs#L249) |
+| `send_async` | `normalize_dialect_response` | [363](../../src/http.rs#L363), [534](../../src/http.rs#L534) | [provider::normalize::normalize_dialect_response](../../src/normalize.rs#L283) |
 | `send_async` | `Some` | [367](../../src/http.rs#L367), [389](../../src/http.rs#L389), [407](../../src/http.rs#L407) | external-constructor-callback-or-unresolved |
 | `send_async` | `ProviderCompletion::Terminal` | [376](../../src/http.rs#L376), [530](../../src/http.rs#L530), [537](../../src/http.rs#L537) | external-constructor-callback-or-unresolved |
 | `send_async` | `response             .headers()             .get(reqwest::header::CONTENT_TYPE)             .and_then(&#124;value&#124; value.to_str().ok())             .is_some_and` | [403](../../src/http.rs#L403) | receiver-type-required |
@@ -242,7 +242,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `send_async` | `value.split(';').next` | [407](../../src/http.rs#L407) | receiver-type-required |
 | `send_async` | `value.split` | [407](../../src/http.rs#L407) | receiver-type-required |
 | `send_async` | `is_sse.then` | [408](../../src/http.rs#L408) | receiver-type-required |
-| `send_async` | `ProviderStreamDecoder::new` | [410](../../src/http.rs#L410) | [provider::normalize::ProviderStreamDecoder::new](../../src/normalize.rs#L751) |
+| `send_async` | `ProviderStreamDecoder::new` | [410](../../src/http.rs#L410) | [provider::normalize::ProviderStreamDecoder::new](../../src/normalize.rs#L828) |
 | `send_async` | `Instant::now` | [415](../../src/http.rs#L415), [506](../../src/http.rs#L506) | external-constructor-callback-or-unresolved |
 | `send_async` | `RESPONSE_IDLE.saturating_sub` | [423](../../src/http.rs#L423) | receiver-type-required |
 | `send_async` | `since_frame.elapsed` | [423](../../src/http.rs#L423) | receiver-type-required |

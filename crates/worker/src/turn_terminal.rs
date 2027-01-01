@@ -419,10 +419,12 @@ pub(crate) fn append_provider_failure(
 /// eagerly dispatching calls. Their `tool_call`/`tool_result` records are
 /// durable, so the retry replays each result; a provider that binds a call
 /// to the native items before it (DeepSeek thinking mode rejects a
-/// `function_call` without its `reasoning` item) needs those items verbatim,
-/// not the normalized `tool_call` projection. The carrier has the shape of
-/// `output.sealed`; it is written only when every eager call is in it, so the
-/// renderer can skip the eager `tool_call` records without losing a call.
+/// `function_call` without its `reasoning` item, and Gemini 3/4 requires
+/// `thoughtSignature` parts alongside replayed calls) needs those items
+/// verbatim, not the normalized `tool_call` projection. The carrier has the
+/// shape of `output.sealed`; it is written only when every eager call is in
+/// it, so the renderer can skip the eager `tool_call` records without losing
+/// a call.
 fn partial_carrier_for_eager_calls(
     ledger: &LockedLedger,
     dialect: DialectId,
@@ -432,19 +434,9 @@ fn partial_carrier_for_eager_calls(
     if eager.calls.is_empty() {
         return Ok(None);
     }
-    let Some(items) = partial.as_array() else {
+    let Some(sealed_calls) = provider::partial_fragment_call_ids(dialect, partial) else {
         return Ok(None);
     };
-    let sealed_calls = items
-        .iter()
-        .filter_map(|item| {
-            match item.get("type").and_then(Value::as_str)? {
-                "tool_use" => item.get("id"),
-                _ => item.get("call_id"),
-            }
-            .and_then(Value::as_str)
-        })
-        .collect::<BTreeSet<_>>();
     let complete = eager.calls.iter().all(|call| {
         let wire_id = eager.wire_ids.get(&call.call_id).unwrap_or(&call.call_id);
         sealed_calls.contains(wire_id.as_str())

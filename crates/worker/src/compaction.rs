@@ -1,6 +1,6 @@
 use super::*;
 
-pub(crate) const CONTEXT_RENDERER_VERSION: u64 = 3;
+pub(crate) const CONTEXT_RENDERER_VERSION: u64 = 4;
 
 pub(crate) fn auto_compact_for_turn(
     ledger: &mut LockedLedger,

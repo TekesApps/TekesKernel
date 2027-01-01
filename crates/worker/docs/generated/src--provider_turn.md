@@ -27,22 +27,22 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | [tekes-worker::provider_turn::ProviderLoopBudget](../../src/provider_turn.rs#L234) | struct_item | `private` |  |
 | [tekes-worker::provider_turn::ProviderRunContext](../../src/provider_turn.rs#L243) | struct_item | `pub(crate)` |  |
 | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) | function_item | `private` |  |
-| [tekes-worker::provider_turn::forward_provider_frame](../../src/provider_turn.rs#L1298) | function_item | `private` |  |
-| [tekes-worker::provider_turn::EagerDispatch](../../src/provider_turn.rs#L1352) | struct_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::EagerDispatch::contains](../../src/provider_turn.rs#L1362) | function_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::local_provider_call_id](../../src/provider_turn.rs#L1370) | function_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::repair_provider_call_arguments](../../src/provider_turn.rs#L1438) | function_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::localize_provider_frame](../../src/provider_turn.rs#L1457) | function_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::EagerReadyCall](../../src/provider_turn.rs#L1478) | struct_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::eager_dispatch_ready_call](../../src/provider_turn.rs#L1494) | function_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::append_provider_tool_call](../../src/provider_turn.rs#L1576) | function_item | `pub(crate)` | test; #[cfg(test)] |
-| [tekes-worker::provider_turn::append_provider_tool_call_with_wire_id](../../src/provider_turn.rs#L1587) | function_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::settle_provider_unavailable](../../src/provider_turn.rs#L1621) | function_item | `private` |  |
-| [tekes-worker::provider_turn::SelectedProviderFailure](../../src/provider_turn.rs#L1647) | enum_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::SelectedProviderFailure::detail](../../src/provider_turn.rs#L1656) | function_item | `private` |  |
-| [tekes-worker::provider_turn::selected_provider](../../src/provider_turn.rs#L1667) | function_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::current_turn_inputs](../../src/provider_turn.rs#L1699) | function_item | `pub(crate)` |  |
-| [tekes-worker::provider_turn::repair_dialect_tests::repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic](../../src/provider_turn.rs#L1730) | function_item | `private` | test; #[cfg(test)] |
+| [tekes-worker::provider_turn::forward_provider_frame](../../src/provider_turn.rs#L1300) | function_item | `private` |  |
+| [tekes-worker::provider_turn::EagerDispatch](../../src/provider_turn.rs#L1354) | struct_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::EagerDispatch::contains](../../src/provider_turn.rs#L1364) | function_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::local_provider_call_id](../../src/provider_turn.rs#L1372) | function_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::repair_provider_call_arguments](../../src/provider_turn.rs#L1440) | function_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::localize_provider_frame](../../src/provider_turn.rs#L1459) | function_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::EagerReadyCall](../../src/provider_turn.rs#L1480) | struct_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::eager_dispatch_ready_call](../../src/provider_turn.rs#L1496) | function_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::append_provider_tool_call](../../src/provider_turn.rs#L1578) | function_item | `pub(crate)` | test; #[cfg(test)] |
+| [tekes-worker::provider_turn::append_provider_tool_call_with_wire_id](../../src/provider_turn.rs#L1589) | function_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::settle_provider_unavailable](../../src/provider_turn.rs#L1623) | function_item | `private` |  |
+| [tekes-worker::provider_turn::SelectedProviderFailure](../../src/provider_turn.rs#L1649) | enum_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::SelectedProviderFailure::detail](../../src/provider_turn.rs#L1658) | function_item | `private` |  |
+| [tekes-worker::provider_turn::selected_provider](../../src/provider_turn.rs#L1669) | function_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::current_turn_inputs](../../src/provider_turn.rs#L1701) | function_item | `pub(crate)` |  |
+| [tekes-worker::provider_turn::repair_dialect_tests::repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic](../../src/provider_turn.rs#L1732) | function_item | `private` | test; #[cfg(test)] |
 
 ## Imports / reexports
 
@@ -162,16 +162,16 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run_provider_turn_inner` | `ledger         .projection()         .and_then` | [263](../../src/provider_turn.rs#L263) | receiver-type-required |
 | `run_provider_turn_inner` | `ledger         .projection` | [263](../../src/provider_turn.rs#L263), [280](../../src/provider_turn.rs#L280) | receiver-type-required |
 | `run_provider_turn_inner` | `budget         .wall_deadline         .is_some_and` | [267](../../src/provider_turn.rs#L267) | receiver-type-required |
-| `run_provider_turn_inner` | `Instant::now` | [269](../../src/provider_turn.rs#L269), [833](../../src/provider_turn.rs#L833) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `append_settle` | [271](../../src/provider_turn.rs#L271), [1084](../../src/provider_turn.rs#L1084), [1095](../../src/provider_turn.rs#L1095), [1257](../../src/provider_turn.rs#L1257) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `options.event_timestamp` | [273](../../src/provider_turn.rs#L273), [415](../../src/provider_turn.rs#L415), [966](../../src/provider_turn.rs#L966), [1086](../../src/provider_turn.rs#L1086), [1097](../../src/provider_turn.rs#L1097), [1259](../../src/provider_turn.rs#L1259) | receiver-type-required |
-| `run_provider_turn_inner` | `Some` | [276](../../src/provider_turn.rs#L276), [379](../../src/provider_turn.rs#L379), [463](../../src/provider_turn.rs#L463), [591](../../src/provider_turn.rs#L591), [625](../../src/provider_turn.rs#L625), [880](../../src/provider_turn.rs#L880), [940](../../src/provider_turn.rs#L940), [1089](../../src/provider_turn.rs#L1089), [1100](../../src/provider_turn.rs#L1100) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `Ok` | [278](../../src/provider_turn.rs#L278), [284](../../src/provider_turn.rs#L284), [288](../../src/provider_turn.rs#L288), [291](../../src/provider_turn.rs#L291), [297](../../src/provider_turn.rs#L297), [311](../../src/provider_turn.rs#L311), [543](../../src/provider_turn.rs#L543), [573](../../src/provider_turn.rs#L573), [594](../../src/provider_turn.rs#L594), [602](../../src/provider_turn.rs#L602), [611](../../src/provider_turn.rs#L611), [791](../../src/provider_turn.rs#L791), [950](../../src/provider_turn.rs#L950), [1053](../../src/provider_turn.rs#L1053), [1091](../../src/provider_turn.rs#L1091), [1102](../../src/provider_turn.rs#L1102), [1118](../../src/provider_turn.rs#L1118), [1169](../../src/provider_turn.rs#L1169), [1216](../../src/provider_turn.rs#L1216), [1219](../../src/provider_turn.rs#L1219), [1240](../../src/provider_turn.rs#L1240), [1264](../../src/provider_turn.rs#L1264), [1267](../../src/provider_turn.rs#L1267), [1275](../../src/provider_turn.rs#L1275) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `Instant::now` | [269](../../src/provider_turn.rs#L269), [835](../../src/provider_turn.rs#L835) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `append_settle` | [271](../../src/provider_turn.rs#L271), [1086](../../src/provider_turn.rs#L1086), [1097](../../src/provider_turn.rs#L1097), [1259](../../src/provider_turn.rs#L1259) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `options.event_timestamp` | [273](../../src/provider_turn.rs#L273), [416](../../src/provider_turn.rs#L416), [968](../../src/provider_turn.rs#L968), [1088](../../src/provider_turn.rs#L1088), [1099](../../src/provider_turn.rs#L1099), [1261](../../src/provider_turn.rs#L1261) | receiver-type-required |
+| `run_provider_turn_inner` | `Some` | [276](../../src/provider_turn.rs#L276), [379](../../src/provider_turn.rs#L379), [464](../../src/provider_turn.rs#L464), [593](../../src/provider_turn.rs#L593), [627](../../src/provider_turn.rs#L627), [882](../../src/provider_turn.rs#L882), [942](../../src/provider_turn.rs#L942), [1091](../../src/provider_turn.rs#L1091), [1102](../../src/provider_turn.rs#L1102) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `Ok` | [278](../../src/provider_turn.rs#L278), [284](../../src/provider_turn.rs#L284), [288](../../src/provider_turn.rs#L288), [291](../../src/provider_turn.rs#L291), [297](../../src/provider_turn.rs#L297), [311](../../src/provider_turn.rs#L311), [545](../../src/provider_turn.rs#L545), [575](../../src/provider_turn.rs#L575), [596](../../src/provider_turn.rs#L596), [604](../../src/provider_turn.rs#L604), [613](../../src/provider_turn.rs#L613), [793](../../src/provider_turn.rs#L793), [952](../../src/provider_turn.rs#L952), [1055](../../src/provider_turn.rs#L1055), [1093](../../src/provider_turn.rs#L1093), [1104](../../src/provider_turn.rs#L1104), [1120](../../src/provider_turn.rs#L1120), [1171](../../src/provider_turn.rs#L1171), [1218](../../src/provider_turn.rs#L1218), [1221](../../src/provider_turn.rs#L1221), [1242](../../src/provider_turn.rs#L1242), [1266](../../src/provider_turn.rs#L1266), [1269](../../src/provider_turn.rs#L1269), [1277](../../src/provider_turn.rs#L1277) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `ledger         .projection()         .is_some_and` | [280](../../src/provider_turn.rs#L280) | receiver-type-required |
 | `run_provider_turn_inner` | `recover_provider_attempt_for_ordinary` | [286](../../src/provider_turn.rs#L286) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `validation_runtime::advance` | [290](../../src/provider_turn.rs#L290), [1239](../../src/provider_turn.rs#L1239) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `selected_provider` | [293](../../src/provider_turn.rs#L293) | [tekes-worker::provider_turn::selected_provider](../../src/provider_turn.rs#L1667) |
-| `run_provider_turn_inner` | `settle_provider_unavailable` | [296](../../src/provider_turn.rs#L296), [310](../../src/provider_turn.rs#L310), [542](../../src/provider_turn.rs#L542), [572](../../src/provider_turn.rs#L572), [593](../../src/provider_turn.rs#L593), [597](../../src/provider_turn.rs#L597), [606](../../src/provider_turn.rs#L606), [1270](../../src/provider_turn.rs#L1270) | [tekes-worker::provider_turn::settle_provider_unavailable](../../src/provider_turn.rs#L1621) |
+| `run_provider_turn_inner` | `validation_runtime::advance` | [290](../../src/provider_turn.rs#L290), [1241](../../src/provider_turn.rs#L1241) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `selected_provider` | [293](../../src/provider_turn.rs#L293) | [tekes-worker::provider_turn::selected_provider](../../src/provider_turn.rs#L1669) |
+| `run_provider_turn_inner` | `settle_provider_unavailable` | [296](../../src/provider_turn.rs#L296), [310](../../src/provider_turn.rs#L310), [544](../../src/provider_turn.rs#L544), [574](../../src/provider_turn.rs#L574), [595](../../src/provider_turn.rs#L595), [599](../../src/provider_turn.rs#L599), [608](../../src/provider_turn.rs#L608), [1272](../../src/provider_turn.rs#L1272) | [tekes-worker::provider_turn::settle_provider_unavailable](../../src/provider_turn.rs#L1623) |
 | `run_provider_turn_inner` | `reason.detail` | [296](../../src/provider_turn.rs#L296) | receiver-type-required |
 | `run_provider_turn_inner` | `BuiltinManifest::compiled` | [300](../../src/provider_turn.rs#L300) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `manifest.validate` | [301](../../src/provider_turn.rs#L301) | receiver-type-required |
@@ -179,12 +179,12 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run_provider_turn_inner` | `ledger         .path()         .parent()         .ok_or` | [302](../../src/provider_turn.rs#L302) | receiver-type-required |
 | `run_provider_turn_inner` | `ledger         .path()         .parent` | [302](../../src/provider_turn.rs#L302) | receiver-type-required |
 | `run_provider_turn_inner` | `ledger         .path` | [302](../../src/provider_turn.rs#L302) | receiver-type-required |
-| `run_provider_turn_inner` | `provider::resolve_profile` | [307](../../src/provider_turn.rs#L307) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L749) |
+| `run_provider_turn_inner` | `provider::resolve_profile` | [307](../../src/provider_turn.rs#L307) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L753) |
 | `run_provider_turn_inner` | `resolved_profile.native_deferred_tools` | [318](../../src/provider_turn.rs#L318) | receiver-type-required |
 | `run_provider_turn_inner` | `assemble_tool_backends` | [321](../../src/provider_turn.rs#L321) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `execution_access_for_profile` | [326](../../src/provider_turn.rs#L326) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `session_permission_policy` | [328](../../src/provider_turn.rs#L328) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `credential.as_ref` | [331](../../src/provider_turn.rs#L331), [579](../../src/provider_turn.rs#L579), [915](../../src/provider_turn.rs#L915), [1203](../../src/provider_turn.rs#L1203) | receiver-type-required |
+| `run_provider_turn_inner` | `credential.as_ref` | [331](../../src/provider_turn.rs#L331), [581](../../src/provider_turn.rs#L581), [917](../../src/provider_turn.rs#L917), [1205](../../src/provider_turn.rs#L1205) | receiver-type-required |
 | `run_provider_turn_inner` | `DynamicToolDispatcher::new` | [340](../../src/provider_turn.rs#L340) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `dynamic_dispatcher.deferred_search_entries` | [341](../../src/provider_turn.rs#L341) | receiver-type-required |
 | `run_provider_turn_inner` | `deferred.is_empty` | [342](../../src/provider_turn.rs#L342) | receiver-type-required |
@@ -194,7 +194,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run_provider_turn_inner` | `ledger.next_seq` | [347](../../src/provider_turn.rs#L347) | receiver-type-required |
 | `run_provider_turn_inner` | `ToolPipeline::new` | [348](../../src/provider_turn.rs#L348) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `AssetStore::new` | [350](../../src/provider_turn.rs#L350) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `thread_folder.join` | [350](../../src/provider_turn.rs#L350), [555](../../src/provider_turn.rs#L555) | receiver-type-required |
+| `run_provider_turn_inner` | `thread_folder.join` | [350](../../src/provider_turn.rs#L350), [557](../../src/provider_turn.rs#L557) | receiver-type-required |
 | `run_provider_turn_inner` | `SecretScanner::default` | [351](../../src/provider_turn.rs#L351) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `catalog.extend` | [353](../../src/provider_turn.rs#L353) | receiver-type-required |
 | `run_provider_turn_inner` | `dynamic_dispatcher.provider_catalog_visible` | [353](../../src/provider_turn.rs#L353) | receiver-type-required |
@@ -206,377 +206,377 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run_provider_turn_inner` | `serde_json::to_value(schema)                         .ok()?                         .get("name")?                         .as_str` | [365](../../src/provider_turn.rs#L365) | receiver-type-required |
 | `run_provider_turn_inner` | `serde_json::to_value(schema)                         .ok()?                         .get` | [365](../../src/provider_turn.rs#L365) | receiver-type-required |
 | `run_provider_turn_inner` | `serde_json::to_value(schema)                         .ok` | [365](../../src/provider_turn.rs#L365) | receiver-type-required |
-| `run_provider_turn_inner` | `serde_json::to_value` | [365](../../src/provider_turn.rs#L365), [403](../../src/provider_turn.rs#L403) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `serde_json::to_value` | [365](../../src/provider_turn.rs#L365), [404](../../src/provider_turn.rs#L404) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `declared.contains` | [373](../../src/provider_turn.rs#L373) | receiver-type-required |
 | `run_provider_turn_inner` | `catalog.push` | [374](../../src/provider_turn.rs#L374) | receiver-type-required |
-| `run_provider_turn_inner` | `entry.content.clone` | [374](../../src/provider_turn.rs#L374), [392](../../src/provider_turn.rs#L392) | receiver-type-required |
+| `run_provider_turn_inner` | `entry.content.clone` | [374](../../src/provider_turn.rs#L374), [393](../../src/provider_turn.rs#L393) | receiver-type-required |
 | `run_provider_turn_inner` | `dynamic_catalog_revision` | [377](../../src/provider_turn.rs#L377) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `drop` | [378](../../src/provider_turn.rs#L378), [627](../../src/provider_turn.rs#L627), [657](../../src/provider_turn.rs#L657), [714](../../src/provider_turn.rs#L714), [790](../../src/provider_turn.rs#L790), [1011](../../src/provider_turn.rs#L1011), [1047](../../src/provider_turn.rs#L1047) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `drop` | [378](../../src/provider_turn.rs#L378), [629](../../src/provider_turn.rs#L629), [659](../../src/provider_turn.rs#L659), [716](../../src/provider_turn.rs#L716), [792](../../src/provider_turn.rs#L792), [1013](../../src/provider_turn.rs#L1013), [1049](../../src/provider_turn.rs#L1049) | external-constructor-callback-or-unresolved |
 | `run_provider_turn_inner` | `native_search_references` | [380](../../src/provider_turn.rs#L380) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `"tool_search".to_owned` | [388](../../src/provider_turn.rs#L388) | receiver-type-required |
-| `run_provider_turn_inner` | `deferred                     .iter()                     .map(&#124;entry&#124; provider::DeferredToolDefinition {                         schema: entry.content.clone(),                         schema_digest: entry.schema_digest.clone(),                     })                     .collect` | [389](../../src/provider_turn.rs#L389) | receiver-type-required |
-| `run_provider_turn_inner` | `deferred                     .iter()                     .map` | [389](../../src/provider_turn.rs#L389) | receiver-type-required |
-| `run_provider_turn_inner` | `deferred                     .iter` | [389](../../src/provider_turn.rs#L389) | receiver-type-required |
-| `run_provider_turn_inner` | `entry.schema_digest.clone` | [393](../../src/provider_turn.rs#L393) | receiver-type-required |
-| `run_provider_turn_inner` | `ijson` | [400](../../src/provider_turn.rs#L400) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `Value::Array` | [400](../../src/provider_turn.rs#L400) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `provider_catalog             .into_iter()             .map(&#124;value&#124; serde_json::to_value(value).expect("tool schema is JSON"))             .collect` | [401](../../src/provider_turn.rs#L401) | receiver-type-required |
-| `run_provider_turn_inner` | `provider_catalog             .into_iter()             .map` | [401](../../src/provider_turn.rs#L401) | receiver-type-required |
-| `run_provider_turn_inner` | `provider_catalog             .into_iter` | [401](../../src/provider_turn.rs#L401) | receiver-type-required |
-| `run_provider_turn_inner` | `serde_json::to_value(value).expect` | [403](../../src/provider_turn.rs#L403) | receiver-type-required |
-| `run_provider_turn_inner` | `current_turn_inputs` | [407](../../src/provider_turn.rs#L407) | [tekes-worker::provider_turn::current_turn_inputs](../../src/provider_turn.rs#L1699) |
-| `run_provider_turn_inner` | `validation_runtime::JUDGE_SYSTEM.to_owned` | [413](../../src/provider_turn.rs#L413) | receiver-type-required |
-| `run_provider_turn_inner` | `identity::resolve_preset` | [415](../../src/provider_turn.rs#L415) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `preset.render` | [416](../../src/provider_turn.rs#L416) | receiver-type-required |
-| `run_provider_turn_inner` | `resolved_profile.wire_model` | [417](../../src/provider_turn.rs#L417) | receiver-type-required |
-| `run_provider_turn_inner` | `profile.config.execution_cwd` | [418](../../src/provider_turn.rs#L418) | receiver-type-required |
-| `run_provider_turn_inner` | `effective_system` | [419](../../src/provider_turn.rs#L419) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `profile.bindings.goal_id.as_deref` | [421](../../src/provider_turn.rs#L421) | receiver-type-required |
-| `run_provider_turn_inner` | `goal_store_location` | [422](../../src/provider_turn.rs#L422) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `session_controls::read_goal` | [423](../../src/provider_turn.rs#L423) | [session-controls::read_goal](../../../session-controls/src/lib.rs#L366) |
-| `run_provider_turn_inner` | `provider::epoch_profile` | [444](../../src/provider_turn.rs#L444) | [provider::dialect::epoch_profile](../../../provider/src/dialect.rs#L848) |
-| `run_provider_turn_inner` | `profile.config.session_settings.as_ref` | [447](../../src/provider_turn.rs#L447) | receiver-type-required |
-| `run_provider_turn_inner` | `(!reset_epoch)         .then(&#124;&#124; {             latest_compatible_epoch(                 ledger,                 dialect,                 &model.id,                 &profile_digest,                 &tools_digest,                 CONTEXT_RENDERER_VERSION,             )         })         .flatten` | [450](../../src/provider_turn.rs#L450) | receiver-type-required |
-| `run_provider_turn_inner` | `(!reset_epoch)         .then` | [450](../../src/provider_turn.rs#L450) | receiver-type-required |
-| `run_provider_turn_inner` | `latest_compatible_epoch` | [452](../../src/provider_turn.rs#L452), [616](../../src/provider_turn.rs#L616) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `epoch.is_none` | [462](../../src/provider_turn.rs#L462) | receiver-type-required |
-| `run_provider_turn_inner` | `append_provider_epoch` | [463](../../src/provider_turn.rs#L463), [661](../../src/provider_turn.rs#L661), [716](../../src/provider_turn.rs#L716), [1059](../../src/provider_turn.rs#L1059), [1122](../../src/provider_turn.rs#L1122) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `ledger                         .projection()                         .map(&#124;p&#124; p.events.as_slice())                         .unwrap_or_default` | [472](../../src/provider_turn.rs#L472) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger                         .projection()                         .map` | [472](../../src/provider_turn.rs#L472) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger                         .projection` | [472](../../src/provider_turn.rs#L472) | receiver-type-required |
-| `run_provider_turn_inner` | `p.events.as_slice` | [474](../../src/provider_turn.rs#L474) | receiver-type-required |
-| `run_provider_turn_inner` | `events.iter().rev().find` | [476](../../src/provider_turn.rs#L476) | receiver-type-required |
-| `run_provider_turn_inner` | `events.iter().rev` | [476](../../src/provider_turn.rs#L476) | receiver-type-required |
-| `run_provider_turn_inner` | `events.iter` | [476](../../src/provider_turn.rs#L476) | receiver-type-required |
-| `run_provider_turn_inner` | `e.kind` | [476](../../src/provider_turn.rs#L476), [480](../../src/provider_turn.rs#L480) | receiver-type-required |
-| `run_provider_turn_inner` | `previous.is_some_and` | [477](../../src/provider_turn.rs#L477) | receiver-type-required |
-| `run_provider_turn_inner` | `events                             .iter()                             .any` | [478](../../src/provider_turn.rs#L478) | receiver-type-required |
-| `run_provider_turn_inner` | `events                             .iter` | [478](../../src/provider_turn.rs#L478) | receiver-type-required |
-| `run_provider_turn_inner` | `e.seq` | [480](../../src/provider_turn.rs#L480) | receiver-type-required |
-| `run_provider_turn_inner` | `epoch.seq` | [480](../../src/provider_turn.rs#L480) | receiver-type-required |
-| `run_provider_turn_inner` | `epoch_open_reason` | [482](../../src/provider_turn.rs#L482) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `epoch.expect` | [494](../../src/provider_turn.rs#L494) | receiver-type-required |
-| `run_provider_turn_inner` | `hooks.observe` | [498](../../src/provider_turn.rs#L498) | receiver-type-required |
-| `run_provider_turn_inner` | `project_provider_context_mode` | [501](../../src/provider_turn.rs#L501) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `native_tools.is_some` | [501](../../src/provider_turn.rs#L501) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger.sync_prefix` | [503](../../src/provider_turn.rs#L503) | receiver-type-required |
-| `run_provider_turn_inner` | `hooks.prepare` | [504](../../src/provider_turn.rs#L504) | receiver-type-required |
-| `run_provider_turn_inner` | `context.items.push` | [505](../../src/provider_turn.rs#L505) | receiver-type-required |
-| `run_provider_turn_inner` | `IJsonValue::parse` | [505](../../src/provider_turn.rs#L505) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `serde_json::to_vec` | [505](../../src/provider_turn.rs#L505) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `context.items.is_empty` | [510](../../src/provider_turn.rs#L510) | receiver-type-required |
-| `run_provider_turn_inner` | `context.continuation_id.is_none` | [510](../../src/provider_turn.rs#L510) | receiver-type-required |
-| `run_provider_turn_inner` | `Err` | [514](../../src/provider_turn.rs#L514), [777](../../src/provider_turn.rs#L777), [948](../../src/provider_turn.rs#L948), [1012](../../src/provider_turn.rs#L1012), [1212](../../src/provider_turn.rs#L1212), [1222](../../src/provider_turn.rs#L1222) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `format!("turn {turn} rendered no model-visible context").into` | [514](../../src/provider_turn.rs#L514) | receiver-type-required |
-| `run_provider_turn_inner` | `attempt.clone` | [518](../../src/provider_turn.rs#L518), [585](../../src/provider_turn.rs#L585), [746](../../src/provider_turn.rs#L746), [1019](../../src/provider_turn.rs#L1019) | receiver-type-required |
-| `run_provider_turn_inner` | `resolved_profile.target.clone` | [519](../../src/provider_turn.rs#L519) | receiver-type-required |
-| `run_provider_turn_inner` | `provider_config.endpoint.clone` | [520](../../src/provider_turn.rs#L520) | receiver-type-required |
-| `run_provider_turn_inner` | `profile_value.clone` | [521](../../src/provider_turn.rs#L521) | receiver-type-required |
-| `run_provider_turn_inner` | `context.continuation_id.clone` | [522](../../src/provider_turn.rs#L522) | receiver-type-required |
-| `run_provider_turn_inner` | `tool_catalog.clone` | [524](../../src/provider_turn.rs#L524) | receiver-type-required |
-| `run_provider_turn_inner` | `native_tools.as_ref` | [527](../../src/provider_turn.rs#L527) | receiver-type-required |
-| `run_provider_turn_inner` | `provider::prepare_with_native_deferred_tools` | [528](../../src/provider_turn.rs#L528) | [provider::request::prepare_with_native_deferred_tools](../../../provider/src/request.rs#L144) |
-| `run_provider_turn_inner` | `prepare` | [532](../../src/provider_turn.rs#L532) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `provider_context_tests::prepare_live_choice` | [536](../../src/provider_turn.rs#L536) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `options.provider_test_redirect.as_deref` | [546](../../src/provider_turn.rs#L546) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .path()             .parent()             .ok_or` | [551](../../src/provider_turn.rs#L551) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .path()             .parent` | [551](../../src/provider_turn.rs#L551) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .path` | [551](../../src/provider_turn.rs#L551) | receiver-type-required |
-| `run_provider_turn_inner` | `store::AssetStore::new(thread_folder.join("assets"))?.publish` | [555](../../src/provider_turn.rs#L555) | receiver-type-required |
-| `run_provider_turn_inner` | `store::AssetStore::new` | [555](../../src/provider_turn.rs#L555) | [store::asset::AssetStore::new](../../../store/src/asset.rs#L27) |
-| `run_provider_turn_inner` | `std::env::var` | [559](../../src/provider_turn.rs#L559), [836](../../src/provider_turn.rs#L836), [956](../../src/provider_turn.rs#L956) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `fs::write` | [560](../../src/provider_turn.rs#L560), [869](../../src/provider_turn.rs#L869), [958](../../src/provider_turn.rs#L958) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `PathBuf::from(directory).join` | [561](../../src/provider_turn.rs#L561), [839](../../src/provider_turn.rs#L839), [959](../../src/provider_turn.rs#L959) | receiver-type-required |
-| `run_provider_turn_inner` | `PathBuf::from` | [561](../../src/provider_turn.rs#L561), [839](../../src/provider_turn.rs#L839), [959](../../src/provider_turn.rs#L959) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `PROVIDER_TEST_REDIRECT.with` | [566](../../src/provider_turn.rs#L566) | receiver-type-required |
-| `run_provider_turn_inner` | `slot.borrow().clone` | [566](../../src/provider_turn.rs#L566) | receiver-type-required |
-| `run_provider_turn_inner` | `slot.borrow` | [566](../../src/provider_turn.rs#L566) | receiver-type-required |
-| `run_provider_turn_inner` | `thread_transport_endpoint.as_deref().or` | [568](../../src/provider_turn.rs#L568) | receiver-type-required |
-| `run_provider_turn_inner` | `thread_transport_endpoint.as_deref` | [568](../../src/provider_turn.rs#L568) | receiver-type-required |
-| `run_provider_turn_inner` | `endpoint_origin` | [569](../../src/provider_turn.rs#L569) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `Arc::clone` | [576](../../src/provider_turn.rs#L576), [848](../../src/provider_turn.rs#L848) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `client             .lock()             .map_err(&#124;_&#124; "credential client lock poisoned")?             .get` | [580](../../src/provider_turn.rs#L580) | receiver-type-required |
-| `run_provider_turn_inner` | `client             .lock()             .map_err` | [580](../../src/provider_turn.rs#L580) | receiver-type-required |
-| `run_provider_turn_inner` | `client             .lock` | [580](../../src/provider_turn.rs#L580) | receiver-type-required |
-| `run_provider_turn_inner` | `credential_request_id` | [584](../../src/provider_turn.rs#L584) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `key.clone` | [586](../../src/provider_turn.rs#L586) | receiver-type-required |
-| `run_provider_turn_inner` | `"provider".to_owned` | [587](../../src/provider_turn.rs#L587), [747](../../src/provider_turn.rs#L747) | receiver-type-required |
-| `run_provider_turn_inner` | `provider_config.adapter.clone` | [588](../../src/provider_turn.rs#L588) | receiver-type-required |
-| `run_provider_turn_inner` | `drain_parked_deliveries` | [615](../../src/provider_turn.rs#L615), [1226](../../src/provider_turn.rs#L1226), [1277](../../src/provider_turn.rs#L1277) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `latest_compatible_epoch(         ledger,         dialect,         &model.id,         &profile_digest,         &tools_digest,         CONTEXT_RENDERER_VERSION,     )     .as_deref` | [616](../../src/provider_turn.rs#L616) | receiver-type-required |
-| `run_provider_turn_inner` | `epoch.as_str` | [625](../../src/provider_turn.rs#L625) | receiver-type-required |
-| `run_provider_turn_inner` | `run_provider_turn_inner` | [628](../../src/provider_turn.rs#L628), [674](../../src/provider_turn.rs#L674), [730](../../src/provider_turn.rs#L730), [1071](../../src/provider_turn.rs#L1071), [1135](../../src/provider_turn.rs#L1135), [1227](../../src/provider_turn.rs#L1227), [1244](../../src/provider_turn.rs#L1244), [1278](../../src/provider_turn.rs#L1278) | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
-| `run_provider_turn_inner` | `preflight_compaction_due` | [648](../../src/provider_turn.rs#L648) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `engine::plan_tool_result_trim` | [650](../../src/provider_turn.rs#L650) | [engine::context::plan_tool_result_trim](../../../engine/src/context.rs#L431) |
-| `run_provider_turn_inner` | `ledger                 .projection()                 .ok_or` | [651](../../src/provider_turn.rs#L651), [691](../../src/provider_turn.rs#L691) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger                 .projection` | [651](../../src/provider_turn.rs#L651), [691](../../src/provider_turn.rs#L691) | receiver-type-required |
-| `run_provider_turn_inner` | `trims.is_empty` | [656](../../src/provider_turn.rs#L656) | receiver-type-required |
-| `run_provider_turn_inner` | `append_tool_result_trim` | [659](../../src/provider_turn.rs#L659) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `announce_appended` | [673](../../src/provider_turn.rs#L673), [728](../../src/provider_turn.rs#L728), [1190](../../src/provider_turn.rs#L1190), [1208](../../src/provider_turn.rs#L1208) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `engine::plan_context_compaction(             &ledger                 .projection()                 .ok_or("ledger projection missing")?                 .events,             turn,         )?         .covers         .is_empty` | [690](../../src/provider_turn.rs#L690) | receiver-type-required |
-| `run_provider_turn_inner` | `engine::plan_context_compaction` | [690](../../src/provider_turn.rs#L690) | [engine::context::plan_context_compaction](../../../engine/src/context.rs#L106) |
-| `run_provider_turn_inner` | `run_compaction_summary` | [700](../../src/provider_turn.rs#L700), [1030](../../src/provider_turn.rs#L1030) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `credential_material                 .as_ref()                 .map_or` | [706](../../src/provider_turn.rs#L706), [1036](../../src/provider_turn.rs#L1036) | receiver-type-required |
-| `run_provider_turn_inner` | `credential_material                 .as_ref` | [706](../../src/provider_turn.rs#L706), [1036](../../src/provider_turn.rs#L1036) | receiver-type-required |
-| `run_provider_turn_inner` | `material.material.as_str` | [708](../../src/provider_turn.rs#L708), [830](../../src/provider_turn.rs#L830), [1038](../../src/provider_turn.rs#L1038) | receiver-type-required |
-| `run_provider_turn_inner` | `auto_compact_for_turn` | [715](../../src/provider_turn.rs#L715), [1057](../../src/provider_turn.rs#L1057) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `stdout.write_all` | [743](../../src/provider_turn.rs#L743), [765](../../src/provider_turn.rs#L765), [1016](../../src/provider_turn.rs#L1016) | receiver-type-required |
-| `run_provider_turn_inner` | `encode_line` | [743](../../src/provider_turn.rs#L743), [765](../../src/provider_turn.rs#L765), [1016](../../src/provider_turn.rs#L1016) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `stdout.flush` | [750](../../src/provider_turn.rs#L750), [766](../../src/provider_turn.rs#L766), [1023](../../src/provider_turn.rs#L1023) | receiver-type-required |
-| `run_provider_turn_inner` | `lines             .next_while_draining_deliveries(ledger, options, run.selected, cancellation, stdout)?             .ok_or_else(&#124;&#124; {                 ProtocolFailure("supervisor EOF while awaiting provider lease".to_owned())             })?             .map_err` | [752](../../src/provider_turn.rs#L752) | receiver-type-required |
-| `run_provider_turn_inner` | `lines             .next_while_draining_deliveries(ledger, options, run.selected, cancellation, stdout)?             .ok_or_else` | [752](../../src/provider_turn.rs#L752) | receiver-type-required |
-| `run_provider_turn_inner` | `lines             .next_while_draining_deliveries` | [752](../../src/provider_turn.rs#L752) | receiver-type-required |
-| `run_provider_turn_inner` | `ProtocolFailure` | [755](../../src/provider_turn.rs#L755), [758](../../src/provider_turn.rs#L758), [777](../../src/provider_turn.rs#L777), [1012](../../src/provider_turn.rs#L1012), [1212](../../src/provider_turn.rs#L1212), [1222](../../src/provider_turn.rs#L1222) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `"supervisor EOF while awaiting provider lease".to_owned` | [755](../../src/provider_turn.rs#L755) | receiver-type-required |
-| `run_provider_turn_inner` | `decode_supervisor` | [762](../../src/provider_turn.rs#L762) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `line.as_bytes` | [762](../../src/provider_turn.rs#L762) | receiver-type-required |
-| `run_provider_turn_inner` | `cancellation.cancel` | [769](../../src/provider_turn.rs#L769), [935](../../src/provider_turn.rs#L935) | receiver-type-required |
-| `run_provider_turn_inner` | `cancellation.defer` | [770](../../src/provider_turn.rs#L770) | receiver-type-required |
-| `run_provider_turn_inner` | `handle_delivery` | [774](../../src/provider_turn.rs#L774) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `Box::new` | [777](../../src/provider_turn.rs#L777), [1012](../../src/provider_turn.rs#L1012), [1212](../../src/provider_turn.rs#L1212), [1222](../../src/provider_turn.rs#L1222) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `"unexpected supervisor message while awaiting provider lease".to_owned` | [778](../../src/provider_turn.rs#L778) | receiver-type-required |
-| `run_provider_turn_inner` | `make_event` | [794](../../src/provider_turn.rs#L794), [808](../../src/provider_turn.rs#L808) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `ledger.append_contract` | [806](../../src/provider_turn.rs#L806), [816](../../src/provider_turn.rs#L816) | receiver-type-required |
-| `run_provider_turn_inner` | `BarrierContext::default` | [806](../../src/provider_turn.rs#L806), [816](../../src/provider_turn.rs#L816) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `EagerDispatch::default` | [819](../../src/provider_turn.rs#L819) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `cancelled.load` | [820](../../src/provider_turn.rs#L820), [1028](../../src/provider_turn.rs#L1028) | receiver-type-required |
-| `run_provider_turn_inner` | `ProviderCompletion::Failure` | [821](../../src/provider_turn.rs#L821) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `credential_material             .as_ref()             .map_or` | [828](../../src/provider_turn.rs#L828) | receiver-type-required |
-| `run_provider_turn_inner` | `credential_material             .as_ref` | [828](../../src/provider_turn.rs#L828) | receiver-type-required |
-| `run_provider_turn_inner` | `budget             .wall_deadline             .map` | [831](../../src/provider_turn.rs#L831) | receiver-type-required |
-| `run_provider_turn_inner` | `deadline.saturating_duration_since` | [833](../../src/provider_turn.rs#L833) | receiver-type-required |
-| `run_provider_turn_inner` | `std::sync::mpsc::channel::<ProviderFrame>` | [834](../../src/provider_turn.rs#L834) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `std::env::var("TEKES_KERNEL_LIVE_ARTIFACT")             .ok()             .map` | [836](../../src/provider_turn.rs#L836) | receiver-type-required |
-| `run_provider_turn_inner` | `std::env::var("TEKES_KERNEL_LIVE_ARTIFACT")             .ok` | [836](../../src/provider_turn.rs#L836) | receiver-type-required |
-| `run_provider_turn_inner` | `std::thread::scope` | [842](../../src/provider_turn.rs#L842) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `scope.spawn` | [844](../../src/provider_turn.rs#L844) | receiver-type-required |
-| `run_provider_turn_inner` | `HttpRuntime::new` | [845](../../src/provider_turn.rs#L845) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `Arc::new` | [846](../../src/provider_turn.rs#L846) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `Mutex::new` | [846](../../src/provider_turn.rs#L846) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `Vec::new` | [846](../../src/provider_turn.rs#L846) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `capture_path.is_some` | [847](../../src/provider_turn.rs#L847) | receiver-type-required |
-| `run_provider_turn_inner` | `runtime.with_response_capture` | [848](../../src/provider_turn.rs#L848) | receiver-type-required |
-| `run_provider_turn_inner` | `runtime.send_dialect_with_frames_and_wall_transport` | [852](../../src/provider_turn.rs#L852) | receiver-type-required |
-| `run_provider_turn_inner` | `frame_sender.send(frame).map_err` | [860](../../src/provider_turn.rs#L860) | receiver-type-required |
-| `run_provider_turn_inner` | `frame_sender.send` | [860](../../src/provider_turn.rs#L860) | receiver-type-required |
-| `run_provider_turn_inner` | `provider::HttpRuntimeError::Request` | [861](../../src/provider_turn.rs#L861), [870](../../src/provider_turn.rs#L870) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `"provider frame receiver closed".to_owned` | [862](../../src/provider_turn.rs#L862) | receiver-type-required |
-| `run_provider_turn_inner` | `capture.lock().expect` | [868](../../src/provider_turn.rs#L868) | receiver-type-required |
-| `run_provider_turn_inner` | `capture.lock` | [868](../../src/provider_turn.rs#L868) | receiver-type-required |
-| `run_provider_turn_inner` | `fs::write(path, &*body).map_err` | [869](../../src/provider_turn.rs#L869) | receiver-type-required |
-| `run_provider_turn_inner` | `error.to_string` | [870](../../src/provider_turn.rs#L870) | receiver-type-required |
-| `run_provider_turn_inner` | `frame_receiver.recv_timeout` | [879](../../src/provider_turn.rs#L879) | receiver-type-required |
-| `run_provider_turn_inner` | `Duration::from_millis` | [879](../../src/provider_turn.rs#L879) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `main_failure.is_some` | [884](../../src/provider_turn.rs#L884) | receiver-type-required |
-| `run_provider_turn_inner` | `(&#124;&#124; -> Result<(), Box<dyn std::error::Error>> {                         if let Some(mut frame) = frame {                             if let ProviderFrame::ToolCallReady(call) = &mut frame {                                 repair_provider_call_arguments(dialect, call);                             }                             localize_provider_frame(ledger, &attempt, &mut eager, &mut frame)?;                             let ledger_seq =                                 ledger.projection().map(&#124;projection&#124; projection.last_seq);                             if let Some(call) = forward_provider_frame(                                 ledger_seq, &attempt, &mut block, frame, stdout,                             )? {                                 // Eager dispatch: the call's arguments are complete                                 // and validated, so it executes now, while the                                 // response keeps streaming on its own thread. The                                 // terminal later has to name it unchanged.                                 eager_dispatch_ready_call(                                     ledger,                                     EagerReadyCall {                                         options,                                         profile,                                         selected: *selected,                                         manifest: &manifest,                                         attempt: &attempt,                                         turn,                                         cancellation,                                     },                                     call,                                     &mut eager,                                     credential.as_ref(),                                     lines,                                     stdout,                                 )?;                             }                         }                         lines.drain_provider_deliveries(                             ledger,                             options,                             run.selected,                             cancellation,                             stdout,                         )                     })` | [887](../../src/provider_turn.rs#L887) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `repair_provider_call_arguments` | [890](../../src/provider_turn.rs#L890) | [tekes-worker::provider_turn::repair_provider_call_arguments](../../src/provider_turn.rs#L1438) |
-| `run_provider_turn_inner` | `localize_provider_frame` | [892](../../src/provider_turn.rs#L892) | [tekes-worker::provider_turn::localize_provider_frame](../../src/provider_turn.rs#L1457) |
-| `run_provider_turn_inner` | `ledger.projection().map` | [894](../../src/provider_turn.rs#L894) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger.projection` | [894](../../src/provider_turn.rs#L894) | receiver-type-required |
-| `run_provider_turn_inner` | `forward_provider_frame` | [895](../../src/provider_turn.rs#L895) | [tekes-worker::provider_turn::forward_provider_frame](../../src/provider_turn.rs#L1298) |
-| `run_provider_turn_inner` | `eager_dispatch_ready_call` | [902](../../src/provider_turn.rs#L902) | [tekes-worker::provider_turn::eager_dispatch_ready_call](../../src/provider_turn.rs#L1494) |
-| `run_provider_turn_inner` | `lines.drain_provider_deliveries` | [921](../../src/provider_turn.rs#L921) | receiver-type-required |
-| `run_provider_turn_inner` | `cancelled_flag.store` | [930](../../src/provider_turn.rs#L930) | receiver-type-required |
-| `run_provider_turn_inner` | `error                             .downcast_ref::<io::Error>()                             .is_some_and` | [931](../../src/provider_turn.rs#L931) | receiver-type-required |
-| `run_provider_turn_inner` | `error                             .downcast_ref::<io::Error>` | [931](../../src/provider_turn.rs#L931) | receiver-type-required |
-| `run_provider_turn_inner` | `err.kind` | [933](../../src/provider_turn.rs#L933) | receiver-type-required |
-| `run_provider_turn_inner` | `cancellation.supervisor_lost` | [934](../../src/provider_turn.rs#L934), [937](../../src/provider_turn.rs#L937), [1010](../../src/provider_turn.rs#L1010), [1117](../../src/provider_turn.rs#L1117), [1162](../../src/provider_turn.rs#L1162), [1189](../../src/provider_turn.rs#L1189), [1207](../../src/provider_turn.rs#L1207), [1211](../../src/provider_turn.rs#L1211), [1221](../../src/provider_turn.rs#L1221) | receiver-type-required |
-| `run_provider_turn_inner` | `request                     .join()                     .map_err` | [944](../../src/provider_turn.rs#L944) | receiver-type-required |
-| `run_provider_turn_inner` | `request                     .join` | [944](../../src/provider_turn.rs#L944) | receiver-type-required |
-| `run_provider_turn_inner` | `record_input_transformations` | [966](../../src/provider_turn.rs#L966) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `append_provider_terminal_error` | [979](../../src/provider_turn.rs#L979) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `append_context_overflow` | [984](../../src/provider_turn.rs#L984) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `terminal.usage.as_ref` | [984](../../src/provider_turn.rs#L984) | receiver-type-required |
-| `run_provider_turn_inner` | `append_terminal` | [986](../../src/provider_turn.rs#L986) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `dialect.server_managed` | [993](../../src/provider_turn.rs#L993), [1121](../../src/provider_turn.rs#L1121) | receiver-type-required |
-| `run_provider_turn_inner` | `append_provider_failure` | [999](../../src/provider_turn.rs#L999) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `"supervisor EOF during provider request".to_owned` | [1013](../../src/provider_turn.rs#L1013) | receiver-type-required |
-| `run_provider_turn_inner` | `cancellation.stop_requested` | [1048](../../src/provider_turn.rs#L1048), [1117](../../src/provider_turn.rs#L1117), [1161](../../src/provider_turn.rs#L1161), [1218](../../src/provider_turn.rs#L1218), [1266](../../src/provider_turn.rs#L1266) | receiver-type-required |
-| `run_provider_turn_inner` | `outcome.retry_classification.unwrap_or` | [1100](../../src/provider_turn.rs#L1100) | receiver-type-required |
-| `run_provider_turn_inner` | `wait_provider_admission` | [1105](../../src/provider_turn.rs#L1105) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `outcome.tool_calls.is_empty` | [1148](../../src/provider_turn.rs#L1148) | receiver-type-required |
-| `run_provider_turn_inner` | `pending_tool_calls(ledger)?.iter().any` | [1154](../../src/provider_turn.rs#L1154) | receiver-type-required |
-| `run_provider_turn_inner` | `pending_tool_calls(ledger)?.iter` | [1154](../../src/provider_turn.rs#L1154) | receiver-type-required |
-| `run_provider_turn_inner` | `pending_tool_calls` | [1154](../../src/provider_turn.rs#L1154) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `eager.contains` | [1155](../../src/provider_turn.rs#L1155) | receiver-type-required |
-| `run_provider_turn_inner` | `call.approval_response.is_some` | [1157](../../src/provider_turn.rs#L1157) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger                     .projection()                     .ok_or` | [1163](../../src/provider_turn.rs#L1163) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger                     .projection` | [1163](../../src/provider_turn.rs#L1163) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .projection()             .ok_or("ledger projection missing")?             .events             .iter()             .filter(&#124;event&#124; *event.kind() == EventKind::ToolResult)             .filter_map(&#124;event&#124; event.string_field("call").map(str::to_owned))             .collect::<BTreeSet<_>>` | [1175](../../src/provider_turn.rs#L1175) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .projection()             .ok_or("ledger projection missing")?             .events             .iter()             .filter(&#124;event&#124; *event.kind() == EventKind::ToolResult)             .filter_map` | [1175](../../src/provider_turn.rs#L1175) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .projection()             .ok_or("ledger projection missing")?             .events             .iter()             .filter` | [1175](../../src/provider_turn.rs#L1175) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .projection()             .ok_or("ledger projection missing")?             .events             .iter` | [1175](../../src/provider_turn.rs#L1175) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .projection()             .ok_or` | [1175](../../src/provider_turn.rs#L1175) | receiver-type-required |
-| `run_provider_turn_inner` | `ledger             .projection` | [1175](../../src/provider_turn.rs#L1175) | receiver-type-required |
-| `run_provider_turn_inner` | `event.kind` | [1180](../../src/provider_turn.rs#L1180) | receiver-type-required |
-| `run_provider_turn_inner` | `event.string_field("call").map` | [1181](../../src/provider_turn.rs#L1181) | receiver-type-required |
-| `run_provider_turn_inner` | `event.string_field` | [1181](../../src/provider_turn.rs#L1181) | receiver-type-required |
-| `run_provider_turn_inner` | `outcome             .tool_calls             .iter()             .filter(&#124;call&#124; !paired.contains(&call.call_id))             .cloned()             .collect::<Vec<_>>` | [1183](../../src/provider_turn.rs#L1183) | receiver-type-required |
-| `run_provider_turn_inner` | `outcome             .tool_calls             .iter()             .filter(&#124;call&#124; !paired.contains(&call.call_id))             .cloned` | [1183](../../src/provider_turn.rs#L1183) | receiver-type-required |
-| `run_provider_turn_inner` | `outcome             .tool_calls             .iter()             .filter` | [1183](../../src/provider_turn.rs#L1183) | receiver-type-required |
-| `run_provider_turn_inner` | `outcome             .tool_calls             .iter` | [1183](../../src/provider_turn.rs#L1183) | receiver-type-required |
-| `run_provider_turn_inner` | `paired.contains` | [1186](../../src/provider_turn.rs#L1186) | receiver-type-required |
-| `run_provider_turn_inner` | `remaining.is_empty` | [1189](../../src/provider_turn.rs#L1189), [1207](../../src/provider_turn.rs#L1207) | receiver-type-required |
-| `run_provider_turn_inner` | `execute_provider_tool_calls` | [1192](../../src/provider_turn.rs#L1192) | external-constructor-callback-or-unresolved |
-| `run_provider_turn_inner` | `cancellation.protocol_failed` | [1211](../../src/provider_turn.rs#L1211), [1221](../../src/provider_turn.rs#L1221) | receiver-type-required |
-| `run_provider_turn_inner` | `"supervisor lost during tool execution".to_owned` | [1213](../../src/provider_turn.rs#L1213), [1223](../../src/provider_turn.rs#L1223) | receiver-type-required |
-| `run_provider_turn_inner` | `budget.nonfinal_responses_left.saturating_sub` | [1251](../../src/provider_turn.rs#L1251) | receiver-type-required |
-| `forward_provider_frame` | `Some` | [1314](../../src/provider_turn.rs#L1314), [1316](../../src/provider_turn.rs#L1316), [1318](../../src/provider_turn.rs#L1318), [1319](../../src/provider_turn.rs#L1319), [1324](../../src/provider_turn.rs#L1324) | external-constructor-callback-or-unresolved |
-| `forward_provider_frame` | `call.call_id.clone` | [1317](../../src/provider_turn.rs#L1317) | receiver-type-required |
-| `forward_provider_frame` | `call.name.clone` | [1317](../../src/provider_turn.rs#L1317) | receiver-type-required |
-| `forward_provider_frame` | `String::new` | [1319](../../src/provider_turn.rs#L1319) | external-constructor-callback-or-unresolved |
-| `forward_provider_frame` | `serde_json::to_string` | [1324](../../src/provider_turn.rs#L1324) | external-constructor-callback-or-unresolved |
-| `forward_provider_frame` | `usage_object` | [1324](../../src/provider_turn.rs#L1324) | external-constructor-callback-or-unresolved |
-| `forward_provider_frame` | `Ok` | [1328](../../src/provider_turn.rs#L1328), [1345](../../src/provider_turn.rs#L1345) | external-constructor-callback-or-unresolved |
-| `forward_provider_frame` | `stdout.write_all` | [1330](../../src/provider_turn.rs#L1330) | receiver-type-required |
-| `forward_provider_frame` | `encode_line` | [1330](../../src/provider_turn.rs#L1330) | external-constructor-callback-or-unresolved |
-| `forward_provider_frame` | `attempt.to_owned` | [1335](../../src/provider_turn.rs#L1335) | receiver-type-required |
-| `forward_provider_frame` | `stdout.flush` | [1343](../../src/provider_turn.rs#L1343) | receiver-type-required |
-| `forward_provider_frame` | `block.saturating_add` | [1344](../../src/provider_turn.rs#L1344) | receiver-type-required |
-| `contains` | `self.calls.iter().any` | [1363](../../src/provider_turn.rs#L1363) | receiver-type-required |
-| `contains` | `self.calls.iter` | [1363](../../src/provider_turn.rs#L1363) | receiver-type-required |
-| `local_provider_call_id` | `ledger         .projection()         .ok_or` | [1375](../../src/provider_turn.rs#L1375) | receiver-type-required |
-| `local_provider_call_id` | `ledger         .projection` | [1375](../../src/provider_turn.rs#L1375) | receiver-type-required |
-| `local_provider_call_id` | `events         .iter()         .filter(&#124;event&#124; {             *event.kind() == EventKind::ToolCall                 && event                     .string_field("provider_call")                     .or_else(&#124;&#124; event.string_field("call"))                     == Some(wire_id)         })         .collect::<Vec<_>>` | [1379](../../src/provider_turn.rs#L1379) | receiver-type-required |
-| `local_provider_call_id` | `events         .iter()         .filter` | [1379](../../src/provider_turn.rs#L1379) | receiver-type-required |
-| `local_provider_call_id` | `events         .iter` | [1379](../../src/provider_turn.rs#L1379) | receiver-type-required |
-| `local_provider_call_id` | `event.kind` | [1382](../../src/provider_turn.rs#L1382), [1410](../../src/provider_turn.rs#L1410), [1415](../../src/provider_turn.rs#L1415), [1418](../../src/provider_turn.rs#L1418), [1431](../../src/provider_turn.rs#L1431) | receiver-type-required |
-| `local_provider_call_id` | `event                     .string_field("provider_call")                     .or_else` | [1383](../../src/provider_turn.rs#L1383) | receiver-type-required |
-| `local_provider_call_id` | `event                     .string_field` | [1383](../../src/provider_turn.rs#L1383) | receiver-type-required |
-| `local_provider_call_id` | `event.string_field` | [1385](../../src/provider_turn.rs#L1385), [1391](../../src/provider_turn.rs#L1391), [1408](../../src/provider_turn.rs#L1408), [1410](../../src/provider_turn.rs#L1410), [1431](../../src/provider_turn.rs#L1431) | receiver-type-required |
-| `local_provider_call_id` | `Some` | [1386](../../src/provider_turn.rs#L1386), [1391](../../src/provider_turn.rs#L1391), [1408](../../src/provider_turn.rs#L1408), [1431](../../src/provider_turn.rs#L1431) | external-constructor-callback-or-unresolved |
-| `local_provider_call_id` | `previous         .iter()         .find` | [1389](../../src/provider_turn.rs#L1389) | receiver-type-required |
-| `local_provider_call_id` | `previous         .iter` | [1389](../../src/provider_turn.rs#L1389) | receiver-type-required |
-| `local_provider_call_id` | `Ok` | [1393](../../src/provider_turn.rs#L1393), [1399](../../src/provider_turn.rs#L1399), [1435](../../src/provider_turn.rs#L1435) | external-constructor-callback-or-unresolved |
-| `local_provider_call_id` | `call             .string_field("call")             .ok_or("tool_call lacks call")?             .to_owned` | [1393](../../src/provider_turn.rs#L1393) | receiver-type-required |
-| `local_provider_call_id` | `call             .string_field("call")             .ok_or` | [1393](../../src/provider_turn.rs#L1393) | receiver-type-required |
-| `local_provider_call_id` | `call             .string_field` | [1393](../../src/provider_turn.rs#L1393) | receiver-type-required |
-| `local_provider_call_id` | `previous.is_empty` | [1398](../../src/provider_turn.rs#L1398) | receiver-type-required |
-| `local_provider_call_id` | `wire_id.to_owned` | [1399](../../src/provider_turn.rs#L1399) | receiver-type-required |
-| `local_provider_call_id` | `call.string_field("call").ok_or` | [1402](../../src/provider_turn.rs#L1402) | receiver-type-required |
-| `local_provider_call_id` | `call.string_field` | [1402](../../src/provider_turn.rs#L1402), [1403](../../src/provider_turn.rs#L1403) | receiver-type-required |
-| `local_provider_call_id` | `events             .iter()             .filter(&#124;event&#124; {                 event.seq() == call.seq()                     &#124;&#124; event.string_field("call") == Some(id)                         && matches!(event.kind(), EventKind::ToolResult &#124; EventKind::ChildResult)                     &#124;&#124; *event.kind() == EventKind::Output && event.string_field("attempt") == owner             })             .collect::<Vec<_>>` | [1404](../../src/provider_turn.rs#L1404) | receiver-type-required |
-| `local_provider_call_id` | `events             .iter()             .filter` | [1404](../../src/provider_turn.rs#L1404) | receiver-type-required |
-| `local_provider_call_id` | `events             .iter` | [1404](../../src/provider_turn.rs#L1404) | receiver-type-required |
-| `local_provider_call_id` | `event.seq` | [1407](../../src/provider_turn.rs#L1407) | receiver-type-required |
-| `local_provider_call_id` | `call.seq` | [1407](../../src/provider_turn.rs#L1407) | receiver-type-required |
-| `local_provider_call_id` | `related             .iter()             .any` | [1413](../../src/provider_turn.rs#L1413) | receiver-type-required |
-| `local_provider_call_id` | `related             .iter` | [1413](../../src/provider_turn.rs#L1413) | receiver-type-required |
-| `local_provider_call_id` | `related                 .iter()                 .any` | [1416](../../src/provider_turn.rs#L1416) | receiver-type-required |
-| `local_provider_call_id` | `related                 .iter` | [1416](../../src/provider_turn.rs#L1416) | receiver-type-required |
-| `local_provider_call_id` | `Err` | [1420](../../src/provider_turn.rs#L1420), [1433](../../src/provider_turn.rs#L1433) | external-constructor-callback-or-unresolved |
-| `local_provider_call_id` | `format!(                 "provider tool call id {wire_id} reuses an unresolved durable call"             )             .into` | [1420](../../src/provider_turn.rs#L1420) | receiver-type-required |
-| `local_provider_call_id` | `Sha256::digest` | [1426](../../src/provider_turn.rs#L1426) | external-constructor-callback-or-unresolved |
-| `local_provider_call_id` | `serde_json_canonicalizer::to_vec` | [1426](../../src/provider_turn.rs#L1426) | external-constructor-callback-or-unresolved |
-| `local_provider_call_id` | `events.iter().any` | [1430](../../src/provider_turn.rs#L1430) | receiver-type-required |
-| `local_provider_call_id` | `events.iter` | [1430](../../src/provider_turn.rs#L1430) | receiver-type-required |
-| `local_provider_call_id` | `"scoped provider call identity collision".into` | [1433](../../src/provider_turn.rs#L1433) | receiver-type-required |
-| `repair_provider_call_arguments` | `tools::fixed_schema(&call.name)         .and_then` | [1448](../../src/provider_turn.rs#L1448) | receiver-type-required |
-| `repair_provider_call_arguments` | `tools::fixed_schema` | [1448](../../src/provider_turn.rs#L1448) | [tools::schema_registry::fixed_schema](../../../tools/src/schema_registry.rs#L1222) |
-| `repair_provider_call_arguments` | `schema.repair_quoted_null_exclusive` | [1449](../../src/provider_turn.rs#L1449) | receiver-type-required |
-| `localize_provider_frame` | `Ok` | [1466](../../src/provider_turn.rs#L1466), [1475](../../src/provider_turn.rs#L1475) | external-constructor-callback-or-unresolved |
-| `localize_provider_frame` | `id.clone` | [1468](../../src/provider_turn.rs#L1468), [1473](../../src/provider_turn.rs#L1473) | receiver-type-required |
-| `localize_provider_frame` | `eager.wire_ids.iter().find` | [1469](../../src/provider_turn.rs#L1469) | receiver-type-required |
-| `localize_provider_frame` | `eager.wire_ids.iter` | [1469](../../src/provider_turn.rs#L1469) | receiver-type-required |
-| `localize_provider_frame` | `local_id.clone` | [1470](../../src/provider_turn.rs#L1470) | receiver-type-required |
-| `localize_provider_frame` | `local_provider_call_id` | [1472](../../src/provider_turn.rs#L1472) | [tekes-worker::provider_turn::local_provider_call_id](../../src/provider_turn.rs#L1370) |
-| `localize_provider_frame` | `eager.wire_ids.insert` | [1473](../../src/provider_turn.rs#L1473) | receiver-type-required |
-| `eager_dispatch_ready_call` | `Ok` | [1508](../../src/provider_turn.rs#L1508), [1572](../../src/provider_turn.rs#L1572) | external-constructor-callback-or-unresolved |
-| `eager_dispatch_ready_call` | `call.call_id.is_empty` | [1519](../../src/provider_turn.rs#L1519) | receiver-type-required |
-| `eager_dispatch_ready_call` | `eager.contains` | [1519](../../src/provider_turn.rs#L1519) | receiver-type-required |
-| `eager_dispatch_ready_call` | `Err` | [1520](../../src/provider_turn.rs#L1520), [1536](../../src/provider_turn.rs#L1536) | external-constructor-callback-or-unresolved |
-| `eager_dispatch_ready_call` | `format!(             "provider tool call id {} is empty or duplicated",             call.call_id         )         .into` | [1520](../../src/provider_turn.rs#L1520) | receiver-type-required |
-| `eager_dispatch_ready_call` | `ledger         .projection()         .ok_or("ledger projection missing")?         .events         .iter()         .any` | [1526](../../src/provider_turn.rs#L1526) | receiver-type-required |
-| `eager_dispatch_ready_call` | `ledger         .projection()         .ok_or("ledger projection missing")?         .events         .iter` | [1526](../../src/provider_turn.rs#L1526) | receiver-type-required |
-| `eager_dispatch_ready_call` | `ledger         .projection()         .ok_or` | [1526](../../src/provider_turn.rs#L1526) | receiver-type-required |
-| `eager_dispatch_ready_call` | `ledger         .projection` | [1526](../../src/provider_turn.rs#L1526) | receiver-type-required |
-| `eager_dispatch_ready_call` | `event.kind` | [1532](../../src/provider_turn.rs#L1532) | receiver-type-required |
-| `eager_dispatch_ready_call` | `event.string_field` | [1533](../../src/provider_turn.rs#L1533) | receiver-type-required |
-| `eager_dispatch_ready_call` | `Some` | [1533](../../src/provider_turn.rs#L1533) | external-constructor-callback-or-unresolved |
-| `eager_dispatch_ready_call` | `call.call_id.as_str` | [1533](../../src/provider_turn.rs#L1533) | receiver-type-required |
-| `eager_dispatch_ready_call` | `format!(             "provider tool call id {} reuses a durable call",             call.call_id         )         .into` | [1536](../../src/provider_turn.rs#L1536) | receiver-type-required |
-| `eager_dispatch_ready_call` | `append_provider_tool_call_with_wire_id` | [1542](../../src/provider_turn.rs#L1542) | [tekes-worker::provider_turn::append_provider_tool_call_with_wire_id](../../src/provider_turn.rs#L1587) |
-| `eager_dispatch_ready_call` | `eager.wire_ids.get(&call.call_id).map` | [1549](../../src/provider_turn.rs#L1549) | receiver-type-required |
-| `eager_dispatch_ready_call` | `eager.wire_ids.get` | [1549](../../src/provider_turn.rs#L1549) | receiver-type-required |
-| `eager_dispatch_ready_call` | `announce_appended` | [1551](../../src/provider_turn.rs#L1551), [1571](../../src/provider_turn.rs#L1571) | external-constructor-callback-or-unresolved |
-| `eager_dispatch_ready_call` | `execute_provider_tool_calls` | [1552](../../src/provider_turn.rs#L1552) | external-constructor-callback-or-unresolved |
-| `eager_dispatch_ready_call` | `std::slice::from_ref` | [1560](../../src/provider_turn.rs#L1560) | external-constructor-callback-or-unresolved |
-| `eager_dispatch_ready_call` | `eager.calls.push` | [1567](../../src/provider_turn.rs#L1567) | receiver-type-required |
-| `append_provider_tool_call` | `append_provider_tool_call_with_wire_id` | [1584](../../src/provider_turn.rs#L1584) | [tekes-worker::provider_turn::append_provider_tool_call_with_wire_id](../../src/provider_turn.rs#L1587) |
-| `append_provider_tool_call_with_wire_id` | `manifest         .tools         .iter()         .find(&#124;tool&#124; tool.name == call.name)         .map(&#124;tool&#124; engine::side_effectful(tool.effect))         .unwrap_or` | [1596](../../src/provider_turn.rs#L1596) | receiver-type-required |
-| `append_provider_tool_call_with_wire_id` | `manifest         .tools         .iter()         .find(&#124;tool&#124; tool.name == call.name)         .map` | [1596](../../src/provider_turn.rs#L1596) | receiver-type-required |
-| `append_provider_tool_call_with_wire_id` | `manifest         .tools         .iter()         .find` | [1596](../../src/provider_turn.rs#L1596) | receiver-type-required |
-| `append_provider_tool_call_with_wire_id` | `manifest         .tools         .iter` | [1596](../../src/provider_turn.rs#L1596) | receiver-type-required |
-| `append_provider_tool_call_with_wire_id` | `engine::side_effectful` | [1600](../../src/provider_turn.rs#L1600) | [engine::dispatcher::side_effectful](../../../engine/src/dispatcher.rs#L276) |
-| `append_provider_tool_call_with_wire_id` | `spill_json` | [1602](../../src/provider_turn.rs#L1602) | external-constructor-callback-or-unresolved |
-| `append_provider_tool_call_with_wire_id` | `wire_id.filter` | [1608](../../src/provider_turn.rs#L1608) | receiver-type-required |
-| `append_provider_tool_call_with_wire_id` | `make_event` | [1611](../../src/provider_turn.rs#L1611) | external-constructor-callback-or-unresolved |
-| `append_provider_tool_call_with_wire_id` | `ledger.append_contract` | [1612](../../src/provider_turn.rs#L1612) | receiver-type-required |
-| `append_provider_tool_call_with_wire_id` | `Ok` | [1618](../../src/provider_turn.rs#L1618) | external-constructor-callback-or-unresolved |
-| `settle_provider_unavailable` | `ledger         .projection()         .and_then(&#124;projection&#124; projection.latest_turn)         .ok_or` | [1626](../../src/provider_turn.rs#L1626) | receiver-type-required |
-| `settle_provider_unavailable` | `ledger         .projection()         .and_then` | [1626](../../src/provider_turn.rs#L1626) | receiver-type-required |
-| `settle_provider_unavailable` | `ledger         .projection` | [1626](../../src/provider_turn.rs#L1626) | receiver-type-required |
-| `settle_provider_unavailable` | `make_event` | [1630](../../src/provider_turn.rs#L1630) | external-constructor-callback-or-unresolved |
-| `settle_provider_unavailable` | `ledger.append_contract` | [1635](../../src/provider_turn.rs#L1635) | receiver-type-required |
-| `settle_provider_unavailable` | `BarrierContext::default` | [1635](../../src/provider_turn.rs#L1635) | external-constructor-callback-or-unresolved |
-| `settle_provider_unavailable` | `append_settle` | [1636](../../src/provider_turn.rs#L1636) | external-constructor-callback-or-unresolved |
-| `settle_provider_unavailable` | `options.event_timestamp` | [1638](../../src/provider_turn.rs#L1638) | receiver-type-required |
-| `settle_provider_unavailable` | `Some` | [1641](../../src/provider_turn.rs#L1641) | external-constructor-callback-or-unresolved |
-| `settle_provider_unavailable` | `Ok` | [1643](../../src/provider_turn.rs#L1643) | external-constructor-callback-or-unresolved |
-| `detail` | `"provider_not_selected".to_owned` | [1658](../../src/provider_turn.rs#L1658) | receiver-type-required |
-| `detail` | `"model_not_selected".to_owned` | [1660](../../src/provider_turn.rs#L1660) | receiver-type-required |
-| `selected_provider` | `config         .session_settings         .as_ref()         .map(&#124;settings&#124; settings.provider.as_str())         .or(config.settings.default_provider.as_deref())         .ok_or` | [1670](../../src/provider_turn.rs#L1670) | receiver-type-required |
-| `selected_provider` | `config         .session_settings         .as_ref()         .map(&#124;settings&#124; settings.provider.as_str())         .or` | [1670](../../src/provider_turn.rs#L1670) | receiver-type-required |
-| `selected_provider` | `config         .session_settings         .as_ref()         .map` | [1670](../../src/provider_turn.rs#L1670), [1676](../../src/provider_turn.rs#L1676) | receiver-type-required |
-| `selected_provider` | `config         .session_settings         .as_ref` | [1670](../../src/provider_turn.rs#L1670), [1676](../../src/provider_turn.rs#L1676) | receiver-type-required |
-| `selected_provider` | `settings.provider.as_str` | [1673](../../src/provider_turn.rs#L1673) | receiver-type-required |
-| `selected_provider` | `config.settings.default_provider.as_deref` | [1674](../../src/provider_turn.rs#L1674) | receiver-type-required |
-| `selected_provider` | `config         .session_settings         .as_ref()         .map(&#124;settings&#124; settings.model.as_str())         .or(config.settings.default_model.as_deref())         .ok_or` | [1676](../../src/provider_turn.rs#L1676) | receiver-type-required |
-| `selected_provider` | `config         .session_settings         .as_ref()         .map(&#124;settings&#124; settings.model.as_str())         .or` | [1676](../../src/provider_turn.rs#L1676) | receiver-type-required |
-| `selected_provider` | `settings.model.as_str` | [1679](../../src/provider_turn.rs#L1679) | receiver-type-required |
-| `selected_provider` | `config.settings.default_model.as_deref` | [1680](../../src/provider_turn.rs#L1680) | receiver-type-required |
-| `selected_provider` | `config         .providers         .providers         .iter()         .find(&#124;provider&#124; provider.id == provider_id)         .ok_or_else` | [1682](../../src/provider_turn.rs#L1682) | receiver-type-required |
-| `selected_provider` | `config         .providers         .providers         .iter()         .find` | [1682](../../src/provider_turn.rs#L1682) | receiver-type-required |
-| `selected_provider` | `config         .providers         .providers         .iter` | [1682](../../src/provider_turn.rs#L1682) | receiver-type-required |
-| `selected_provider` | `SelectedProviderFailure::ProviderNotConfigured` | [1687](../../src/provider_turn.rs#L1687) | external-constructor-callback-or-unresolved |
-| `selected_provider` | `provider_id.to_owned` | [1687](../../src/provider_turn.rs#L1687) | receiver-type-required |
-| `selected_provider` | `provider         .models         .iter()         .find(&#124;model&#124; model.id == model_id)         .ok_or_else` | [1688](../../src/provider_turn.rs#L1688) | receiver-type-required |
-| `selected_provider` | `provider         .models         .iter()         .find` | [1688](../../src/provider_turn.rs#L1688) | receiver-type-required |
-| `selected_provider` | `provider         .models         .iter` | [1688](../../src/provider_turn.rs#L1688) | receiver-type-required |
-| `selected_provider` | `SelectedProviderFailure::ModelNotConfigured` | [1692](../../src/provider_turn.rs#L1692) | external-constructor-callback-or-unresolved |
-| `selected_provider` | `model_id.to_owned` | [1692](../../src/provider_turn.rs#L1692), [1694](../../src/provider_turn.rs#L1694) | receiver-type-required |
-| `selected_provider` | `Err` | [1694](../../src/provider_turn.rs#L1694) | external-constructor-callback-or-unresolved |
-| `selected_provider` | `SelectedProviderFailure::ModelDisabled` | [1694](../../src/provider_turn.rs#L1694) | external-constructor-callback-or-unresolved |
-| `selected_provider` | `Ok` | [1696](../../src/provider_turn.rs#L1696) | external-constructor-callback-or-unresolved |
-| `current_turn_inputs` | `ledger.projection().ok_or` | [1703](../../src/provider_turn.rs#L1703) | receiver-type-required |
-| `current_turn_inputs` | `ledger.projection` | [1703](../../src/provider_turn.rs#L1703) | receiver-type-required |
-| `current_turn_inputs` | `projection         .events         .iter()         .rev()         .find(&#124;event&#124; *event.kind() == EventKind::TurnOpen && event.turn() == Some(turn))         .ok_or` | [1704](../../src/provider_turn.rs#L1704) | receiver-type-required |
-| `current_turn_inputs` | `projection         .events         .iter()         .rev()         .find` | [1704](../../src/provider_turn.rs#L1704) | receiver-type-required |
-| `current_turn_inputs` | `projection         .events         .iter()         .rev` | [1704](../../src/provider_turn.rs#L1704) | receiver-type-required |
-| `current_turn_inputs` | `projection         .events         .iter` | [1704](../../src/provider_turn.rs#L1704) | receiver-type-required |
-| `current_turn_inputs` | `event.kind` | [1708](../../src/provider_turn.rs#L1708) | receiver-type-required |
-| `current_turn_inputs` | `event.turn` | [1708](../../src/provider_turn.rs#L1708) | receiver-type-required |
-| `current_turn_inputs` | `Some` | [1708](../../src/provider_turn.rs#L1708) | external-constructor-callback-or-unresolved |
-| `current_turn_inputs` | `serde_json::to_value` | [1710](../../src/provider_turn.rs#L1710) | external-constructor-callback-or-unresolved |
-| `current_turn_inputs` | `open.raw` | [1710](../../src/provider_turn.rs#L1710) | receiver-type-required |
-| `current_turn_inputs` | `Ok` | [1711](../../src/provider_turn.rs#L1711) | external-constructor-callback-or-unresolved |
-| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then(Value::as_array)         .into_iter()         .flatten()         .filter_map(Value::as_u64)         .collect` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then(Value::as_array)         .into_iter()         .flatten()         .filter_map` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then(Value::as_array)         .into_iter()         .flatten` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then(Value::as_array)         .into_iter` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object()         .expect` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `raw         .as_object` | [1711](../../src/provider_turn.rs#L1711) | receiver-type-required |
-| `current_turn_inputs` | `trigger.get` | [1716](../../src/provider_turn.rs#L1716) | receiver-type-required |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `"call_0".to_owned` | [1743](../../src/provider_turn.rs#L1743) | receiver-type-required |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `"shell".to_owned` | [1744](../../src/provider_turn.rs#L1744), [1753](../../src/provider_turn.rs#L1753) | receiver-type-required |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `raw_args.clone` | [1745](../../src/provider_turn.rs#L1745), [1754](../../src/provider_turn.rs#L1754) | receiver-type-required |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `repair_provider_call_arguments` | [1747](../../src/provider_turn.rs#L1747), [1756](../../src/provider_turn.rs#L1756) | external-constructor-callback-or-unresolved |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `"call_1".to_owned` | [1752](../../src/provider_turn.rs#L1752) | receiver-type-required |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `tools::fixed_schema("shell")                 .unwrap()                 .validate(&call.arguments)                 .unwrap` | [1763](../../src/provider_turn.rs#L1763) | receiver-type-required |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `tools::fixed_schema("shell")                 .unwrap()                 .validate` | [1763](../../src/provider_turn.rs#L1763) | receiver-type-required |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `tools::fixed_schema("shell")                 .unwrap` | [1763](../../src/provider_turn.rs#L1763) | receiver-type-required |
-| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `tools::fixed_schema` | [1763](../../src/provider_turn.rs#L1763) | [tools::schema_registry::fixed_schema](../../../tools/src/schema_registry.rs#L1222) |
+| `run_provider_turn_inner` | `"tool_search".to_owned` | [389](../../src/provider_turn.rs#L389) | receiver-type-required |
+| `run_provider_turn_inner` | `deferred                     .iter()                     .map(&#124;entry&#124; provider::DeferredToolDefinition {                         schema: entry.content.clone(),                         schema_digest: entry.schema_digest.clone(),                     })                     .collect` | [390](../../src/provider_turn.rs#L390) | receiver-type-required |
+| `run_provider_turn_inner` | `deferred                     .iter()                     .map` | [390](../../src/provider_turn.rs#L390) | receiver-type-required |
+| `run_provider_turn_inner` | `deferred                     .iter` | [390](../../src/provider_turn.rs#L390) | receiver-type-required |
+| `run_provider_turn_inner` | `entry.schema_digest.clone` | [394](../../src/provider_turn.rs#L394) | receiver-type-required |
+| `run_provider_turn_inner` | `ijson` | [401](../../src/provider_turn.rs#L401) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `Value::Array` | [401](../../src/provider_turn.rs#L401) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `provider_catalog             .into_iter()             .map(&#124;value&#124; serde_json::to_value(value).expect("tool schema is JSON"))             .collect` | [402](../../src/provider_turn.rs#L402) | receiver-type-required |
+| `run_provider_turn_inner` | `provider_catalog             .into_iter()             .map` | [402](../../src/provider_turn.rs#L402) | receiver-type-required |
+| `run_provider_turn_inner` | `provider_catalog             .into_iter` | [402](../../src/provider_turn.rs#L402) | receiver-type-required |
+| `run_provider_turn_inner` | `serde_json::to_value(value).expect` | [404](../../src/provider_turn.rs#L404) | receiver-type-required |
+| `run_provider_turn_inner` | `current_turn_inputs` | [408](../../src/provider_turn.rs#L408) | [tekes-worker::provider_turn::current_turn_inputs](../../src/provider_turn.rs#L1701) |
+| `run_provider_turn_inner` | `validation_runtime::JUDGE_SYSTEM.to_owned` | [414](../../src/provider_turn.rs#L414) | receiver-type-required |
+| `run_provider_turn_inner` | `identity::resolve_preset` | [416](../../src/provider_turn.rs#L416) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `preset.render` | [417](../../src/provider_turn.rs#L417) | receiver-type-required |
+| `run_provider_turn_inner` | `resolved_profile.wire_model` | [418](../../src/provider_turn.rs#L418) | receiver-type-required |
+| `run_provider_turn_inner` | `profile.config.execution_cwd` | [419](../../src/provider_turn.rs#L419) | receiver-type-required |
+| `run_provider_turn_inner` | `effective_system` | [420](../../src/provider_turn.rs#L420) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `profile.bindings.goal_id.as_deref` | [422](../../src/provider_turn.rs#L422) | receiver-type-required |
+| `run_provider_turn_inner` | `goal_store_location` | [423](../../src/provider_turn.rs#L423) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `session_controls::read_goal` | [424](../../src/provider_turn.rs#L424) | [session-controls::read_goal](../../../session-controls/src/lib.rs#L366) |
+| `run_provider_turn_inner` | `provider::epoch_profile` | [445](../../src/provider_turn.rs#L445) | [provider::dialect::epoch_profile](../../../provider/src/dialect.rs#L852) |
+| `run_provider_turn_inner` | `profile.config.session_settings.as_ref` | [448](../../src/provider_turn.rs#L448) | receiver-type-required |
+| `run_provider_turn_inner` | `(!reset_epoch)         .then(&#124;&#124; {             latest_compatible_epoch(                 ledger,                 dialect,                 &model.id,                 &profile_digest,                 &tools_digest,                 CONTEXT_RENDERER_VERSION,             )         })         .flatten` | [451](../../src/provider_turn.rs#L451) | receiver-type-required |
+| `run_provider_turn_inner` | `(!reset_epoch)         .then` | [451](../../src/provider_turn.rs#L451) | receiver-type-required |
+| `run_provider_turn_inner` | `latest_compatible_epoch` | [453](../../src/provider_turn.rs#L453), [618](../../src/provider_turn.rs#L618) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `epoch.is_none` | [463](../../src/provider_turn.rs#L463) | receiver-type-required |
+| `run_provider_turn_inner` | `append_provider_epoch` | [464](../../src/provider_turn.rs#L464), [663](../../src/provider_turn.rs#L663), [718](../../src/provider_turn.rs#L718), [1061](../../src/provider_turn.rs#L1061), [1124](../../src/provider_turn.rs#L1124) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `ledger                         .projection()                         .map(&#124;p&#124; p.events.as_slice())                         .unwrap_or_default` | [473](../../src/provider_turn.rs#L473) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger                         .projection()                         .map` | [473](../../src/provider_turn.rs#L473) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger                         .projection` | [473](../../src/provider_turn.rs#L473) | receiver-type-required |
+| `run_provider_turn_inner` | `p.events.as_slice` | [475](../../src/provider_turn.rs#L475) | receiver-type-required |
+| `run_provider_turn_inner` | `events.iter().rev().find` | [477](../../src/provider_turn.rs#L477) | receiver-type-required |
+| `run_provider_turn_inner` | `events.iter().rev` | [477](../../src/provider_turn.rs#L477) | receiver-type-required |
+| `run_provider_turn_inner` | `events.iter` | [477](../../src/provider_turn.rs#L477) | receiver-type-required |
+| `run_provider_turn_inner` | `e.kind` | [477](../../src/provider_turn.rs#L477), [481](../../src/provider_turn.rs#L481) | receiver-type-required |
+| `run_provider_turn_inner` | `previous.is_some_and` | [478](../../src/provider_turn.rs#L478) | receiver-type-required |
+| `run_provider_turn_inner` | `events                             .iter()                             .any` | [479](../../src/provider_turn.rs#L479) | receiver-type-required |
+| `run_provider_turn_inner` | `events                             .iter` | [479](../../src/provider_turn.rs#L479) | receiver-type-required |
+| `run_provider_turn_inner` | `e.seq` | [481](../../src/provider_turn.rs#L481) | receiver-type-required |
+| `run_provider_turn_inner` | `epoch.seq` | [481](../../src/provider_turn.rs#L481) | receiver-type-required |
+| `run_provider_turn_inner` | `epoch_open_reason` | [483](../../src/provider_turn.rs#L483) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `epoch.expect` | [496](../../src/provider_turn.rs#L496) | receiver-type-required |
+| `run_provider_turn_inner` | `hooks.observe` | [500](../../src/provider_turn.rs#L500) | receiver-type-required |
+| `run_provider_turn_inner` | `project_provider_context_mode` | [503](../../src/provider_turn.rs#L503) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `native_tools.is_some` | [503](../../src/provider_turn.rs#L503) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger.sync_prefix` | [505](../../src/provider_turn.rs#L505) | receiver-type-required |
+| `run_provider_turn_inner` | `hooks.prepare` | [506](../../src/provider_turn.rs#L506) | receiver-type-required |
+| `run_provider_turn_inner` | `context.items.push` | [507](../../src/provider_turn.rs#L507) | receiver-type-required |
+| `run_provider_turn_inner` | `IJsonValue::parse` | [507](../../src/provider_turn.rs#L507) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `serde_json::to_vec` | [507](../../src/provider_turn.rs#L507) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `context.items.is_empty` | [512](../../src/provider_turn.rs#L512) | receiver-type-required |
+| `run_provider_turn_inner` | `context.continuation_id.is_none` | [512](../../src/provider_turn.rs#L512) | receiver-type-required |
+| `run_provider_turn_inner` | `Err` | [516](../../src/provider_turn.rs#L516), [779](../../src/provider_turn.rs#L779), [950](../../src/provider_turn.rs#L950), [1014](../../src/provider_turn.rs#L1014), [1214](../../src/provider_turn.rs#L1214), [1224](../../src/provider_turn.rs#L1224) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `format!("turn {turn} rendered no model-visible context").into` | [516](../../src/provider_turn.rs#L516) | receiver-type-required |
+| `run_provider_turn_inner` | `attempt.clone` | [520](../../src/provider_turn.rs#L520), [587](../../src/provider_turn.rs#L587), [748](../../src/provider_turn.rs#L748), [1021](../../src/provider_turn.rs#L1021) | receiver-type-required |
+| `run_provider_turn_inner` | `resolved_profile.target.clone` | [521](../../src/provider_turn.rs#L521) | receiver-type-required |
+| `run_provider_turn_inner` | `provider_config.endpoint.clone` | [522](../../src/provider_turn.rs#L522) | receiver-type-required |
+| `run_provider_turn_inner` | `profile_value.clone` | [523](../../src/provider_turn.rs#L523) | receiver-type-required |
+| `run_provider_turn_inner` | `context.continuation_id.clone` | [524](../../src/provider_turn.rs#L524) | receiver-type-required |
+| `run_provider_turn_inner` | `tool_catalog.clone` | [526](../../src/provider_turn.rs#L526) | receiver-type-required |
+| `run_provider_turn_inner` | `native_tools.as_ref` | [529](../../src/provider_turn.rs#L529) | receiver-type-required |
+| `run_provider_turn_inner` | `provider::prepare_with_native_deferred_tools` | [530](../../src/provider_turn.rs#L530) | [provider::request::prepare_with_native_deferred_tools](../../../provider/src/request.rs#L144) |
+| `run_provider_turn_inner` | `prepare` | [534](../../src/provider_turn.rs#L534) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `provider_context_tests::prepare_live_choice` | [538](../../src/provider_turn.rs#L538) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `options.provider_test_redirect.as_deref` | [548](../../src/provider_turn.rs#L548) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .path()             .parent()             .ok_or` | [553](../../src/provider_turn.rs#L553) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .path()             .parent` | [553](../../src/provider_turn.rs#L553) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .path` | [553](../../src/provider_turn.rs#L553) | receiver-type-required |
+| `run_provider_turn_inner` | `store::AssetStore::new(thread_folder.join("assets"))?.publish` | [557](../../src/provider_turn.rs#L557) | receiver-type-required |
+| `run_provider_turn_inner` | `store::AssetStore::new` | [557](../../src/provider_turn.rs#L557) | [store::asset::AssetStore::new](../../../store/src/asset.rs#L27) |
+| `run_provider_turn_inner` | `std::env::var` | [561](../../src/provider_turn.rs#L561), [838](../../src/provider_turn.rs#L838), [958](../../src/provider_turn.rs#L958) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `fs::write` | [562](../../src/provider_turn.rs#L562), [871](../../src/provider_turn.rs#L871), [960](../../src/provider_turn.rs#L960) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `PathBuf::from(directory).join` | [563](../../src/provider_turn.rs#L563), [841](../../src/provider_turn.rs#L841), [961](../../src/provider_turn.rs#L961) | receiver-type-required |
+| `run_provider_turn_inner` | `PathBuf::from` | [563](../../src/provider_turn.rs#L563), [841](../../src/provider_turn.rs#L841), [961](../../src/provider_turn.rs#L961) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `PROVIDER_TEST_REDIRECT.with` | [568](../../src/provider_turn.rs#L568) | receiver-type-required |
+| `run_provider_turn_inner` | `slot.borrow().clone` | [568](../../src/provider_turn.rs#L568) | receiver-type-required |
+| `run_provider_turn_inner` | `slot.borrow` | [568](../../src/provider_turn.rs#L568) | receiver-type-required |
+| `run_provider_turn_inner` | `thread_transport_endpoint.as_deref().or` | [570](../../src/provider_turn.rs#L570) | receiver-type-required |
+| `run_provider_turn_inner` | `thread_transport_endpoint.as_deref` | [570](../../src/provider_turn.rs#L570) | receiver-type-required |
+| `run_provider_turn_inner` | `endpoint_origin` | [571](../../src/provider_turn.rs#L571) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `Arc::clone` | [578](../../src/provider_turn.rs#L578), [850](../../src/provider_turn.rs#L850) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `client             .lock()             .map_err(&#124;_&#124; "credential client lock poisoned")?             .get` | [582](../../src/provider_turn.rs#L582) | receiver-type-required |
+| `run_provider_turn_inner` | `client             .lock()             .map_err` | [582](../../src/provider_turn.rs#L582) | receiver-type-required |
+| `run_provider_turn_inner` | `client             .lock` | [582](../../src/provider_turn.rs#L582) | receiver-type-required |
+| `run_provider_turn_inner` | `credential_request_id` | [586](../../src/provider_turn.rs#L586) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `key.clone` | [588](../../src/provider_turn.rs#L588) | receiver-type-required |
+| `run_provider_turn_inner` | `"provider".to_owned` | [589](../../src/provider_turn.rs#L589), [749](../../src/provider_turn.rs#L749) | receiver-type-required |
+| `run_provider_turn_inner` | `provider_config.adapter.clone` | [590](../../src/provider_turn.rs#L590) | receiver-type-required |
+| `run_provider_turn_inner` | `drain_parked_deliveries` | [617](../../src/provider_turn.rs#L617), [1228](../../src/provider_turn.rs#L1228), [1279](../../src/provider_turn.rs#L1279) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `latest_compatible_epoch(         ledger,         dialect,         &model.id,         &profile_digest,         &tools_digest,         CONTEXT_RENDERER_VERSION,     )     .as_deref` | [618](../../src/provider_turn.rs#L618) | receiver-type-required |
+| `run_provider_turn_inner` | `epoch.as_str` | [627](../../src/provider_turn.rs#L627) | receiver-type-required |
+| `run_provider_turn_inner` | `run_provider_turn_inner` | [630](../../src/provider_turn.rs#L630), [676](../../src/provider_turn.rs#L676), [732](../../src/provider_turn.rs#L732), [1073](../../src/provider_turn.rs#L1073), [1137](../../src/provider_turn.rs#L1137), [1229](../../src/provider_turn.rs#L1229), [1246](../../src/provider_turn.rs#L1246), [1280](../../src/provider_turn.rs#L1280) | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
+| `run_provider_turn_inner` | `preflight_compaction_due` | [650](../../src/provider_turn.rs#L650) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `engine::plan_tool_result_trim` | [652](../../src/provider_turn.rs#L652) | [engine::context::plan_tool_result_trim](../../../engine/src/context.rs#L431) |
+| `run_provider_turn_inner` | `ledger                 .projection()                 .ok_or` | [653](../../src/provider_turn.rs#L653), [693](../../src/provider_turn.rs#L693) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger                 .projection` | [653](../../src/provider_turn.rs#L653), [693](../../src/provider_turn.rs#L693) | receiver-type-required |
+| `run_provider_turn_inner` | `trims.is_empty` | [658](../../src/provider_turn.rs#L658) | receiver-type-required |
+| `run_provider_turn_inner` | `append_tool_result_trim` | [661](../../src/provider_turn.rs#L661) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `announce_appended` | [675](../../src/provider_turn.rs#L675), [730](../../src/provider_turn.rs#L730), [1192](../../src/provider_turn.rs#L1192), [1210](../../src/provider_turn.rs#L1210) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `engine::plan_context_compaction(             &ledger                 .projection()                 .ok_or("ledger projection missing")?                 .events,             turn,         )?         .covers         .is_empty` | [692](../../src/provider_turn.rs#L692) | receiver-type-required |
+| `run_provider_turn_inner` | `engine::plan_context_compaction` | [692](../../src/provider_turn.rs#L692) | [engine::context::plan_context_compaction](../../../engine/src/context.rs#L106) |
+| `run_provider_turn_inner` | `run_compaction_summary` | [702](../../src/provider_turn.rs#L702), [1032](../../src/provider_turn.rs#L1032) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `credential_material                 .as_ref()                 .map_or` | [708](../../src/provider_turn.rs#L708), [1038](../../src/provider_turn.rs#L1038) | receiver-type-required |
+| `run_provider_turn_inner` | `credential_material                 .as_ref` | [708](../../src/provider_turn.rs#L708), [1038](../../src/provider_turn.rs#L1038) | receiver-type-required |
+| `run_provider_turn_inner` | `material.material.as_str` | [710](../../src/provider_turn.rs#L710), [832](../../src/provider_turn.rs#L832), [1040](../../src/provider_turn.rs#L1040) | receiver-type-required |
+| `run_provider_turn_inner` | `auto_compact_for_turn` | [717](../../src/provider_turn.rs#L717), [1059](../../src/provider_turn.rs#L1059) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `stdout.write_all` | [745](../../src/provider_turn.rs#L745), [767](../../src/provider_turn.rs#L767), [1018](../../src/provider_turn.rs#L1018) | receiver-type-required |
+| `run_provider_turn_inner` | `encode_line` | [745](../../src/provider_turn.rs#L745), [767](../../src/provider_turn.rs#L767), [1018](../../src/provider_turn.rs#L1018) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `stdout.flush` | [752](../../src/provider_turn.rs#L752), [768](../../src/provider_turn.rs#L768), [1025](../../src/provider_turn.rs#L1025) | receiver-type-required |
+| `run_provider_turn_inner` | `lines             .next_while_draining_deliveries(ledger, options, run.selected, cancellation, stdout)?             .ok_or_else(&#124;&#124; {                 ProtocolFailure("supervisor EOF while awaiting provider lease".to_owned())             })?             .map_err` | [754](../../src/provider_turn.rs#L754) | receiver-type-required |
+| `run_provider_turn_inner` | `lines             .next_while_draining_deliveries(ledger, options, run.selected, cancellation, stdout)?             .ok_or_else` | [754](../../src/provider_turn.rs#L754) | receiver-type-required |
+| `run_provider_turn_inner` | `lines             .next_while_draining_deliveries` | [754](../../src/provider_turn.rs#L754) | receiver-type-required |
+| `run_provider_turn_inner` | `ProtocolFailure` | [757](../../src/provider_turn.rs#L757), [760](../../src/provider_turn.rs#L760), [779](../../src/provider_turn.rs#L779), [1014](../../src/provider_turn.rs#L1014), [1214](../../src/provider_turn.rs#L1214), [1224](../../src/provider_turn.rs#L1224) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `"supervisor EOF while awaiting provider lease".to_owned` | [757](../../src/provider_turn.rs#L757) | receiver-type-required |
+| `run_provider_turn_inner` | `decode_supervisor` | [764](../../src/provider_turn.rs#L764) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `line.as_bytes` | [764](../../src/provider_turn.rs#L764) | receiver-type-required |
+| `run_provider_turn_inner` | `cancellation.cancel` | [771](../../src/provider_turn.rs#L771), [937](../../src/provider_turn.rs#L937) | receiver-type-required |
+| `run_provider_turn_inner` | `cancellation.defer` | [772](../../src/provider_turn.rs#L772) | receiver-type-required |
+| `run_provider_turn_inner` | `handle_delivery` | [776](../../src/provider_turn.rs#L776) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `Box::new` | [779](../../src/provider_turn.rs#L779), [1014](../../src/provider_turn.rs#L1014), [1214](../../src/provider_turn.rs#L1214), [1224](../../src/provider_turn.rs#L1224) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `"unexpected supervisor message while awaiting provider lease".to_owned` | [780](../../src/provider_turn.rs#L780) | receiver-type-required |
+| `run_provider_turn_inner` | `make_event` | [796](../../src/provider_turn.rs#L796), [810](../../src/provider_turn.rs#L810) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `ledger.append_contract` | [808](../../src/provider_turn.rs#L808), [818](../../src/provider_turn.rs#L818) | receiver-type-required |
+| `run_provider_turn_inner` | `BarrierContext::default` | [808](../../src/provider_turn.rs#L808), [818](../../src/provider_turn.rs#L818) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `EagerDispatch::default` | [821](../../src/provider_turn.rs#L821) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `cancelled.load` | [822](../../src/provider_turn.rs#L822), [1030](../../src/provider_turn.rs#L1030) | receiver-type-required |
+| `run_provider_turn_inner` | `ProviderCompletion::Failure` | [823](../../src/provider_turn.rs#L823) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `credential_material             .as_ref()             .map_or` | [830](../../src/provider_turn.rs#L830) | receiver-type-required |
+| `run_provider_turn_inner` | `credential_material             .as_ref` | [830](../../src/provider_turn.rs#L830) | receiver-type-required |
+| `run_provider_turn_inner` | `budget             .wall_deadline             .map` | [833](../../src/provider_turn.rs#L833) | receiver-type-required |
+| `run_provider_turn_inner` | `deadline.saturating_duration_since` | [835](../../src/provider_turn.rs#L835) | receiver-type-required |
+| `run_provider_turn_inner` | `std::sync::mpsc::channel::<ProviderFrame>` | [836](../../src/provider_turn.rs#L836) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `std::env::var("TEKES_KERNEL_LIVE_ARTIFACT")             .ok()             .map` | [838](../../src/provider_turn.rs#L838) | receiver-type-required |
+| `run_provider_turn_inner` | `std::env::var("TEKES_KERNEL_LIVE_ARTIFACT")             .ok` | [838](../../src/provider_turn.rs#L838) | receiver-type-required |
+| `run_provider_turn_inner` | `std::thread::scope` | [844](../../src/provider_turn.rs#L844) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `scope.spawn` | [846](../../src/provider_turn.rs#L846) | receiver-type-required |
+| `run_provider_turn_inner` | `HttpRuntime::new` | [847](../../src/provider_turn.rs#L847) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `Arc::new` | [848](../../src/provider_turn.rs#L848) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `Mutex::new` | [848](../../src/provider_turn.rs#L848) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `Vec::new` | [848](../../src/provider_turn.rs#L848) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `capture_path.is_some` | [849](../../src/provider_turn.rs#L849) | receiver-type-required |
+| `run_provider_turn_inner` | `runtime.with_response_capture` | [850](../../src/provider_turn.rs#L850) | receiver-type-required |
+| `run_provider_turn_inner` | `runtime.send_dialect_with_frames_and_wall_transport` | [854](../../src/provider_turn.rs#L854) | receiver-type-required |
+| `run_provider_turn_inner` | `frame_sender.send(frame).map_err` | [862](../../src/provider_turn.rs#L862) | receiver-type-required |
+| `run_provider_turn_inner` | `frame_sender.send` | [862](../../src/provider_turn.rs#L862) | receiver-type-required |
+| `run_provider_turn_inner` | `provider::HttpRuntimeError::Request` | [863](../../src/provider_turn.rs#L863), [872](../../src/provider_turn.rs#L872) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `"provider frame receiver closed".to_owned` | [864](../../src/provider_turn.rs#L864) | receiver-type-required |
+| `run_provider_turn_inner` | `capture.lock().expect` | [870](../../src/provider_turn.rs#L870) | receiver-type-required |
+| `run_provider_turn_inner` | `capture.lock` | [870](../../src/provider_turn.rs#L870) | receiver-type-required |
+| `run_provider_turn_inner` | `fs::write(path, &*body).map_err` | [871](../../src/provider_turn.rs#L871) | receiver-type-required |
+| `run_provider_turn_inner` | `error.to_string` | [872](../../src/provider_turn.rs#L872) | receiver-type-required |
+| `run_provider_turn_inner` | `frame_receiver.recv_timeout` | [881](../../src/provider_turn.rs#L881) | receiver-type-required |
+| `run_provider_turn_inner` | `Duration::from_millis` | [881](../../src/provider_turn.rs#L881) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `main_failure.is_some` | [886](../../src/provider_turn.rs#L886) | receiver-type-required |
+| `run_provider_turn_inner` | `(&#124;&#124; -> Result<(), Box<dyn std::error::Error>> {                         if let Some(mut frame) = frame {                             if let ProviderFrame::ToolCallReady(call) = &mut frame {                                 repair_provider_call_arguments(dialect, call);                             }                             localize_provider_frame(ledger, &attempt, &mut eager, &mut frame)?;                             let ledger_seq =                                 ledger.projection().map(&#124;projection&#124; projection.last_seq);                             if let Some(call) = forward_provider_frame(                                 ledger_seq, &attempt, &mut block, frame, stdout,                             )? {                                 // Eager dispatch: the call's arguments are complete                                 // and validated, so it executes now, while the                                 // response keeps streaming on its own thread. The                                 // terminal later has to name it unchanged.                                 eager_dispatch_ready_call(                                     ledger,                                     EagerReadyCall {                                         options,                                         profile,                                         selected: *selected,                                         manifest: &manifest,                                         attempt: &attempt,                                         turn,                                         cancellation,                                     },                                     call,                                     &mut eager,                                     credential.as_ref(),                                     lines,                                     stdout,                                 )?;                             }                         }                         lines.drain_provider_deliveries(                             ledger,                             options,                             run.selected,                             cancellation,                             stdout,                         )                     })` | [889](../../src/provider_turn.rs#L889) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `repair_provider_call_arguments` | [892](../../src/provider_turn.rs#L892) | [tekes-worker::provider_turn::repair_provider_call_arguments](../../src/provider_turn.rs#L1440) |
+| `run_provider_turn_inner` | `localize_provider_frame` | [894](../../src/provider_turn.rs#L894) | [tekes-worker::provider_turn::localize_provider_frame](../../src/provider_turn.rs#L1459) |
+| `run_provider_turn_inner` | `ledger.projection().map` | [896](../../src/provider_turn.rs#L896) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger.projection` | [896](../../src/provider_turn.rs#L896) | receiver-type-required |
+| `run_provider_turn_inner` | `forward_provider_frame` | [897](../../src/provider_turn.rs#L897) | [tekes-worker::provider_turn::forward_provider_frame](../../src/provider_turn.rs#L1300) |
+| `run_provider_turn_inner` | `eager_dispatch_ready_call` | [904](../../src/provider_turn.rs#L904) | [tekes-worker::provider_turn::eager_dispatch_ready_call](../../src/provider_turn.rs#L1496) |
+| `run_provider_turn_inner` | `lines.drain_provider_deliveries` | [923](../../src/provider_turn.rs#L923) | receiver-type-required |
+| `run_provider_turn_inner` | `cancelled_flag.store` | [932](../../src/provider_turn.rs#L932) | receiver-type-required |
+| `run_provider_turn_inner` | `error                             .downcast_ref::<io::Error>()                             .is_some_and` | [933](../../src/provider_turn.rs#L933) | receiver-type-required |
+| `run_provider_turn_inner` | `error                             .downcast_ref::<io::Error>` | [933](../../src/provider_turn.rs#L933) | receiver-type-required |
+| `run_provider_turn_inner` | `err.kind` | [935](../../src/provider_turn.rs#L935) | receiver-type-required |
+| `run_provider_turn_inner` | `cancellation.supervisor_lost` | [936](../../src/provider_turn.rs#L936), [939](../../src/provider_turn.rs#L939), [1012](../../src/provider_turn.rs#L1012), [1119](../../src/provider_turn.rs#L1119), [1164](../../src/provider_turn.rs#L1164), [1191](../../src/provider_turn.rs#L1191), [1209](../../src/provider_turn.rs#L1209), [1213](../../src/provider_turn.rs#L1213), [1223](../../src/provider_turn.rs#L1223) | receiver-type-required |
+| `run_provider_turn_inner` | `request                     .join()                     .map_err` | [946](../../src/provider_turn.rs#L946) | receiver-type-required |
+| `run_provider_turn_inner` | `request                     .join` | [946](../../src/provider_turn.rs#L946) | receiver-type-required |
+| `run_provider_turn_inner` | `record_input_transformations` | [968](../../src/provider_turn.rs#L968) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `append_provider_terminal_error` | [981](../../src/provider_turn.rs#L981) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `append_context_overflow` | [986](../../src/provider_turn.rs#L986) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `terminal.usage.as_ref` | [986](../../src/provider_turn.rs#L986) | receiver-type-required |
+| `run_provider_turn_inner` | `append_terminal` | [988](../../src/provider_turn.rs#L988) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `dialect.server_managed` | [995](../../src/provider_turn.rs#L995), [1123](../../src/provider_turn.rs#L1123) | receiver-type-required |
+| `run_provider_turn_inner` | `append_provider_failure` | [1001](../../src/provider_turn.rs#L1001) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `"supervisor EOF during provider request".to_owned` | [1015](../../src/provider_turn.rs#L1015) | receiver-type-required |
+| `run_provider_turn_inner` | `cancellation.stop_requested` | [1050](../../src/provider_turn.rs#L1050), [1119](../../src/provider_turn.rs#L1119), [1163](../../src/provider_turn.rs#L1163), [1220](../../src/provider_turn.rs#L1220), [1268](../../src/provider_turn.rs#L1268) | receiver-type-required |
+| `run_provider_turn_inner` | `outcome.retry_classification.unwrap_or` | [1102](../../src/provider_turn.rs#L1102) | receiver-type-required |
+| `run_provider_turn_inner` | `wait_provider_admission` | [1107](../../src/provider_turn.rs#L1107) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `outcome.tool_calls.is_empty` | [1150](../../src/provider_turn.rs#L1150) | receiver-type-required |
+| `run_provider_turn_inner` | `pending_tool_calls(ledger)?.iter().any` | [1156](../../src/provider_turn.rs#L1156) | receiver-type-required |
+| `run_provider_turn_inner` | `pending_tool_calls(ledger)?.iter` | [1156](../../src/provider_turn.rs#L1156) | receiver-type-required |
+| `run_provider_turn_inner` | `pending_tool_calls` | [1156](../../src/provider_turn.rs#L1156) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `eager.contains` | [1157](../../src/provider_turn.rs#L1157) | receiver-type-required |
+| `run_provider_turn_inner` | `call.approval_response.is_some` | [1159](../../src/provider_turn.rs#L1159) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger                     .projection()                     .ok_or` | [1165](../../src/provider_turn.rs#L1165) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger                     .projection` | [1165](../../src/provider_turn.rs#L1165) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .projection()             .ok_or("ledger projection missing")?             .events             .iter()             .filter(&#124;event&#124; *event.kind() == EventKind::ToolResult)             .filter_map(&#124;event&#124; event.string_field("call").map(str::to_owned))             .collect::<BTreeSet<_>>` | [1177](../../src/provider_turn.rs#L1177) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .projection()             .ok_or("ledger projection missing")?             .events             .iter()             .filter(&#124;event&#124; *event.kind() == EventKind::ToolResult)             .filter_map` | [1177](../../src/provider_turn.rs#L1177) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .projection()             .ok_or("ledger projection missing")?             .events             .iter()             .filter` | [1177](../../src/provider_turn.rs#L1177) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .projection()             .ok_or("ledger projection missing")?             .events             .iter` | [1177](../../src/provider_turn.rs#L1177) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .projection()             .ok_or` | [1177](../../src/provider_turn.rs#L1177) | receiver-type-required |
+| `run_provider_turn_inner` | `ledger             .projection` | [1177](../../src/provider_turn.rs#L1177) | receiver-type-required |
+| `run_provider_turn_inner` | `event.kind` | [1182](../../src/provider_turn.rs#L1182) | receiver-type-required |
+| `run_provider_turn_inner` | `event.string_field("call").map` | [1183](../../src/provider_turn.rs#L1183) | receiver-type-required |
+| `run_provider_turn_inner` | `event.string_field` | [1183](../../src/provider_turn.rs#L1183) | receiver-type-required |
+| `run_provider_turn_inner` | `outcome             .tool_calls             .iter()             .filter(&#124;call&#124; !paired.contains(&call.call_id))             .cloned()             .collect::<Vec<_>>` | [1185](../../src/provider_turn.rs#L1185) | receiver-type-required |
+| `run_provider_turn_inner` | `outcome             .tool_calls             .iter()             .filter(&#124;call&#124; !paired.contains(&call.call_id))             .cloned` | [1185](../../src/provider_turn.rs#L1185) | receiver-type-required |
+| `run_provider_turn_inner` | `outcome             .tool_calls             .iter()             .filter` | [1185](../../src/provider_turn.rs#L1185) | receiver-type-required |
+| `run_provider_turn_inner` | `outcome             .tool_calls             .iter` | [1185](../../src/provider_turn.rs#L1185) | receiver-type-required |
+| `run_provider_turn_inner` | `paired.contains` | [1188](../../src/provider_turn.rs#L1188) | receiver-type-required |
+| `run_provider_turn_inner` | `remaining.is_empty` | [1191](../../src/provider_turn.rs#L1191), [1209](../../src/provider_turn.rs#L1209) | receiver-type-required |
+| `run_provider_turn_inner` | `execute_provider_tool_calls` | [1194](../../src/provider_turn.rs#L1194) | external-constructor-callback-or-unresolved |
+| `run_provider_turn_inner` | `cancellation.protocol_failed` | [1213](../../src/provider_turn.rs#L1213), [1223](../../src/provider_turn.rs#L1223) | receiver-type-required |
+| `run_provider_turn_inner` | `"supervisor lost during tool execution".to_owned` | [1215](../../src/provider_turn.rs#L1215), [1225](../../src/provider_turn.rs#L1225) | receiver-type-required |
+| `run_provider_turn_inner` | `budget.nonfinal_responses_left.saturating_sub` | [1253](../../src/provider_turn.rs#L1253) | receiver-type-required |
+| `forward_provider_frame` | `Some` | [1316](../../src/provider_turn.rs#L1316), [1318](../../src/provider_turn.rs#L1318), [1320](../../src/provider_turn.rs#L1320), [1321](../../src/provider_turn.rs#L1321), [1326](../../src/provider_turn.rs#L1326) | external-constructor-callback-or-unresolved |
+| `forward_provider_frame` | `call.call_id.clone` | [1319](../../src/provider_turn.rs#L1319) | receiver-type-required |
+| `forward_provider_frame` | `call.name.clone` | [1319](../../src/provider_turn.rs#L1319) | receiver-type-required |
+| `forward_provider_frame` | `String::new` | [1321](../../src/provider_turn.rs#L1321) | external-constructor-callback-or-unresolved |
+| `forward_provider_frame` | `serde_json::to_string` | [1326](../../src/provider_turn.rs#L1326) | external-constructor-callback-or-unresolved |
+| `forward_provider_frame` | `usage_object` | [1326](../../src/provider_turn.rs#L1326) | external-constructor-callback-or-unresolved |
+| `forward_provider_frame` | `Ok` | [1330](../../src/provider_turn.rs#L1330), [1347](../../src/provider_turn.rs#L1347) | external-constructor-callback-or-unresolved |
+| `forward_provider_frame` | `stdout.write_all` | [1332](../../src/provider_turn.rs#L1332) | receiver-type-required |
+| `forward_provider_frame` | `encode_line` | [1332](../../src/provider_turn.rs#L1332) | external-constructor-callback-or-unresolved |
+| `forward_provider_frame` | `attempt.to_owned` | [1337](../../src/provider_turn.rs#L1337) | receiver-type-required |
+| `forward_provider_frame` | `stdout.flush` | [1345](../../src/provider_turn.rs#L1345) | receiver-type-required |
+| `forward_provider_frame` | `block.saturating_add` | [1346](../../src/provider_turn.rs#L1346) | receiver-type-required |
+| `contains` | `self.calls.iter().any` | [1365](../../src/provider_turn.rs#L1365) | receiver-type-required |
+| `contains` | `self.calls.iter` | [1365](../../src/provider_turn.rs#L1365) | receiver-type-required |
+| `local_provider_call_id` | `ledger         .projection()         .ok_or` | [1377](../../src/provider_turn.rs#L1377) | receiver-type-required |
+| `local_provider_call_id` | `ledger         .projection` | [1377](../../src/provider_turn.rs#L1377) | receiver-type-required |
+| `local_provider_call_id` | `events         .iter()         .filter(&#124;event&#124; {             *event.kind() == EventKind::ToolCall                 && event                     .string_field("provider_call")                     .or_else(&#124;&#124; event.string_field("call"))                     == Some(wire_id)         })         .collect::<Vec<_>>` | [1381](../../src/provider_turn.rs#L1381) | receiver-type-required |
+| `local_provider_call_id` | `events         .iter()         .filter` | [1381](../../src/provider_turn.rs#L1381) | receiver-type-required |
+| `local_provider_call_id` | `events         .iter` | [1381](../../src/provider_turn.rs#L1381) | receiver-type-required |
+| `local_provider_call_id` | `event.kind` | [1384](../../src/provider_turn.rs#L1384), [1412](../../src/provider_turn.rs#L1412), [1417](../../src/provider_turn.rs#L1417), [1420](../../src/provider_turn.rs#L1420), [1433](../../src/provider_turn.rs#L1433) | receiver-type-required |
+| `local_provider_call_id` | `event                     .string_field("provider_call")                     .or_else` | [1385](../../src/provider_turn.rs#L1385) | receiver-type-required |
+| `local_provider_call_id` | `event                     .string_field` | [1385](../../src/provider_turn.rs#L1385) | receiver-type-required |
+| `local_provider_call_id` | `event.string_field` | [1387](../../src/provider_turn.rs#L1387), [1393](../../src/provider_turn.rs#L1393), [1410](../../src/provider_turn.rs#L1410), [1412](../../src/provider_turn.rs#L1412), [1433](../../src/provider_turn.rs#L1433) | receiver-type-required |
+| `local_provider_call_id` | `Some` | [1388](../../src/provider_turn.rs#L1388), [1393](../../src/provider_turn.rs#L1393), [1410](../../src/provider_turn.rs#L1410), [1433](../../src/provider_turn.rs#L1433) | external-constructor-callback-or-unresolved |
+| `local_provider_call_id` | `previous         .iter()         .find` | [1391](../../src/provider_turn.rs#L1391) | receiver-type-required |
+| `local_provider_call_id` | `previous         .iter` | [1391](../../src/provider_turn.rs#L1391) | receiver-type-required |
+| `local_provider_call_id` | `Ok` | [1395](../../src/provider_turn.rs#L1395), [1401](../../src/provider_turn.rs#L1401), [1437](../../src/provider_turn.rs#L1437) | external-constructor-callback-or-unresolved |
+| `local_provider_call_id` | `call             .string_field("call")             .ok_or("tool_call lacks call")?             .to_owned` | [1395](../../src/provider_turn.rs#L1395) | receiver-type-required |
+| `local_provider_call_id` | `call             .string_field("call")             .ok_or` | [1395](../../src/provider_turn.rs#L1395) | receiver-type-required |
+| `local_provider_call_id` | `call             .string_field` | [1395](../../src/provider_turn.rs#L1395) | receiver-type-required |
+| `local_provider_call_id` | `previous.is_empty` | [1400](../../src/provider_turn.rs#L1400) | receiver-type-required |
+| `local_provider_call_id` | `wire_id.to_owned` | [1401](../../src/provider_turn.rs#L1401) | receiver-type-required |
+| `local_provider_call_id` | `call.string_field("call").ok_or` | [1404](../../src/provider_turn.rs#L1404) | receiver-type-required |
+| `local_provider_call_id` | `call.string_field` | [1404](../../src/provider_turn.rs#L1404), [1405](../../src/provider_turn.rs#L1405) | receiver-type-required |
+| `local_provider_call_id` | `events             .iter()             .filter(&#124;event&#124; {                 event.seq() == call.seq()                     &#124;&#124; event.string_field("call") == Some(id)                         && matches!(event.kind(), EventKind::ToolResult &#124; EventKind::ChildResult)                     &#124;&#124; *event.kind() == EventKind::Output && event.string_field("attempt") == owner             })             .collect::<Vec<_>>` | [1406](../../src/provider_turn.rs#L1406) | receiver-type-required |
+| `local_provider_call_id` | `events             .iter()             .filter` | [1406](../../src/provider_turn.rs#L1406) | receiver-type-required |
+| `local_provider_call_id` | `events             .iter` | [1406](../../src/provider_turn.rs#L1406) | receiver-type-required |
+| `local_provider_call_id` | `event.seq` | [1409](../../src/provider_turn.rs#L1409) | receiver-type-required |
+| `local_provider_call_id` | `call.seq` | [1409](../../src/provider_turn.rs#L1409) | receiver-type-required |
+| `local_provider_call_id` | `related             .iter()             .any` | [1415](../../src/provider_turn.rs#L1415) | receiver-type-required |
+| `local_provider_call_id` | `related             .iter` | [1415](../../src/provider_turn.rs#L1415) | receiver-type-required |
+| `local_provider_call_id` | `related                 .iter()                 .any` | [1418](../../src/provider_turn.rs#L1418) | receiver-type-required |
+| `local_provider_call_id` | `related                 .iter` | [1418](../../src/provider_turn.rs#L1418) | receiver-type-required |
+| `local_provider_call_id` | `Err` | [1422](../../src/provider_turn.rs#L1422), [1435](../../src/provider_turn.rs#L1435) | external-constructor-callback-or-unresolved |
+| `local_provider_call_id` | `format!(                 "provider tool call id {wire_id} reuses an unresolved durable call"             )             .into` | [1422](../../src/provider_turn.rs#L1422) | receiver-type-required |
+| `local_provider_call_id` | `Sha256::digest` | [1428](../../src/provider_turn.rs#L1428) | external-constructor-callback-or-unresolved |
+| `local_provider_call_id` | `serde_json_canonicalizer::to_vec` | [1428](../../src/provider_turn.rs#L1428) | external-constructor-callback-or-unresolved |
+| `local_provider_call_id` | `events.iter().any` | [1432](../../src/provider_turn.rs#L1432) | receiver-type-required |
+| `local_provider_call_id` | `events.iter` | [1432](../../src/provider_turn.rs#L1432) | receiver-type-required |
+| `local_provider_call_id` | `"scoped provider call identity collision".into` | [1435](../../src/provider_turn.rs#L1435) | receiver-type-required |
+| `repair_provider_call_arguments` | `tools::fixed_schema(&call.name)         .and_then` | [1450](../../src/provider_turn.rs#L1450) | receiver-type-required |
+| `repair_provider_call_arguments` | `tools::fixed_schema` | [1450](../../src/provider_turn.rs#L1450) | [tools::schema_registry::fixed_schema](../../../tools/src/schema_registry.rs#L1222) |
+| `repair_provider_call_arguments` | `schema.repair_quoted_null_exclusive` | [1451](../../src/provider_turn.rs#L1451) | receiver-type-required |
+| `localize_provider_frame` | `Ok` | [1468](../../src/provider_turn.rs#L1468), [1477](../../src/provider_turn.rs#L1477) | external-constructor-callback-or-unresolved |
+| `localize_provider_frame` | `id.clone` | [1470](../../src/provider_turn.rs#L1470), [1475](../../src/provider_turn.rs#L1475) | receiver-type-required |
+| `localize_provider_frame` | `eager.wire_ids.iter().find` | [1471](../../src/provider_turn.rs#L1471) | receiver-type-required |
+| `localize_provider_frame` | `eager.wire_ids.iter` | [1471](../../src/provider_turn.rs#L1471) | receiver-type-required |
+| `localize_provider_frame` | `local_id.clone` | [1472](../../src/provider_turn.rs#L1472) | receiver-type-required |
+| `localize_provider_frame` | `local_provider_call_id` | [1474](../../src/provider_turn.rs#L1474) | [tekes-worker::provider_turn::local_provider_call_id](../../src/provider_turn.rs#L1372) |
+| `localize_provider_frame` | `eager.wire_ids.insert` | [1475](../../src/provider_turn.rs#L1475) | receiver-type-required |
+| `eager_dispatch_ready_call` | `Ok` | [1510](../../src/provider_turn.rs#L1510), [1574](../../src/provider_turn.rs#L1574) | external-constructor-callback-or-unresolved |
+| `eager_dispatch_ready_call` | `call.call_id.is_empty` | [1521](../../src/provider_turn.rs#L1521) | receiver-type-required |
+| `eager_dispatch_ready_call` | `eager.contains` | [1521](../../src/provider_turn.rs#L1521) | receiver-type-required |
+| `eager_dispatch_ready_call` | `Err` | [1522](../../src/provider_turn.rs#L1522), [1538](../../src/provider_turn.rs#L1538) | external-constructor-callback-or-unresolved |
+| `eager_dispatch_ready_call` | `format!(             "provider tool call id {} is empty or duplicated",             call.call_id         )         .into` | [1522](../../src/provider_turn.rs#L1522) | receiver-type-required |
+| `eager_dispatch_ready_call` | `ledger         .projection()         .ok_or("ledger projection missing")?         .events         .iter()         .any` | [1528](../../src/provider_turn.rs#L1528) | receiver-type-required |
+| `eager_dispatch_ready_call` | `ledger         .projection()         .ok_or("ledger projection missing")?         .events         .iter` | [1528](../../src/provider_turn.rs#L1528) | receiver-type-required |
+| `eager_dispatch_ready_call` | `ledger         .projection()         .ok_or` | [1528](../../src/provider_turn.rs#L1528) | receiver-type-required |
+| `eager_dispatch_ready_call` | `ledger         .projection` | [1528](../../src/provider_turn.rs#L1528) | receiver-type-required |
+| `eager_dispatch_ready_call` | `event.kind` | [1534](../../src/provider_turn.rs#L1534) | receiver-type-required |
+| `eager_dispatch_ready_call` | `event.string_field` | [1535](../../src/provider_turn.rs#L1535) | receiver-type-required |
+| `eager_dispatch_ready_call` | `Some` | [1535](../../src/provider_turn.rs#L1535) | external-constructor-callback-or-unresolved |
+| `eager_dispatch_ready_call` | `call.call_id.as_str` | [1535](../../src/provider_turn.rs#L1535) | receiver-type-required |
+| `eager_dispatch_ready_call` | `format!(             "provider tool call id {} reuses a durable call",             call.call_id         )         .into` | [1538](../../src/provider_turn.rs#L1538) | receiver-type-required |
+| `eager_dispatch_ready_call` | `append_provider_tool_call_with_wire_id` | [1544](../../src/provider_turn.rs#L1544) | [tekes-worker::provider_turn::append_provider_tool_call_with_wire_id](../../src/provider_turn.rs#L1589) |
+| `eager_dispatch_ready_call` | `eager.wire_ids.get(&call.call_id).map` | [1551](../../src/provider_turn.rs#L1551) | receiver-type-required |
+| `eager_dispatch_ready_call` | `eager.wire_ids.get` | [1551](../../src/provider_turn.rs#L1551) | receiver-type-required |
+| `eager_dispatch_ready_call` | `announce_appended` | [1553](../../src/provider_turn.rs#L1553), [1573](../../src/provider_turn.rs#L1573) | external-constructor-callback-or-unresolved |
+| `eager_dispatch_ready_call` | `execute_provider_tool_calls` | [1554](../../src/provider_turn.rs#L1554) | external-constructor-callback-or-unresolved |
+| `eager_dispatch_ready_call` | `std::slice::from_ref` | [1562](../../src/provider_turn.rs#L1562) | external-constructor-callback-or-unresolved |
+| `eager_dispatch_ready_call` | `eager.calls.push` | [1569](../../src/provider_turn.rs#L1569) | receiver-type-required |
+| `append_provider_tool_call` | `append_provider_tool_call_with_wire_id` | [1586](../../src/provider_turn.rs#L1586) | [tekes-worker::provider_turn::append_provider_tool_call_with_wire_id](../../src/provider_turn.rs#L1589) |
+| `append_provider_tool_call_with_wire_id` | `manifest         .tools         .iter()         .find(&#124;tool&#124; tool.name == call.name)         .map(&#124;tool&#124; engine::side_effectful(tool.effect))         .unwrap_or` | [1598](../../src/provider_turn.rs#L1598) | receiver-type-required |
+| `append_provider_tool_call_with_wire_id` | `manifest         .tools         .iter()         .find(&#124;tool&#124; tool.name == call.name)         .map` | [1598](../../src/provider_turn.rs#L1598) | receiver-type-required |
+| `append_provider_tool_call_with_wire_id` | `manifest         .tools         .iter()         .find` | [1598](../../src/provider_turn.rs#L1598) | receiver-type-required |
+| `append_provider_tool_call_with_wire_id` | `manifest         .tools         .iter` | [1598](../../src/provider_turn.rs#L1598) | receiver-type-required |
+| `append_provider_tool_call_with_wire_id` | `engine::side_effectful` | [1602](../../src/provider_turn.rs#L1602) | [engine::dispatcher::side_effectful](../../../engine/src/dispatcher.rs#L276) |
+| `append_provider_tool_call_with_wire_id` | `spill_json` | [1604](../../src/provider_turn.rs#L1604) | external-constructor-callback-or-unresolved |
+| `append_provider_tool_call_with_wire_id` | `wire_id.filter` | [1610](../../src/provider_turn.rs#L1610) | receiver-type-required |
+| `append_provider_tool_call_with_wire_id` | `make_event` | [1613](../../src/provider_turn.rs#L1613) | external-constructor-callback-or-unresolved |
+| `append_provider_tool_call_with_wire_id` | `ledger.append_contract` | [1614](../../src/provider_turn.rs#L1614) | receiver-type-required |
+| `append_provider_tool_call_with_wire_id` | `Ok` | [1620](../../src/provider_turn.rs#L1620) | external-constructor-callback-or-unresolved |
+| `settle_provider_unavailable` | `ledger         .projection()         .and_then(&#124;projection&#124; projection.latest_turn)         .ok_or` | [1628](../../src/provider_turn.rs#L1628) | receiver-type-required |
+| `settle_provider_unavailable` | `ledger         .projection()         .and_then` | [1628](../../src/provider_turn.rs#L1628) | receiver-type-required |
+| `settle_provider_unavailable` | `ledger         .projection` | [1628](../../src/provider_turn.rs#L1628) | receiver-type-required |
+| `settle_provider_unavailable` | `make_event` | [1632](../../src/provider_turn.rs#L1632) | external-constructor-callback-or-unresolved |
+| `settle_provider_unavailable` | `ledger.append_contract` | [1637](../../src/provider_turn.rs#L1637) | receiver-type-required |
+| `settle_provider_unavailable` | `BarrierContext::default` | [1637](../../src/provider_turn.rs#L1637) | external-constructor-callback-or-unresolved |
+| `settle_provider_unavailable` | `append_settle` | [1638](../../src/provider_turn.rs#L1638) | external-constructor-callback-or-unresolved |
+| `settle_provider_unavailable` | `options.event_timestamp` | [1640](../../src/provider_turn.rs#L1640) | receiver-type-required |
+| `settle_provider_unavailable` | `Some` | [1643](../../src/provider_turn.rs#L1643) | external-constructor-callback-or-unresolved |
+| `settle_provider_unavailable` | `Ok` | [1645](../../src/provider_turn.rs#L1645) | external-constructor-callback-or-unresolved |
+| `detail` | `"provider_not_selected".to_owned` | [1660](../../src/provider_turn.rs#L1660) | receiver-type-required |
+| `detail` | `"model_not_selected".to_owned` | [1662](../../src/provider_turn.rs#L1662) | receiver-type-required |
+| `selected_provider` | `config         .session_settings         .as_ref()         .map(&#124;settings&#124; settings.provider.as_str())         .or(config.settings.default_provider.as_deref())         .ok_or` | [1672](../../src/provider_turn.rs#L1672) | receiver-type-required |
+| `selected_provider` | `config         .session_settings         .as_ref()         .map(&#124;settings&#124; settings.provider.as_str())         .or` | [1672](../../src/provider_turn.rs#L1672) | receiver-type-required |
+| `selected_provider` | `config         .session_settings         .as_ref()         .map` | [1672](../../src/provider_turn.rs#L1672), [1678](../../src/provider_turn.rs#L1678) | receiver-type-required |
+| `selected_provider` | `config         .session_settings         .as_ref` | [1672](../../src/provider_turn.rs#L1672), [1678](../../src/provider_turn.rs#L1678) | receiver-type-required |
+| `selected_provider` | `settings.provider.as_str` | [1675](../../src/provider_turn.rs#L1675) | receiver-type-required |
+| `selected_provider` | `config.settings.default_provider.as_deref` | [1676](../../src/provider_turn.rs#L1676) | receiver-type-required |
+| `selected_provider` | `config         .session_settings         .as_ref()         .map(&#124;settings&#124; settings.model.as_str())         .or(config.settings.default_model.as_deref())         .ok_or` | [1678](../../src/provider_turn.rs#L1678) | receiver-type-required |
+| `selected_provider` | `config         .session_settings         .as_ref()         .map(&#124;settings&#124; settings.model.as_str())         .or` | [1678](../../src/provider_turn.rs#L1678) | receiver-type-required |
+| `selected_provider` | `settings.model.as_str` | [1681](../../src/provider_turn.rs#L1681) | receiver-type-required |
+| `selected_provider` | `config.settings.default_model.as_deref` | [1682](../../src/provider_turn.rs#L1682) | receiver-type-required |
+| `selected_provider` | `config         .providers         .providers         .iter()         .find(&#124;provider&#124; provider.id == provider_id)         .ok_or_else` | [1684](../../src/provider_turn.rs#L1684) | receiver-type-required |
+| `selected_provider` | `config         .providers         .providers         .iter()         .find` | [1684](../../src/provider_turn.rs#L1684) | receiver-type-required |
+| `selected_provider` | `config         .providers         .providers         .iter` | [1684](../../src/provider_turn.rs#L1684) | receiver-type-required |
+| `selected_provider` | `SelectedProviderFailure::ProviderNotConfigured` | [1689](../../src/provider_turn.rs#L1689) | external-constructor-callback-or-unresolved |
+| `selected_provider` | `provider_id.to_owned` | [1689](../../src/provider_turn.rs#L1689) | receiver-type-required |
+| `selected_provider` | `provider         .models         .iter()         .find(&#124;model&#124; model.id == model_id)         .ok_or_else` | [1690](../../src/provider_turn.rs#L1690) | receiver-type-required |
+| `selected_provider` | `provider         .models         .iter()         .find` | [1690](../../src/provider_turn.rs#L1690) | receiver-type-required |
+| `selected_provider` | `provider         .models         .iter` | [1690](../../src/provider_turn.rs#L1690) | receiver-type-required |
+| `selected_provider` | `SelectedProviderFailure::ModelNotConfigured` | [1694](../../src/provider_turn.rs#L1694) | external-constructor-callback-or-unresolved |
+| `selected_provider` | `model_id.to_owned` | [1694](../../src/provider_turn.rs#L1694), [1696](../../src/provider_turn.rs#L1696) | receiver-type-required |
+| `selected_provider` | `Err` | [1696](../../src/provider_turn.rs#L1696) | external-constructor-callback-or-unresolved |
+| `selected_provider` | `SelectedProviderFailure::ModelDisabled` | [1696](../../src/provider_turn.rs#L1696) | external-constructor-callback-or-unresolved |
+| `selected_provider` | `Ok` | [1698](../../src/provider_turn.rs#L1698) | external-constructor-callback-or-unresolved |
+| `current_turn_inputs` | `ledger.projection().ok_or` | [1705](../../src/provider_turn.rs#L1705) | receiver-type-required |
+| `current_turn_inputs` | `ledger.projection` | [1705](../../src/provider_turn.rs#L1705) | receiver-type-required |
+| `current_turn_inputs` | `projection         .events         .iter()         .rev()         .find(&#124;event&#124; *event.kind() == EventKind::TurnOpen && event.turn() == Some(turn))         .ok_or` | [1706](../../src/provider_turn.rs#L1706) | receiver-type-required |
+| `current_turn_inputs` | `projection         .events         .iter()         .rev()         .find` | [1706](../../src/provider_turn.rs#L1706) | receiver-type-required |
+| `current_turn_inputs` | `projection         .events         .iter()         .rev` | [1706](../../src/provider_turn.rs#L1706) | receiver-type-required |
+| `current_turn_inputs` | `projection         .events         .iter` | [1706](../../src/provider_turn.rs#L1706) | receiver-type-required |
+| `current_turn_inputs` | `event.kind` | [1710](../../src/provider_turn.rs#L1710) | receiver-type-required |
+| `current_turn_inputs` | `event.turn` | [1710](../../src/provider_turn.rs#L1710) | receiver-type-required |
+| `current_turn_inputs` | `Some` | [1710](../../src/provider_turn.rs#L1710) | external-constructor-callback-or-unresolved |
+| `current_turn_inputs` | `serde_json::to_value` | [1712](../../src/provider_turn.rs#L1712) | external-constructor-callback-or-unresolved |
+| `current_turn_inputs` | `open.raw` | [1712](../../src/provider_turn.rs#L1712) | receiver-type-required |
+| `current_turn_inputs` | `Ok` | [1713](../../src/provider_turn.rs#L1713) | external-constructor-callback-or-unresolved |
+| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then(Value::as_array)         .into_iter()         .flatten()         .filter_map(Value::as_u64)         .collect` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then(Value::as_array)         .into_iter()         .flatten()         .filter_map` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then(Value::as_array)         .into_iter()         .flatten` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then(Value::as_array)         .into_iter` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then(&#124;trigger&#124; trigger.get("inputs"))         .and_then` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then(Value::as_object)         .and_then` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get("trigger")         .and_then` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object()         .expect("event object")         .get` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object()         .expect` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `raw         .as_object` | [1713](../../src/provider_turn.rs#L1713) | receiver-type-required |
+| `current_turn_inputs` | `trigger.get` | [1718](../../src/provider_turn.rs#L1718) | receiver-type-required |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `"call_0".to_owned` | [1745](../../src/provider_turn.rs#L1745) | receiver-type-required |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `"shell".to_owned` | [1746](../../src/provider_turn.rs#L1746), [1755](../../src/provider_turn.rs#L1755) | receiver-type-required |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `raw_args.clone` | [1747](../../src/provider_turn.rs#L1747), [1756](../../src/provider_turn.rs#L1756) | receiver-type-required |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `repair_provider_call_arguments` | [1749](../../src/provider_turn.rs#L1749), [1758](../../src/provider_turn.rs#L1758) | external-constructor-callback-or-unresolved |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `"call_1".to_owned` | [1754](../../src/provider_turn.rs#L1754) | receiver-type-required |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `tools::fixed_schema("shell")                 .unwrap()                 .validate(&call.arguments)                 .unwrap` | [1765](../../src/provider_turn.rs#L1765) | receiver-type-required |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `tools::fixed_schema("shell")                 .unwrap()                 .validate` | [1765](../../src/provider_turn.rs#L1765) | receiver-type-required |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `tools::fixed_schema("shell")                 .unwrap` | [1765](../../src/provider_turn.rs#L1765) | receiver-type-required |
+| `repairs_quoted_null_exclusive_for_deepseek_chat_and_anthropic` | `tools::fixed_schema` | [1765](../../src/provider_turn.rs#L1765) | [tools::schema_registry::fixed_schema](../../../tools/src/schema_registry.rs#L1222) |

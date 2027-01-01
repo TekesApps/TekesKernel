@@ -678,6 +678,7 @@ struct CarrierStreamsInner {
     legacy_histories: Mutex<HashMap<String, Arc<FrozenLegacyHistory>>>,
     context_projection_lock: Mutex<()>,
     sync_gate: Mutex<Arc<LedgerSyncGate>>,
+    user_agent_dir: Mutex<Option<PathBuf>>,
     session_authority: Mutex<Option<Weak<dyn SupervisorSessionAuthority>>>,
     session_admission: Mutex<Option<Arc<SessionInputAdmissionAuthority>>>,
     next_rpc: AtomicU64,
@@ -1148,6 +1149,7 @@ impl ProductionCarrierStreams {
                 legacy_histories: Mutex::new(HashMap::new()),
                 context_projection_lock: Mutex::new(()),
                 sync_gate: Mutex::new(LedgerSyncGate::system()),
+                user_agent_dir: Mutex::new(None),
                 session_authority: Mutex::new(None),
                 session_admission: Mutex::new(None),
                 next_rpc: AtomicU64::new(1),
@@ -1164,6 +1166,14 @@ impl ProductionCarrierStreams {
             .sync_gate
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = gate;
+    }
+
+    pub(crate) fn attach_user_agent_dir(&self, user_agent_dir: PathBuf) {
+        *self
+            .inner
+            .user_agent_dir
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(user_agent_dir);
     }
 
     pub(crate) fn sync_gate(&self) -> Arc<LedgerSyncGate> {
@@ -1861,7 +1871,17 @@ impl ProductionCarrierStreams {
         journal: &EndpointJournal,
     ) -> Result<(), ProductionCarrierError> {
         let endpoint = endpoint::NativeEndpoint::open(&self.inner.root)?;
-        let config = endpoint.session_config_snapshot(session_id).ok();
+        let mut config = endpoint.session_config_snapshot(session_id).ok();
+        if let (Some(config), Some(user_agent_dir)) = (
+            config.as_mut(),
+            self.inner
+                .user_agent_dir
+                .lock()
+                .map_err(|_| poisoned())?
+                .clone(),
+        ) {
+            config.user_agent_dir = Some(user_agent_dir.to_string_lossy().into_owned());
+        }
         let value = crate::context_usage::sample(folder, &ledger.events, config.as_ref());
         let journal_sequence = journal.last_seq()?.map_or(0, |seq| seq.saturating_add(1));
         let control_sequence = self
@@ -4065,5 +4085,174 @@ mod lazy_registration_tests {
             std::thread::sleep(std::time::Duration::from_millis(20));
         }
         assert_eq!(registered(&streams, 1), 0);
+    }
+
+    #[test]
+    fn refresh_context_projection_matches_launch_user_agent_dir_digest() {
+        let root = tempfile::tempdir().expect("root");
+        let session = id(99);
+        ThreadStore::open(root.path()).expect("store");
+        let folder = root.path().join("threads").join(&session);
+        fs::create_dir_all(folder.join("assets")).expect("assets dir");
+        let execution = test_support::execution_fixture();
+        let genesis = json!({
+            "v": 1,
+            "seq": 1,
+            "ts": TS,
+            "format": 1,
+            "kind": "genesis",
+            "min_reader": schema::EXECUTION_READER,
+            "min_writer": 1,
+            "origin_key": "create",
+            "origin_tuple": {
+                "client": "cli",
+                "key": "create",
+                "op": "create",
+                "principal": "p",
+                "target": session,
+            },
+            "resume": "never",
+            "config": {"digest": "cfg"},
+            "thread": session,
+            "execution": execution,
+            "cwd": execution.cwd,
+        });
+        fs::write(
+            folder.join("main.jsonl"),
+            format!(
+                "{}\n",
+                String::from_utf8(
+                    schema::Event::decode(&serde_json::to_vec(&genesis).expect("genesis json"))
+                        .expect("genesis event")
+                        .canonical_bytes()
+                        .expect("genesis bytes"),
+                )
+                .expect("utf8")
+            ),
+        )
+        .expect("genesis ledger");
+
+        let repository = profile::ConfigRepository::open(root.path()).expect("config repo");
+        fs::write(
+            root.path().join("config/providers.json"),
+            include_bytes!("../../../fixtures/config/providers.canonical.json"),
+        )
+        .expect("providers");
+        fs::write(
+            root.path().join("config/settings.json"),
+            include_bytes!("../../../fixtures/config/settings.canonical.json"),
+        )
+        .expect("settings");
+
+        let user_agent_dir = root.path().join("user-agents");
+        let other_user_agent_dir = root.path().join("other-user-agents");
+        fs::create_dir_all(&user_agent_dir).expect("user agent dir");
+        fs::create_dir_all(&other_user_agent_dir).expect("other user agent dir");
+        let user_agent_dir = fs::canonicalize(&user_agent_dir).expect("canonical user agent dir");
+        let other_user_agent_dir =
+            fs::canonicalize(&other_user_agent_dir).expect("canonical other user agent dir");
+
+        let scope = profile::SessionScope::for_ledger(folder.join("main.jsonl")).expect("scope");
+        let assets = store::AssetStore::new(folder.join("assets")).expect("assets");
+        let launch = profile::LaunchProfile::resolve_and_publish_for_scope(
+            &repository,
+            &scope,
+            &user_agent_dir,
+            &assets,
+        )
+        .expect("launch profile");
+        let system = assets.publish(b"sys").expect("system asset");
+        let tools = assets.publish(b"[]").expect("tools asset");
+        let request = assets
+            .publish(br#"{"model":"gpt-5","instructions":"sys","input":[{"role":"user","content":"hello"}],"tools":[]}"#)
+            .expect("request asset");
+
+        let events = [
+            genesis,
+            json!({
+                "v": 1, "seq": 2, "ts": TS, "kind": "input",
+                "content": [{"type": "text", "text": "hello"}],
+                "origin_key": "i1",
+                "origin_tuple": {"client": "cli", "key": "i1", "op": "submit", "principal": "p", "target": session},
+            }),
+            json!({
+                "v": 1, "seq": 3, "ts": TS, "kind": "run_start",
+                "run": "r1", "mode": "ordinary", "binary": "tekes-worker-1",
+                "config_digest": launch.config_digest,
+                "instruction_digest": launch.instruction_digest,
+                "policy": "default", "recovery_ordinal": 0,
+            }),
+            json!({"v": 1, "seq": 4, "ts": TS, "kind": "turn_open", "turn": 1, "trigger": {"inputs": [2]}}),
+            json!({
+                "v": 1, "seq": 5, "ts": TS, "kind": "epoch", "id": "e1", "reason": "initial",
+                "adapter": "openai_responses_v1", "model": "gpt-5",
+                "system": {"asset": system.asset, "digest": "d1"},
+                "tools": {"asset": tools.asset, "digest": "td"}, "renderer": 1,
+            }),
+            json!({
+                "v": 1, "seq": 6, "ts": TS, "kind": "attempt", "turn": 1, "attempt": "a1",
+                "epoch": "e1", "wire_digest": "wd",
+                "request": {"asset": request.asset, "bytes": request.bytes},
+                "admits": [{"from": 2, "to": 2}],
+            }),
+            json!({
+                "v": 1, "seq": 7, "ts": TS, "kind": "output", "turn": 1, "attempt": "a1",
+                "content": [{"type": "text", "text": "ok"}],
+                "sealed": {"version": 1, "adapter": "openai_responses_v1", "fragments": "[]"},
+                "usage": {"availability": "reported", "input_tokens": "63992", "output_tokens": "8"},
+            }),
+            json!({"v": 1, "seq": 8, "ts": TS, "kind": "settle", "turn": 1, "outcome": "completed"}),
+        ];
+        let lines = events
+            .iter()
+            .map(|event| {
+                String::from_utf8(
+                    schema::Event::decode(&serde_json::to_vec(event).expect("event json"))
+                        .expect("event decode")
+                        .canonical_bytes()
+                        .expect("event canonical"),
+                )
+                .expect("utf8")
+            })
+            .collect::<Vec<_>>();
+        fs::write(folder.join("main.jsonl"), lines.join("\n") + "\n").expect("ledger");
+
+        let read_usage = || -> Value {
+            let saved: Value = serde_json::from_slice(
+                &fs::read(folder.join("context-usage.projection.json")).expect("projection"),
+            )
+            .expect("projection json");
+            saved["value"]["contextUsage"].clone()
+        };
+
+        let streams = ProductionCarrierStreams::new(root.path());
+        streams
+            .refresh_context_projection(&session)
+            .expect("refresh without user_agent_dir");
+        let without_dir = read_usage();
+        assert_eq!(without_dir["basis"], "unknown");
+        assert!(without_dir["usedTokens"].is_null());
+
+        streams.attach_user_agent_dir(other_user_agent_dir);
+        streams
+            .refresh_context_projection(&session)
+            .expect("refresh with mismatched user_agent_dir");
+        let wrong_dir = read_usage();
+        assert_eq!(wrong_dir["basis"], "unknown");
+        assert!(wrong_dir["usedTokens"].is_null());
+
+        streams.attach_user_agent_dir(user_agent_dir);
+        streams
+            .refresh_context_projection(&session)
+            .expect("refresh with matching user_agent_dir");
+        let matched = read_usage();
+        assert_eq!(matched["basis"], "upperBound");
+        // `context_usage::derive` retains reported usage at `output`, then adds the
+        // serialized bytes of subsequent events (`settle`) for the conservative upper bound.
+        let settle_bytes = lines[7].len() as u64;
+        assert_eq!(matched["usedTokens"], 64_000 + settle_bytes);
+        assert_eq!(matched["contextWindow"], 400_000);
+        assert_eq!(matched["model"], "gpt-5");
+        assert_eq!(matched["provider"], "openai");
     }
 }

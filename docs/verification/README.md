@@ -23,3 +23,4 @@ For historical gate execution order, see [Stage-to-gate mapping](../history/gate
 This page does not present historical success as a result of the current run or infer product UI or release acceptance from partial tests.
 
 - [Crate README semantic audit 2026-09-05](audits/crate-readme-semantic-audit-2026-09-05.md) — supervisor, worker, engine, provider, mcp claims checked against source
+- [Google AI Studio / Gemini provider audit 2026-12-31](audits/google-ai-studio-audit-2026-12-31.md) — Generation & Interactions boundaries, `gemini-helium` capabilities, streaming/error/recovery fixes, and offline gates

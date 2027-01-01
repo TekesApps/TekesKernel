@@ -19,16 +19,16 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | [tekes-worker::turn_terminal::provider_error_detail](../../src/turn_terminal.rs#L256) | function_item | `private` |  |
 | [tekes-worker::turn_terminal::append_context_overflow](../../src/turn_terminal.rs#L271) | function_item | `pub(crate)` |  |
 | [tekes-worker::turn_terminal::append_provider_failure](../../src/turn_terminal.rs#L297) | function_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::partial_carrier_for_eager_calls](../../src/turn_terminal.rs#L426) | function_item | `private` |  |
-| [tekes-worker::turn_terminal::ProviderAdmissionRetry](../../src/turn_terminal.rs#L463) | struct_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::wait_provider_admission](../../src/turn_terminal.rs#L477) | function_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L517) | function_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L549) | function_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::usage_object](../../src/turn_terminal.rs#L571) | function_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L593) | function_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L613) | function_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::spill_json](../../src/turn_terminal.rs#L627) | function_item | `pub(crate)` |  |
-| [tekes-worker::turn_terminal::append_settle](../../src/turn_terminal.rs#L640) | function_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::partial_carrier_for_eager_calls](../../src/turn_terminal.rs#L428) | function_item | `private` |  |
+| [tekes-worker::turn_terminal::ProviderAdmissionRetry](../../src/turn_terminal.rs#L455) | struct_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::wait_provider_admission](../../src/turn_terminal.rs#L469) | function_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L509) | function_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L541) | function_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::usage_object](../../src/turn_terminal.rs#L563) | function_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L585) | function_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L605) | function_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::spill_json](../../src/turn_terminal.rs#L619) | function_item | `pub(crate)` |  |
+| [tekes-worker::turn_terminal::append_settle](../../src/turn_terminal.rs#L632) | function_item | `pub(crate)` |  |
 
 ## Imports / reexports
 
@@ -45,35 +45,37 @@ Visibility is the declaration spelling; trait members and reexports require thei
 
 Edges below are syntactically resolved calls only, including private functions. Graphs partition callers into groups of 20; they are not execution order. All unresolved sites are listed below and in the JSON inventory.
 
-<details><summary>Functions 1–15: 9 direct edges</summary>
+<details><summary>Functions 1–15: 10 direct edges</summary>
 
 ```mermaid
 flowchart TD
-  n0["store::asset::AssetStore::new"]
-  n1["tekes-worker::turn_terminal::validate_terminal_tool_calls"]
-  n2["tekes-worker::turn_terminal::append_provider_terminal_error"]
-  n3["tekes-worker::turn_terminal::provider_error_detail"]
-  n4["tekes-worker::turn_terminal::append_context_overflow"]
-  n5["tekes-worker::turn_terminal::append_provider_failure"]
-  n6["tekes-worker::turn_terminal::partial_carrier_for_eager_calls"]
-  n7["tekes-worker::turn_terminal::wait_provider_admission"]
-  n8["tekes-worker::turn_terminal::settle_internal_worker_failure"]
-  n9["tekes-worker::turn_terminal::bounded_ledger_detail"]
-  n10["tekes-worker::turn_terminal::usage_object"]
-  n11["tekes-worker::turn_terminal::record_input_transformations"]
-  n12["tekes-worker::turn_terminal::sealed_fragments"]
-  n13["tekes-worker::turn_terminal::spill_json"]
-  n14["tekes-worker::turn_terminal::append_settle"]
-  n15["tekes-worker::turn_terminal::append_terminal"]
-  n2 --> n9
-  n5 --> n6
-  n5 --> n9
-  n6 --> n12
-  n8 --> n14
-  n11 --> n12
-  n12 --> n0
-  n15 --> n1
-  n15 --> n12
+  n0["provider::normalize::partial_fragment_call_ids"]
+  n1["store::asset::AssetStore::new"]
+  n2["tekes-worker::turn_terminal::validate_terminal_tool_calls"]
+  n3["tekes-worker::turn_terminal::append_provider_terminal_error"]
+  n4["tekes-worker::turn_terminal::provider_error_detail"]
+  n5["tekes-worker::turn_terminal::append_context_overflow"]
+  n6["tekes-worker::turn_terminal::append_provider_failure"]
+  n7["tekes-worker::turn_terminal::partial_carrier_for_eager_calls"]
+  n8["tekes-worker::turn_terminal::wait_provider_admission"]
+  n9["tekes-worker::turn_terminal::settle_internal_worker_failure"]
+  n10["tekes-worker::turn_terminal::bounded_ledger_detail"]
+  n11["tekes-worker::turn_terminal::usage_object"]
+  n12["tekes-worker::turn_terminal::record_input_transformations"]
+  n13["tekes-worker::turn_terminal::sealed_fragments"]
+  n14["tekes-worker::turn_terminal::spill_json"]
+  n15["tekes-worker::turn_terminal::append_settle"]
+  n16["tekes-worker::turn_terminal::append_terminal"]
+  n3 --> n10
+  n6 --> n7
+  n6 --> n10
+  n7 --> n0
+  n7 --> n13
+  n9 --> n15
+  n12 --> n13
+  n13 --> n1
+  n16 --> n2
+  n16 --> n13
 ```
 
 </details>
@@ -128,7 +130,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `append_terminal` | `"server-managed provider terminal lacks continuation identity".into` | [121](../../src/turn_terminal.rs#L121) | receiver-type-required |
 | `append_terminal` | `Vec::new` | [123](../../src/turn_terminal.rs#L123) | external-constructor-callback-or-unresolved |
 | `append_terminal` | `output_content.push` | [126](../../src/turn_terminal.rs#L126) | receiver-type-required |
-| `append_terminal` | `sealed_fragments` | [128](../../src/turn_terminal.rs#L128), [154](../../src/turn_terminal.rs#L154) | [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L613) |
+| `append_terminal` | `sealed_fragments` | [128](../../src/turn_terminal.rs#L128), [154](../../src/turn_terminal.rs#L154) | [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L605) |
 | `append_terminal` | `text.as_bytes` | [128](../../src/turn_terminal.rs#L128) | receiver-type-required |
 | `append_terminal` | `make_event` | [129](../../src/turn_terminal.rs#L129), [167](../../src/turn_terminal.rs#L167) | external-constructor-callback-or-unresolved |
 | `append_terminal` | `ledger.append_contract` | [133](../../src/turn_terminal.rs#L133), [169](../../src/turn_terminal.rs#L169) | receiver-type-required |
@@ -152,7 +154,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `append_provider_terminal_error` | `terminal                 .stop_details                 .as_ref()                 .and_then` | [208](../../src/turn_terminal.rs#L208) | receiver-type-required |
 | `append_provider_terminal_error` | `terminal                 .stop_details                 .as_ref` | [208](../../src/turn_terminal.rs#L208) | receiver-type-required |
 | `append_provider_terminal_error` | `details.get` | [211](../../src/turn_terminal.rs#L211) | receiver-type-required |
-| `append_provider_terminal_error` | `bounded_ledger_detail` | [214](../../src/turn_terminal.rs#L214), [230](../../src/turn_terminal.rs#L230), [234](../../src/turn_terminal.rs#L234) | [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L549) |
+| `append_provider_terminal_error` | `bounded_ledger_detail` | [214](../../src/turn_terminal.rs#L214), [230](../../src/turn_terminal.rs#L230), [234](../../src/turn_terminal.rs#L234) | [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L541) |
 | `append_provider_terminal_error` | `"content_filter".to_owned` | [215](../../src/turn_terminal.rs#L215) | receiver-type-required |
 | `append_provider_terminal_error` | `terminal             .provider_error             .as_ref()             .and_then(provider_error_detail)             .or_else(&#124;&#124; {                 terminal                     .incomplete_reason                     .as_deref()                     .filter(&#124;s&#124; !s.is_empty())                     .map(&#124;s&#124; format!("incomplete_reason={s}"))             })             .map` | [219](../../src/turn_terminal.rs#L219) | receiver-type-required |
 | `append_provider_terminal_error` | `terminal             .provider_error             .as_ref()             .and_then(provider_error_detail)             .or_else` | [219](../../src/turn_terminal.rs#L219) | receiver-type-required |
@@ -197,14 +199,14 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `append_provider_failure` | `cancellation.stop_requested` | [363](../../src/turn_terminal.rs#L363) | receiver-type-required |
 | `append_provider_failure` | `"user_stop".to_owned` | [366](../../src/turn_terminal.rs#L366) | receiver-type-required |
 | `append_provider_failure` | `"cancelled".to_owned` | [372](../../src/turn_terminal.rs#L372) | receiver-type-required |
-| `append_provider_failure` | `bounded_ledger_detail` | [375](../../src/turn_terminal.rs#L375) | [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L549) |
+| `append_provider_failure` | `bounded_ledger_detail` | [375](../../src/turn_terminal.rs#L375) | [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L541) |
 | `append_provider_failure` | `error             .as_object_mut()             .expect("error object")             .insert` | [382](../../src/turn_terminal.rs#L382), [393](../../src/turn_terminal.rs#L393) | receiver-type-required |
 | `append_provider_failure` | `error             .as_object_mut()             .expect` | [382](../../src/turn_terminal.rs#L382), [393](../../src/turn_terminal.rs#L393) | receiver-type-required |
 | `append_provider_failure` | `error             .as_object_mut` | [382](../../src/turn_terminal.rs#L382), [393](../../src/turn_terminal.rs#L393) | receiver-type-required |
 | `append_provider_failure` | `"code".to_owned` | [385](../../src/turn_terminal.rs#L385) | receiver-type-required |
 | `append_provider_failure` | `Value::String` | [385](../../src/turn_terminal.rs#L385) | external-constructor-callback-or-unresolved |
 | `append_provider_failure` | `code.to_owned` | [385](../../src/turn_terminal.rs#L385) | receiver-type-required |
-| `append_provider_failure` | `partial_carrier_for_eager_calls` | [391](../../src/turn_terminal.rs#L391) | [tekes-worker::turn_terminal::partial_carrier_for_eager_calls](../../src/turn_terminal.rs#L426) |
+| `append_provider_failure` | `partial_carrier_for_eager_calls` | [391](../../src/turn_terminal.rs#L391) | [tekes-worker::turn_terminal::partial_carrier_for_eager_calls](../../src/turn_terminal.rs#L428) |
 | `append_provider_failure` | `"sealed".to_owned` | [396](../../src/turn_terminal.rs#L396) | receiver-type-required |
 | `append_provider_failure` | `make_event` | [398](../../src/turn_terminal.rs#L398) | external-constructor-callback-or-unresolved |
 | `append_provider_failure` | `event.seq` | [399](../../src/turn_terminal.rs#L399) | receiver-type-required |
@@ -213,120 +215,114 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `append_provider_failure` | `Ok` | [401](../../src/turn_terminal.rs#L401) | external-constructor-callback-or-unresolved |
 | `append_provider_failure` | `retry.then_some` | [405](../../src/turn_terminal.rs#L405) | receiver-type-required |
 | `append_provider_failure` | `Vec::new` | [414](../../src/turn_terminal.rs#L414) | external-constructor-callback-or-unresolved |
-| `partial_carrier_for_eager_calls` | `eager.calls.is_empty` | [432](../../src/turn_terminal.rs#L432) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `Ok` | [433](../../src/turn_terminal.rs#L433), [436](../../src/turn_terminal.rs#L436), [453](../../src/turn_terminal.rs#L453), [457](../../src/turn_terminal.rs#L457) | external-constructor-callback-or-unresolved |
-| `partial_carrier_for_eager_calls` | `partial.as_array` | [435](../../src/turn_terminal.rs#L435) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `items         .iter()         .filter_map(&#124;item&#124; {             match item.get("type").and_then(Value::as_str)? {                 "tool_use" => item.get("id"),                 _ => item.get("call_id"),             }             .and_then(Value::as_str)         })         .collect::<BTreeSet<_>>` | [438](../../src/turn_terminal.rs#L438) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `items         .iter()         .filter_map` | [438](../../src/turn_terminal.rs#L438) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `items         .iter` | [438](../../src/turn_terminal.rs#L438) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `match item.get("type").and_then(Value::as_str)? {                 "tool_use" => item.get("id"),                 _ => item.get("call_id"),             }             .and_then` | [441](../../src/turn_terminal.rs#L441) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `item.get("type").and_then` | [441](../../src/turn_terminal.rs#L441) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `item.get` | [441](../../src/turn_terminal.rs#L441), [442](../../src/turn_terminal.rs#L442), [443](../../src/turn_terminal.rs#L443) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `eager.calls.iter().all` | [448](../../src/turn_terminal.rs#L448) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `eager.calls.iter` | [448](../../src/turn_terminal.rs#L448) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `eager.wire_ids.get(&call.call_id).unwrap_or` | [449](../../src/turn_terminal.rs#L449) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `eager.wire_ids.get` | [449](../../src/turn_terminal.rs#L449) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `sealed_calls.contains` | [450](../../src/turn_terminal.rs#L450) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `wire_id.as_str` | [450](../../src/turn_terminal.rs#L450) | receiver-type-required |
-| `partial_carrier_for_eager_calls` | `serde_json_canonicalizer::to_vec` | [455](../../src/turn_terminal.rs#L455) | external-constructor-callback-or-unresolved |
-| `partial_carrier_for_eager_calls` | `sealed_fragments` | [456](../../src/turn_terminal.rs#L456) | [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L613) |
-| `partial_carrier_for_eager_calls` | `Some` | [457](../../src/turn_terminal.rs#L457) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `PROVIDER_RETRIES.saturating_sub` | [490](../../src/turn_terminal.rs#L490) | receiver-type-required |
-| `wait_provider_admission` | `Duration::from_secs` | [491](../../src/turn_terminal.rs#L491) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `u32::from` | [491](../../src/turn_terminal.rs#L491) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `exhausted.min` | [491](../../src/turn_terminal.rs#L491) | receiver-type-required |
-| `wait_provider_admission` | `retry_after_seconds         .map_or(backoff, Duration::from_secs)         .clamp` | [492](../../src/turn_terminal.rs#L492) | receiver-type-required |
-| `wait_provider_admission` | `retry_after_seconds         .map_or` | [492](../../src/turn_terminal.rs#L492) | receiver-type-required |
-| `wait_provider_admission` | `rfc3339_after` | [495](../../src/turn_terminal.rs#L495) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `make_event` | [496](../../src/turn_terminal.rs#L496) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `ledger.append_contract` | [506](../../src/turn_terminal.rs#L506) | receiver-type-required |
-| `wait_provider_admission` | `BarrierContext::default` | [506](../../src/turn_terminal.rs#L506) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `Instant::now` | [507](../../src/turn_terminal.rs#L507), [508](../../src/turn_terminal.rs#L508), [512](../../src/turn_terminal.rs#L512) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `cancellation.stop_requested` | [509](../../src/turn_terminal.rs#L509) | receiver-type-required |
-| `wait_provider_admission` | `cancellation.supervisor_lost` | [509](../../src/turn_terminal.rs#L509) | receiver-type-required |
-| `wait_provider_admission` | `std::thread::sleep` | [512](../../src/turn_terminal.rs#L512) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `(deadline - Instant::now()).min` | [512](../../src/turn_terminal.rs#L512) | receiver-type-required |
-| `wait_provider_admission` | `Duration::from_millis` | [512](../../src/turn_terminal.rs#L512) | external-constructor-callback-or-unresolved |
-| `wait_provider_admission` | `Ok` | [514](../../src/turn_terminal.rs#L514) | external-constructor-callback-or-unresolved |
-| `settle_internal_worker_failure` | `ledger.projection` | [522](../../src/turn_terminal.rs#L522) | receiver-type-required |
-| `settle_internal_worker_failure` | `Err` | [523](../../src/turn_terminal.rs#L523), [529](../../src/turn_terminal.rs#L529), [532](../../src/turn_terminal.rs#L532) | external-constructor-callback-or-unresolved |
-| `settle_internal_worker_failure` | `"worker ledger projection missing while reporting failure".into` | [523](../../src/turn_terminal.rs#L523) | receiver-type-required |
-| `settle_internal_worker_failure` | `unresolved_attempt(ledger)?.is_some` | [527](../../src/turn_terminal.rs#L527) | receiver-type-required |
-| `settle_internal_worker_failure` | `unresolved_attempt` | [527](../../src/turn_terminal.rs#L527) | external-constructor-callback-or-unresolved |
-| `settle_internal_worker_failure` | `error.to_string().into` | [529](../../src/turn_terminal.rs#L529), [532](../../src/turn_terminal.rs#L532) | receiver-type-required |
-| `settle_internal_worker_failure` | `error.to_string` | [529](../../src/turn_terminal.rs#L529), [532](../../src/turn_terminal.rs#L532) | receiver-type-required |
-| `settle_internal_worker_failure` | `make_event` | [534](../../src/turn_terminal.rs#L534) | external-constructor-callback-or-unresolved |
-| `settle_internal_worker_failure` | `ledger.append_contract` | [539](../../src/turn_terminal.rs#L539) | receiver-type-required |
-| `settle_internal_worker_failure` | `BarrierContext::default` | [539](../../src/turn_terminal.rs#L539) | external-constructor-callback-or-unresolved |
-| `settle_internal_worker_failure` | `append_settle` | [540](../../src/turn_terminal.rs#L540) | [tekes-worker::turn_terminal::append_settle](../../src/turn_terminal.rs#L640) |
-| `settle_internal_worker_failure` | `options.event_timestamp` | [542](../../src/turn_terminal.rs#L542) | receiver-type-required |
-| `settle_internal_worker_failure` | `Some` | [545](../../src/turn_terminal.rs#L545) | external-constructor-callback-or-unresolved |
-| `bounded_ledger_detail` | `value.replace` | [550](../../src/turn_terminal.rs#L550) | receiver-type-required |
-| `bounded_ledger_detail` | `IJsonValue::parse(         &serde_json::to_vec(&sanitized).expect("diagnostic string is JSON serializable"),     )     .map` | [551](../../src/turn_terminal.rs#L551) | receiver-type-required |
-| `bounded_ledger_detail` | `IJsonValue::parse` | [551](../../src/turn_terminal.rs#L551) | external-constructor-callback-or-unresolved |
-| `bounded_ledger_detail` | `serde_json::to_vec(&sanitized).expect` | [552](../../src/turn_terminal.rs#L552) | receiver-type-required |
-| `bounded_ledger_detail` | `serde_json::to_vec` | [552](../../src/turn_terminal.rs#L552) | external-constructor-callback-or-unresolved |
-| `bounded_ledger_detail` | `SecretScanner::default().scan` | [554](../../src/turn_terminal.rs#L554) | receiver-type-required |
-| `bounded_ledger_detail` | `SecretScanner::default` | [554](../../src/turn_terminal.rs#L554) | external-constructor-callback-or-unresolved |
-| `bounded_ledger_detail` | `serde_json::to_value(value)             .ok()             .and_then(&#124;value&#124; value.as_str().map(str::to_owned))             .unwrap_or_else` | [556](../../src/turn_terminal.rs#L556) | receiver-type-required |
-| `bounded_ledger_detail` | `serde_json::to_value(value)             .ok()             .and_then` | [556](../../src/turn_terminal.rs#L556) | receiver-type-required |
-| `bounded_ledger_detail` | `serde_json::to_value(value)             .ok` | [556](../../src/turn_terminal.rs#L556) | receiver-type-required |
-| `bounded_ledger_detail` | `serde_json::to_value` | [556](../../src/turn_terminal.rs#L556) | external-constructor-callback-or-unresolved |
-| `bounded_ledger_detail` | `value.as_str().map` | [558](../../src/turn_terminal.rs#L558) | receiver-type-required |
-| `bounded_ledger_detail` | `value.as_str` | [558](../../src/turn_terminal.rs#L558) | receiver-type-required |
-| `bounded_ledger_detail` | `"diagnostic unavailable".to_owned` | [559](../../src/turn_terminal.rs#L559) | receiver-type-required |
-| `bounded_ledger_detail` | `"diagnostic withheld".to_owned` | [560](../../src/turn_terminal.rs#L560) | receiver-type-required |
-| `bounded_ledger_detail` | `sanitized.len().min` | [562](../../src/turn_terminal.rs#L562) | receiver-type-required |
-| `bounded_ledger_detail` | `sanitized.len` | [562](../../src/turn_terminal.rs#L562) | receiver-type-required |
-| `bounded_ledger_detail` | `sanitized.is_char_boundary` | [563](../../src/turn_terminal.rs#L563) | receiver-type-required |
-| `bounded_ledger_detail` | `sanitized[..end].to_owned` | [566](../../src/turn_terminal.rs#L566) | receiver-type-required |
-| `usage_object` | `value.as_object_mut().expect` | [576](../../src/turn_terminal.rs#L576) | receiver-type-required |
-| `usage_object` | `value.as_object_mut` | [576](../../src/turn_terminal.rs#L576) | receiver-type-required |
-| `usage_object` | `usage.input_tokens.as_ref` | [578](../../src/turn_terminal.rs#L578) | receiver-type-required |
-| `usage_object` | `usage.output_tokens.as_ref` | [579](../../src/turn_terminal.rs#L579) | receiver-type-required |
-| `usage_object` | `usage.cache_read.as_ref` | [580](../../src/turn_terminal.rs#L580) | receiver-type-required |
-| `usage_object` | `usage.cache_miss.as_ref` | [581](../../src/turn_terminal.rs#L581) | receiver-type-required |
-| `usage_object` | `usage.cache_write.as_ref` | [582](../../src/turn_terminal.rs#L582) | receiver-type-required |
-| `usage_object` | `usage.reasoning_tokens.as_ref` | [583](../../src/turn_terminal.rs#L583) | receiver-type-required |
-| `usage_object` | `object.insert` | [586](../../src/turn_terminal.rs#L586) | receiver-type-required |
-| `usage_object` | `field.to_owned` | [586](../../src/turn_terminal.rs#L586) | receiver-type-required |
-| `usage_object` | `Value::String` | [586](../../src/turn_terminal.rs#L586) | external-constructor-callback-or-unresolved |
-| `usage_object` | `figure.clone` | [586](../../src/turn_terminal.rs#L586) | receiver-type-required |
-| `record_input_transformations` | `sealed_fragments` | [602](../../src/turn_terminal.rs#L602) | [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L613) |
-| `record_input_transformations` | `serde_json_canonicalizer::to_vec` | [602](../../src/turn_terminal.rs#L602) | external-constructor-callback-or-unresolved |
-| `record_input_transformations` | `make_event` | [603](../../src/turn_terminal.rs#L603) | external-constructor-callback-or-unresolved |
-| `record_input_transformations` | `ledger.append_contract` | [609](../../src/turn_terminal.rs#L609) | receiver-type-required |
-| `record_input_transformations` | `BarrierContext::default` | [609](../../src/turn_terminal.rs#L609) | external-constructor-callback-or-unresolved |
-| `record_input_transformations` | `Ok` | [610](../../src/turn_terminal.rs#L610) | external-constructor-callback-or-unresolved |
-| `sealed_fragments` | `std::str::from_utf8` | [617](../../src/turn_terminal.rs#L617) | external-constructor-callback-or-unresolved |
-| `sealed_fragments` | `serde_json_canonicalizer::to_vec` | [618](../../src/turn_terminal.rs#L618) | external-constructor-callback-or-unresolved |
-| `sealed_fragments` | `Value::String` | [618](../../src/turn_terminal.rs#L618), [620](../../src/turn_terminal.rs#L620) | external-constructor-callback-or-unresolved |
-| `sealed_fragments` | `text.to_owned` | [618](../../src/turn_terminal.rs#L618), [620](../../src/turn_terminal.rs#L620) | receiver-type-required |
-| `sealed_fragments` | `encoded.len` | [619](../../src/turn_terminal.rs#L619) | receiver-type-required |
-| `sealed_fragments` | `Ok` | [620](../../src/turn_terminal.rs#L620), [624](../../src/turn_terminal.rs#L624) | external-constructor-callback-or-unresolved |
-| `sealed_fragments` | `ledger.path().parent().ok_or` | [622](../../src/turn_terminal.rs#L622) | receiver-type-required |
-| `sealed_fragments` | `ledger.path().parent` | [622](../../src/turn_terminal.rs#L622) | receiver-type-required |
-| `sealed_fragments` | `ledger.path` | [622](../../src/turn_terminal.rs#L622) | receiver-type-required |
-| `sealed_fragments` | `store::AssetStore::new(folder.join("assets"))?.publish` | [623](../../src/turn_terminal.rs#L623) | receiver-type-required |
-| `sealed_fragments` | `store::AssetStore::new` | [623](../../src/turn_terminal.rs#L623) | [store::asset::AssetStore::new](../../../store/src/asset.rs#L27) |
-| `sealed_fragments` | `folder.join` | [623](../../src/turn_terminal.rs#L623) | receiver-type-required |
-| `spill_json` | `serde_json_canonicalizer::to_vec` | [631](../../src/turn_terminal.rs#L631) | external-constructor-callback-or-unresolved |
-| `spill_json` | `bytes.len` | [632](../../src/turn_terminal.rs#L632) | receiver-type-required |
-| `spill_json` | `Ok` | [633](../../src/turn_terminal.rs#L633), [637](../../src/turn_terminal.rs#L637) | external-constructor-callback-or-unresolved |
-| `spill_json` | `value.clone` | [633](../../src/turn_terminal.rs#L633) | receiver-type-required |
-| `spill_json` | `ledger.path().parent().ok_or` | [635](../../src/turn_terminal.rs#L635) | receiver-type-required |
-| `spill_json` | `ledger.path().parent` | [635](../../src/turn_terminal.rs#L635) | receiver-type-required |
-| `spill_json` | `ledger.path` | [635](../../src/turn_terminal.rs#L635) | receiver-type-required |
-| `spill_json` | `AssetStore::new(folder.join("assets"))?.publish` | [636](../../src/turn_terminal.rs#L636) | receiver-type-required |
-| `spill_json` | `AssetStore::new` | [636](../../src/turn_terminal.rs#L636) | external-constructor-callback-or-unresolved |
-| `spill_json` | `folder.join` | [636](../../src/turn_terminal.rs#L636) | receiver-type-required |
-| `append_settle` | `value.as_object_mut().expect("settle object").insert` | [652](../../src/turn_terminal.rs#L652) | receiver-type-required |
-| `append_settle` | `value.as_object_mut().expect` | [652](../../src/turn_terminal.rs#L652) | receiver-type-required |
-| `append_settle` | `value.as_object_mut` | [652](../../src/turn_terminal.rs#L652) | receiver-type-required |
-| `append_settle` | `if outcome == "error" {                 "classification"             } else {                 "reason"             }             .to_owned` | [653](../../src/turn_terminal.rs#L653) | receiver-type-required |
-| `append_settle` | `Value::String` | [659](../../src/turn_terminal.rs#L659) | external-constructor-callback-or-unresolved |
-| `append_settle` | `reason.to_owned` | [659](../../src/turn_terminal.rs#L659) | receiver-type-required |
-| `append_settle` | `ledger.append_contract` | [662](../../src/turn_terminal.rs#L662) | receiver-type-required |
-| `append_settle` | `make_event` | [662](../../src/turn_terminal.rs#L662) | external-constructor-callback-or-unresolved |
-| `append_settle` | `BarrierContext::default` | [662](../../src/turn_terminal.rs#L662) | external-constructor-callback-or-unresolved |
-| `append_settle` | `Ok` | [663](../../src/turn_terminal.rs#L663) | external-constructor-callback-or-unresolved |
+| `partial_carrier_for_eager_calls` | `eager.calls.is_empty` | [434](../../src/turn_terminal.rs#L434) | receiver-type-required |
+| `partial_carrier_for_eager_calls` | `Ok` | [435](../../src/turn_terminal.rs#L435), [438](../../src/turn_terminal.rs#L438), [445](../../src/turn_terminal.rs#L445), [449](../../src/turn_terminal.rs#L449) | external-constructor-callback-or-unresolved |
+| `partial_carrier_for_eager_calls` | `provider::partial_fragment_call_ids` | [437](../../src/turn_terminal.rs#L437) | [provider::normalize::partial_fragment_call_ids](../../../provider/src/normalize.rs#L189) |
+| `partial_carrier_for_eager_calls` | `eager.calls.iter().all` | [440](../../src/turn_terminal.rs#L440) | receiver-type-required |
+| `partial_carrier_for_eager_calls` | `eager.calls.iter` | [440](../../src/turn_terminal.rs#L440) | receiver-type-required |
+| `partial_carrier_for_eager_calls` | `eager.wire_ids.get(&call.call_id).unwrap_or` | [441](../../src/turn_terminal.rs#L441) | receiver-type-required |
+| `partial_carrier_for_eager_calls` | `eager.wire_ids.get` | [441](../../src/turn_terminal.rs#L441) | receiver-type-required |
+| `partial_carrier_for_eager_calls` | `sealed_calls.contains` | [442](../../src/turn_terminal.rs#L442) | receiver-type-required |
+| `partial_carrier_for_eager_calls` | `wire_id.as_str` | [442](../../src/turn_terminal.rs#L442) | receiver-type-required |
+| `partial_carrier_for_eager_calls` | `serde_json_canonicalizer::to_vec` | [447](../../src/turn_terminal.rs#L447) | external-constructor-callback-or-unresolved |
+| `partial_carrier_for_eager_calls` | `sealed_fragments` | [448](../../src/turn_terminal.rs#L448) | [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L605) |
+| `partial_carrier_for_eager_calls` | `Some` | [449](../../src/turn_terminal.rs#L449) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `PROVIDER_RETRIES.saturating_sub` | [482](../../src/turn_terminal.rs#L482) | receiver-type-required |
+| `wait_provider_admission` | `Duration::from_secs` | [483](../../src/turn_terminal.rs#L483) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `u32::from` | [483](../../src/turn_terminal.rs#L483) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `exhausted.min` | [483](../../src/turn_terminal.rs#L483) | receiver-type-required |
+| `wait_provider_admission` | `retry_after_seconds         .map_or(backoff, Duration::from_secs)         .clamp` | [484](../../src/turn_terminal.rs#L484) | receiver-type-required |
+| `wait_provider_admission` | `retry_after_seconds         .map_or` | [484](../../src/turn_terminal.rs#L484) | receiver-type-required |
+| `wait_provider_admission` | `rfc3339_after` | [487](../../src/turn_terminal.rs#L487) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `make_event` | [488](../../src/turn_terminal.rs#L488) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `ledger.append_contract` | [498](../../src/turn_terminal.rs#L498) | receiver-type-required |
+| `wait_provider_admission` | `BarrierContext::default` | [498](../../src/turn_terminal.rs#L498) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `Instant::now` | [499](../../src/turn_terminal.rs#L499), [500](../../src/turn_terminal.rs#L500), [504](../../src/turn_terminal.rs#L504) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `cancellation.stop_requested` | [501](../../src/turn_terminal.rs#L501) | receiver-type-required |
+| `wait_provider_admission` | `cancellation.supervisor_lost` | [501](../../src/turn_terminal.rs#L501) | receiver-type-required |
+| `wait_provider_admission` | `std::thread::sleep` | [504](../../src/turn_terminal.rs#L504) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `(deadline - Instant::now()).min` | [504](../../src/turn_terminal.rs#L504) | receiver-type-required |
+| `wait_provider_admission` | `Duration::from_millis` | [504](../../src/turn_terminal.rs#L504) | external-constructor-callback-or-unresolved |
+| `wait_provider_admission` | `Ok` | [506](../../src/turn_terminal.rs#L506) | external-constructor-callback-or-unresolved |
+| `settle_internal_worker_failure` | `ledger.projection` | [514](../../src/turn_terminal.rs#L514) | receiver-type-required |
+| `settle_internal_worker_failure` | `Err` | [515](../../src/turn_terminal.rs#L515), [521](../../src/turn_terminal.rs#L521), [524](../../src/turn_terminal.rs#L524) | external-constructor-callback-or-unresolved |
+| `settle_internal_worker_failure` | `"worker ledger projection missing while reporting failure".into` | [515](../../src/turn_terminal.rs#L515) | receiver-type-required |
+| `settle_internal_worker_failure` | `unresolved_attempt(ledger)?.is_some` | [519](../../src/turn_terminal.rs#L519) | receiver-type-required |
+| `settle_internal_worker_failure` | `unresolved_attempt` | [519](../../src/turn_terminal.rs#L519) | external-constructor-callback-or-unresolved |
+| `settle_internal_worker_failure` | `error.to_string().into` | [521](../../src/turn_terminal.rs#L521), [524](../../src/turn_terminal.rs#L524) | receiver-type-required |
+| `settle_internal_worker_failure` | `error.to_string` | [521](../../src/turn_terminal.rs#L521), [524](../../src/turn_terminal.rs#L524) | receiver-type-required |
+| `settle_internal_worker_failure` | `make_event` | [526](../../src/turn_terminal.rs#L526) | external-constructor-callback-or-unresolved |
+| `settle_internal_worker_failure` | `ledger.append_contract` | [531](../../src/turn_terminal.rs#L531) | receiver-type-required |
+| `settle_internal_worker_failure` | `BarrierContext::default` | [531](../../src/turn_terminal.rs#L531) | external-constructor-callback-or-unresolved |
+| `settle_internal_worker_failure` | `append_settle` | [532](../../src/turn_terminal.rs#L532) | [tekes-worker::turn_terminal::append_settle](../../src/turn_terminal.rs#L632) |
+| `settle_internal_worker_failure` | `options.event_timestamp` | [534](../../src/turn_terminal.rs#L534) | receiver-type-required |
+| `settle_internal_worker_failure` | `Some` | [537](../../src/turn_terminal.rs#L537) | external-constructor-callback-or-unresolved |
+| `bounded_ledger_detail` | `value.replace` | [542](../../src/turn_terminal.rs#L542) | receiver-type-required |
+| `bounded_ledger_detail` | `IJsonValue::parse(         &serde_json::to_vec(&sanitized).expect("diagnostic string is JSON serializable"),     )     .map` | [543](../../src/turn_terminal.rs#L543) | receiver-type-required |
+| `bounded_ledger_detail` | `IJsonValue::parse` | [543](../../src/turn_terminal.rs#L543) | external-constructor-callback-or-unresolved |
+| `bounded_ledger_detail` | `serde_json::to_vec(&sanitized).expect` | [544](../../src/turn_terminal.rs#L544) | receiver-type-required |
+| `bounded_ledger_detail` | `serde_json::to_vec` | [544](../../src/turn_terminal.rs#L544) | external-constructor-callback-or-unresolved |
+| `bounded_ledger_detail` | `SecretScanner::default().scan` | [546](../../src/turn_terminal.rs#L546) | receiver-type-required |
+| `bounded_ledger_detail` | `SecretScanner::default` | [546](../../src/turn_terminal.rs#L546) | external-constructor-callback-or-unresolved |
+| `bounded_ledger_detail` | `serde_json::to_value(value)             .ok()             .and_then(&#124;value&#124; value.as_str().map(str::to_owned))             .unwrap_or_else` | [548](../../src/turn_terminal.rs#L548) | receiver-type-required |
+| `bounded_ledger_detail` | `serde_json::to_value(value)             .ok()             .and_then` | [548](../../src/turn_terminal.rs#L548) | receiver-type-required |
+| `bounded_ledger_detail` | `serde_json::to_value(value)             .ok` | [548](../../src/turn_terminal.rs#L548) | receiver-type-required |
+| `bounded_ledger_detail` | `serde_json::to_value` | [548](../../src/turn_terminal.rs#L548) | external-constructor-callback-or-unresolved |
+| `bounded_ledger_detail` | `value.as_str().map` | [550](../../src/turn_terminal.rs#L550) | receiver-type-required |
+| `bounded_ledger_detail` | `value.as_str` | [550](../../src/turn_terminal.rs#L550) | receiver-type-required |
+| `bounded_ledger_detail` | `"diagnostic unavailable".to_owned` | [551](../../src/turn_terminal.rs#L551) | receiver-type-required |
+| `bounded_ledger_detail` | `"diagnostic withheld".to_owned` | [552](../../src/turn_terminal.rs#L552) | receiver-type-required |
+| `bounded_ledger_detail` | `sanitized.len().min` | [554](../../src/turn_terminal.rs#L554) | receiver-type-required |
+| `bounded_ledger_detail` | `sanitized.len` | [554](../../src/turn_terminal.rs#L554) | receiver-type-required |
+| `bounded_ledger_detail` | `sanitized.is_char_boundary` | [555](../../src/turn_terminal.rs#L555) | receiver-type-required |
+| `bounded_ledger_detail` | `sanitized[..end].to_owned` | [558](../../src/turn_terminal.rs#L558) | receiver-type-required |
+| `usage_object` | `value.as_object_mut().expect` | [568](../../src/turn_terminal.rs#L568) | receiver-type-required |
+| `usage_object` | `value.as_object_mut` | [568](../../src/turn_terminal.rs#L568) | receiver-type-required |
+| `usage_object` | `usage.input_tokens.as_ref` | [570](../../src/turn_terminal.rs#L570) | receiver-type-required |
+| `usage_object` | `usage.output_tokens.as_ref` | [571](../../src/turn_terminal.rs#L571) | receiver-type-required |
+| `usage_object` | `usage.cache_read.as_ref` | [572](../../src/turn_terminal.rs#L572) | receiver-type-required |
+| `usage_object` | `usage.cache_miss.as_ref` | [573](../../src/turn_terminal.rs#L573) | receiver-type-required |
+| `usage_object` | `usage.cache_write.as_ref` | [574](../../src/turn_terminal.rs#L574) | receiver-type-required |
+| `usage_object` | `usage.reasoning_tokens.as_ref` | [575](../../src/turn_terminal.rs#L575) | receiver-type-required |
+| `usage_object` | `object.insert` | [578](../../src/turn_terminal.rs#L578) | receiver-type-required |
+| `usage_object` | `field.to_owned` | [578](../../src/turn_terminal.rs#L578) | receiver-type-required |
+| `usage_object` | `Value::String` | [578](../../src/turn_terminal.rs#L578) | external-constructor-callback-or-unresolved |
+| `usage_object` | `figure.clone` | [578](../../src/turn_terminal.rs#L578) | receiver-type-required |
+| `record_input_transformations` | `sealed_fragments` | [594](../../src/turn_terminal.rs#L594) | [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L605) |
+| `record_input_transformations` | `serde_json_canonicalizer::to_vec` | [594](../../src/turn_terminal.rs#L594) | external-constructor-callback-or-unresolved |
+| `record_input_transformations` | `make_event` | [595](../../src/turn_terminal.rs#L595) | external-constructor-callback-or-unresolved |
+| `record_input_transformations` | `ledger.append_contract` | [601](../../src/turn_terminal.rs#L601) | receiver-type-required |
+| `record_input_transformations` | `BarrierContext::default` | [601](../../src/turn_terminal.rs#L601) | external-constructor-callback-or-unresolved |
+| `record_input_transformations` | `Ok` | [602](../../src/turn_terminal.rs#L602) | external-constructor-callback-or-unresolved |
+| `sealed_fragments` | `std::str::from_utf8` | [609](../../src/turn_terminal.rs#L609) | external-constructor-callback-or-unresolved |
+| `sealed_fragments` | `serde_json_canonicalizer::to_vec` | [610](../../src/turn_terminal.rs#L610) | external-constructor-callback-or-unresolved |
+| `sealed_fragments` | `Value::String` | [610](../../src/turn_terminal.rs#L610), [612](../../src/turn_terminal.rs#L612) | external-constructor-callback-or-unresolved |
+| `sealed_fragments` | `text.to_owned` | [610](../../src/turn_terminal.rs#L610), [612](../../src/turn_terminal.rs#L612) | receiver-type-required |
+| `sealed_fragments` | `encoded.len` | [611](../../src/turn_terminal.rs#L611) | receiver-type-required |
+| `sealed_fragments` | `Ok` | [612](../../src/turn_terminal.rs#L612), [616](../../src/turn_terminal.rs#L616) | external-constructor-callback-or-unresolved |
+| `sealed_fragments` | `ledger.path().parent().ok_or` | [614](../../src/turn_terminal.rs#L614) | receiver-type-required |
+| `sealed_fragments` | `ledger.path().parent` | [614](../../src/turn_terminal.rs#L614) | receiver-type-required |
+| `sealed_fragments` | `ledger.path` | [614](../../src/turn_terminal.rs#L614) | receiver-type-required |
+| `sealed_fragments` | `store::AssetStore::new(folder.join("assets"))?.publish` | [615](../../src/turn_terminal.rs#L615) | receiver-type-required |
+| `sealed_fragments` | `store::AssetStore::new` | [615](../../src/turn_terminal.rs#L615) | [store::asset::AssetStore::new](../../../store/src/asset.rs#L27) |
+| `sealed_fragments` | `folder.join` | [615](../../src/turn_terminal.rs#L615) | receiver-type-required |
+| `spill_json` | `serde_json_canonicalizer::to_vec` | [623](../../src/turn_terminal.rs#L623) | external-constructor-callback-or-unresolved |
+| `spill_json` | `bytes.len` | [624](../../src/turn_terminal.rs#L624) | receiver-type-required |
+| `spill_json` | `Ok` | [625](../../src/turn_terminal.rs#L625), [629](../../src/turn_terminal.rs#L629) | external-constructor-callback-or-unresolved |
+| `spill_json` | `value.clone` | [625](../../src/turn_terminal.rs#L625) | receiver-type-required |
+| `spill_json` | `ledger.path().parent().ok_or` | [627](../../src/turn_terminal.rs#L627) | receiver-type-required |
+| `spill_json` | `ledger.path().parent` | [627](../../src/turn_terminal.rs#L627) | receiver-type-required |
+| `spill_json` | `ledger.path` | [627](../../src/turn_terminal.rs#L627) | receiver-type-required |
+| `spill_json` | `AssetStore::new(folder.join("assets"))?.publish` | [628](../../src/turn_terminal.rs#L628) | receiver-type-required |
+| `spill_json` | `AssetStore::new` | [628](../../src/turn_terminal.rs#L628) | external-constructor-callback-or-unresolved |
+| `spill_json` | `folder.join` | [628](../../src/turn_terminal.rs#L628) | receiver-type-required |
+| `append_settle` | `value.as_object_mut().expect("settle object").insert` | [644](../../src/turn_terminal.rs#L644) | receiver-type-required |
+| `append_settle` | `value.as_object_mut().expect` | [644](../../src/turn_terminal.rs#L644) | receiver-type-required |
+| `append_settle` | `value.as_object_mut` | [644](../../src/turn_terminal.rs#L644) | receiver-type-required |
+| `append_settle` | `if outcome == "error" {                 "classification"             } else {                 "reason"             }             .to_owned` | [645](../../src/turn_terminal.rs#L645) | receiver-type-required |
+| `append_settle` | `Value::String` | [651](../../src/turn_terminal.rs#L651) | external-constructor-callback-or-unresolved |
+| `append_settle` | `reason.to_owned` | [651](../../src/turn_terminal.rs#L651) | receiver-type-required |
+| `append_settle` | `ledger.append_contract` | [654](../../src/turn_terminal.rs#L654) | receiver-type-required |
+| `append_settle` | `make_event` | [654](../../src/turn_terminal.rs#L654) | external-constructor-callback-or-unresolved |
+| `append_settle` | `BarrierContext::default` | [654](../../src/turn_terminal.rs#L654) | external-constructor-callback-or-unresolved |
+| `append_settle` | `Ok` | [655](../../src/turn_terminal.rs#L655) | external-constructor-callback-or-unresolved |

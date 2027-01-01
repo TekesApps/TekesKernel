@@ -181,22 +181,87 @@ pub enum ProviderFrame {
     UsageDelta(Usage),
 }
 
+/// Extracts provider tool-call wire identifiers from a dialect's native
+/// partial-fragment carrier, reusing the same ID rules as response
+/// normalization so callers outside `provider` do not decode wire shapes.
+/// Returns `None` when `partial` lacks the dialect's native container shape.
+#[must_use]
+pub fn partial_fragment_call_ids(
+    dialect: DialectId,
+    partial: &Value,
+) -> Option<std::collections::BTreeSet<String>> {
+    let mut ids = std::collections::BTreeSet::new();
+    match dialect.family() {
+        AdapterId::GoogleGeneration => {
+            let parts = partial.get("parts")?.as_array()?;
+            let mut fc_index = 0_usize;
+            for part in parts {
+                let Some(function) = part.get("functionCall") else {
+                    continue;
+                };
+                if let Ok(id) = google_function_call_id(function, fc_index, Some(dialect)) {
+                    ids.insert(id);
+                }
+                fc_index += 1;
+            }
+        }
+        AdapterId::GoogleInteractions => {
+            let items = partial.as_array()?;
+            for item in items {
+                if item.get("type").and_then(Value::as_str) == Some("function_call")
+                    && let Ok(id) = required_string(item, "id")
+                {
+                    ids.insert(id);
+                }
+            }
+        }
+        AdapterId::Responses | AdapterId::Anthropic | AdapterId::ChatCompletion => {
+            let items = partial.as_array()?;
+            for item in items {
+                let id = match item.get("type").and_then(Value::as_str) {
+                    Some("tool_use") => item.get("id"),
+                    Some(_) => item.get("call_id"),
+                    None => None,
+                }
+                .and_then(Value::as_str);
+                if let Some(id) = id {
+                    ids.insert(id.to_owned());
+                }
+            }
+        }
+    }
+    Some(ids)
+}
+
+fn top_level_error_envelope(adapter: AdapterId, value: &Value) -> Option<&Value> {
+    if value.get("error").is_some_and(|error| !error.is_null()) {
+        return Some(value);
+    }
+    if adapter == AdapterId::GoogleGeneration
+        && let Some([only]) = value.as_array().map(Vec::as_slice)
+        && only.get("error").is_some_and(|error| !error.is_null())
+    {
+        return Some(only);
+    }
+    None
+}
+
 pub fn normalize_response(adapter: AdapterId, bytes: &[u8]) -> Result<ProviderTerminal, String> {
     let value = parse_ijson(bytes)?;
-    if value.get("error").is_some_and(|error| !error.is_null()) {
+    if let Some(envelope) = top_level_error_envelope(adapter, &value) {
         return Ok(ProviderTerminal {
             content: Vec::new(),
             tool_calls: Vec::new(),
             sealed_fragments: Value::Array(Vec::new()),
             response_identity: None,
-            usage: usage_from_any(value.get("usage")),
-            finish_reason: if is_context_overflow(&value) {
+            usage: usage_from_any(envelope.get("usage")),
+            finish_reason: if is_context_overflow(envelope) {
                 FinishReason::ContextOverflow
             } else {
                 FinishReason::ProviderError
             },
             incomplete_reason: None,
-            provider_error: value.get("error").cloned(),
+            provider_error: envelope.get("error").cloned(),
             http_status: None,
             stop_details: None,
             input_transformations: None,
@@ -261,7 +326,7 @@ pub fn normalize_dialect_response(
         }
     } else if dialect == DialectId::GoogleGenerationV1 {
         let value = parse_ijson(bytes)?;
-        if value.get("error").is_some_and(|error| !error.is_null())
+        if top_level_error_envelope(AdapterId::GoogleGeneration, &value).is_some()
             || value.get("functionCalls").is_some()
             || value.get("isFinalAnswer").is_some()
         {
@@ -675,6 +740,18 @@ fn interactions_status_outcome(
                 Ok((FinishReason::ProviderError, None, None))
             }
         }
+        Some("cancelled" | "canceled") => {
+            let error = container
+                .get("error")
+                .or_else(|| outer.and_then(|value| value.get("error")))
+                .filter(|error| !error.is_null())
+                .cloned();
+            Ok((
+                FinishReason::ProviderError,
+                Some("cancelled".to_owned()),
+                error,
+            ))
+        }
         Some("in_progress") => Ok((FinishReason::Paused, None, None)),
         other => Ok((finish_from_reason(other, has_calls)?, None, None)),
     }
@@ -1003,6 +1080,8 @@ impl StreamAccumulator {
                     object.insert("name".to_owned(), Value::String(call.name.clone()));
                 } else if adapter == AdapterId::GoogleInteractions {
                     object.insert("arguments".to_owned(), arguments);
+                    object.insert("id".to_owned(), Value::String(call.id.clone()));
+                    object.insert("name".to_owned(), Value::String(call.name.clone()));
                 } else {
                     object.insert("input".to_owned(), arguments);
                 }
@@ -1356,9 +1435,15 @@ impl StreamAccumulator {
                 }
                 if step_type == "function_call" {
                     let call = self.calls.entry(index).or_default();
-                    call.id = required_string(step, "id")?;
-                    call.name = required_string(step, "name")?;
-                    call.value_arguments = step.get("arguments").cloned();
+                    if step.get("id").is_some() {
+                        call.id = required_string(step, "id")?;
+                    }
+                    if step.get("name").is_some() {
+                        call.name = required_string(step, "name")?;
+                    }
+                    if let Some(arguments) = step.get("arguments") {
+                        call.value_arguments = Some(arguments.clone());
+                    }
                 }
             }
             Some("step.delta" | "content.delta") => {
@@ -1388,7 +1473,7 @@ impl StreamAccumulator {
                     Some("thought_summary") => {
                         if let Some(content) = delta.get("content") {
                             if content.get("type").and_then(Value::as_str) == Some("text") {
-                                let text = required_string(content, "text")?;
+                                let text = delta_string(content, "text")?;
                                 append_interaction_content(
                                     self.interaction_steps.entry(index).or_insert_with(
                                         || serde_json::json!({"summary":[],"type":"thought"}),
@@ -1419,12 +1504,15 @@ impl StreamAccumulator {
                             .insert("signature".to_owned(), Value::String(signature));
                     }
                     Some("function_call") => {
+                        self.interaction_steps
+                            .entry(index)
+                            .or_insert_with(|| serde_json::json!({"type":"function_call"}));
                         let call = self.calls.entry(index).or_default();
-                        if let Some(id) = delta.get("id").and_then(Value::as_str) {
-                            call.id = id.to_owned();
+                        if delta.get("id").is_some() {
+                            call.id = required_string(delta, "id")?;
                         }
-                        let first_name = if call.name.is_empty() {
-                            delta.get("name").and_then(Value::as_str).map(str::to_owned)
+                        let first_name = if call.name.is_empty() && delta.get("name").is_some() {
+                            Some(required_string(delta, "name")?)
                         } else {
                             None
                         };
@@ -1446,12 +1534,16 @@ impl StreamAccumulator {
                         }
                     }
                     Some("arguments_delta") => {
-                        let piece = required_string(delta, "arguments")?;
-                        self.calls
-                            .entry(index)
-                            .or_default()
-                            .arguments
-                            .push_str(&piece);
+                        let piece = delta_string(delta, "arguments")?;
+                        let call = self.calls.entry(index).or_default();
+                        call.arguments.push_str(&piece);
+                        if !call.id.is_empty() {
+                            self.frames.push(ProviderFrame::ToolDelta {
+                                call_id: call.id.clone(),
+                                name: (!call.name.is_empty()).then(|| call.name.clone()),
+                                delta: piece,
+                            });
+                        }
                     }
                     Some(_) => merge_delta_fields(
                         self.interaction_steps
@@ -1775,6 +1867,10 @@ impl StreamAccumulator {
     }
 
     fn google(&mut self, value: &Value, dialect: Option<DialectId>) -> Result<(), String> {
+        if let Some(envelope) = top_level_error_envelope(AdapterId::GoogleGeneration, value) {
+            self.record_stream_error(envelope);
+            return Ok(());
+        }
         self.response_identity = self.response_identity.take().or_else(|| {
             value
                 .get("responseId")
@@ -1825,7 +1921,12 @@ impl StreamAccumulator {
                     let call = self.calls.entry(index).or_default();
                     call.id = call_id;
                     call.name = required_string(function, "name")?;
-                    call.value_arguments = function.get("args").cloned();
+                    call.value_arguments = Some(
+                        function
+                            .get("args")
+                            .cloned()
+                            .unwrap_or_else(|| Value::Object(Default::default())),
+                    );
                     self.mark_call_ready(index, None)?;
                 }
             }
@@ -1889,9 +1990,12 @@ impl StreamAccumulator {
                     .insert("input".to_owned(), arguments.clone());
             }
             if let Some(step) = self.interaction_steps.get_mut(&index) {
-                step.as_object_mut()
-                    .ok_or("interaction step must be an object")?
-                    .insert("arguments".to_owned(), arguments.clone());
+                let object = step
+                    .as_object_mut()
+                    .ok_or("interaction step must be an object")?;
+                object.insert("arguments".to_owned(), arguments.clone());
+                object.insert("id".to_owned(), Value::String(call.id.clone()));
+                object.insert("name".to_owned(), Value::String(call.name.clone()));
             }
             if let Some(item) = self.response_items.get_mut(&index) {
                 let object = item
@@ -2355,7 +2459,8 @@ fn append_response_part_field(
 }
 
 fn is_google_trailing_metadata(value: &Value) -> bool {
-    value.get("promptFeedback").is_none()
+    top_level_error_envelope(AdapterId::GoogleGeneration, value).is_none()
+        && value.get("promptFeedback").is_none()
         && value
             .get("candidates")
             .and_then(Value::as_array)
@@ -2465,6 +2570,9 @@ fn finish_from_reason(reason: Option<&str>, has_calls: bool) -> Result<FinishRea
         | "malformed_function_call"
         | "unexpected_tool_call"
         | "too_many_tool_calls"
+        | "missing_thought_signature"
+        | "no_image"
+        | "image_other"
         | "other"
         | "language" => Ok(FinishReason::ProviderError),
         other => Err(format!("unknown finish reason {other}")),
@@ -2668,7 +2776,13 @@ fn normalize_interactions(bytes: &[u8], value: &Value) -> Result<ProviderTermina
     let status = value.get("status").and_then(Value::as_str);
     let steps = match value.get("steps").and_then(Value::as_array) {
         Some(steps) => steps.as_slice(),
-        None if matches!(status, Some("failed" | "incomplete" | "in_progress")) => &[],
+        None if matches!(
+            status,
+            Some("failed" | "incomplete" | "in_progress" | "cancelled" | "canceled")
+        ) =>
+        {
+            &[]
+        }
         None => return Err("interactions response lacks steps".to_owned()),
     };
     let mut content = Vec::new();

@@ -1654,6 +1654,7 @@ impl ProductionProcessHost {
     pub fn attach_streams(&self, streams: ProductionCarrierStreams) {
         streams.attach_session_authority(self.self_weak.clone());
         streams.attach_sync_gate(Arc::clone(&self.sync_gate));
+        streams.attach_user_agent_dir(self.user_agent_dir.clone());
         *self
             .streams
             .lock()

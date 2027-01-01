@@ -6,6 +6,11 @@ workspace version in `Cargo.toml`.
 
 ## Unreleased
 
+## 0.10.0 - 2027-01-01
+
+- Project conversation history for the selected provider when switching API dialects, preserving the session ledger and compatible tool history.
+- Expand Google model capabilities and handle partial tool calls consistently for Google Generation and Interactions. Session Endpoint Protocol remains at v4.
+
 ## 0.9.27 - 2026-12-26
 
 ### Fixed
