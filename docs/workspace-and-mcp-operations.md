@@ -2,6 +2,8 @@
 
 2027-01-01 · 修订提案 · [#192](https://github.com/TekesApps/TekesKernel/issues/192)、[#190](https://github.com/TekesApps/TekesKernel/issues/190)、[#191](https://github.com/TekesApps/TekesKernel/issues/191) · 待办。本文定义目标和验收，不宣称新接口已可用。正式改动先更新 spec 与兼容样例。
 
+**当前优先级。** 先验证 [独立原生 Hooks #193](native-hooks.md) 与初始直接客户端，再对照 NativeSessionEndpoint。以下工作树和受限工具案例供检查原生边界，不要求先交付多仓组件、桌面中继或领域 Kit。文件清单中与原生事件、决策和恢复直接有关的部分随主线核对。
+
 <a id="files"></a>
 ## 0　独立运行和完整外部访问
 
