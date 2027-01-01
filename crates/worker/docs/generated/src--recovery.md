@@ -362,7 +362,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `complete_adopt` | `Some` | [761](../../src/recovery.rs#L761), [836](../../src/recovery.rs#L836), [918](../../src/recovery.rs#L918) | external-constructor-callback-or-unresolved |
 | `complete_adopt` | `attempt.epoch.as_str` | [761](../../src/recovery.rs#L761) | receiver-type-required |
 | `complete_adopt` | `DialectId::from_str` | [765](../../src/recovery.rs#L765) | external-constructor-callback-or-unresolved |
-| `complete_adopt` | `provider::normalize_dialect_response` | [766](../../src/recovery.rs#L766) | [provider::normalize::normalize_dialect_response](../../../provider/src/normalize.rs#L218) |
+| `complete_adopt` | `provider::normalize_dialect_response` | [766](../../src/recovery.rs#L766) | [provider::normalize::normalize_dialect_response](../../../provider/src/normalize.rs#L283) |
 | `complete_adopt` | `terminal.is_final_answer` | [767](../../src/recovery.rs#L767) | receiver-type-required |
 | `complete_adopt` | `terminal         .tool_calls         .iter()         .map(&#124;call&#124; call.call_id.as_str())         .collect::<Vec<_>>` | [768](../../src/recovery.rs#L768) | receiver-type-required |
 | `complete_adopt` | `terminal         .tool_calls         .iter()         .map` | [768](../../src/recovery.rs#L768) | receiver-type-required |

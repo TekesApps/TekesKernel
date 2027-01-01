@@ -1480,7 +1480,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `model_projection` | `provider.models.iter().filter` | [1934](../../src/endpoint_host.rs#L1934) | receiver-type-required |
 | `model_projection` | `provider.models.iter` | [1934](../../src/endpoint_host.rs#L1934) | receiver-type-required |
 | `model_projection` | `provider::resolve_profile(provider, configured).ok` | [1935](../../src/endpoint_host.rs#L1935) | receiver-type-required |
-| `model_projection` | `provider::resolve_profile` | [1935](../../src/endpoint_host.rs#L1935) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L749) |
+| `model_projection` | `provider::resolve_profile` | [1935](../../src/endpoint_host.rs#L1935) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L753) |
 | `model_projection` | `profile                 .as_ref()                 .map(&#124;profile&#124; profile.reasoning_efforts().to_vec())                 .unwrap_or_default` | [1936](../../src/endpoint_host.rs#L1936) | receiver-type-required |
 | `model_projection` | `profile                 .as_ref()                 .map` | [1936](../../src/endpoint_host.rs#L1936) | receiver-type-required |
 | `model_projection` | `profile                 .as_ref` | [1936](../../src/endpoint_host.rs#L1936), [1940](../../src/endpoint_host.rs#L1940) | receiver-type-required |
@@ -1522,7 +1522,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `model_is_configured` | `provider         .models         .iter` | [2029](../../src/endpoint_host.rs#L2029) | receiver-type-required |
 | `model_is_configured` | `effort.is_none_or` | [2036](../../src/endpoint_host.rs#L2036) | receiver-type-required |
 | `model_is_configured` | `provider::resolve_profile(provider, model).is_ok_and` | [2037](../../src/endpoint_host.rs#L2037) | receiver-type-required |
-| `model_is_configured` | `provider::resolve_profile` | [2037](../../src/endpoint_host.rs#L2037) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L749) |
+| `model_is_configured` | `provider::resolve_profile` | [2037](../../src/endpoint_host.rs#L2037) | [provider::dialect::resolve_profile](../../../provider/src/dialect.rs#L753) |
 | `model_is_configured` | `profile                 .reasoning_efforts()                 .iter()                 .any` | [2038](../../src/endpoint_host.rs#L2038) | receiver-type-required |
 | `model_is_configured` | `profile                 .reasoning_efforts()                 .iter` | [2038](../../src/endpoint_host.rs#L2038) | receiver-type-required |
 | `model_is_configured` | `profile                 .reasoning_efforts` | [2038](../../src/endpoint_host.rs#L2038) | receiver-type-required |

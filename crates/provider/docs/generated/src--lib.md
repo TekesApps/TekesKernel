@@ -82,6 +82,7 @@ Visibility is the declaration spelling; trait members and reexports require thei
 | `normalize_dialect_sse_stream` | `normalize::normalize_dialect_sse_stream` | `pub` |
 | `normalize_response` | `normalize::normalize_response` | `pub` |
 | `normalize_sse_stream` | `normalize::normalize_sse_stream` | `pub` |
+| `partial_fragment_call_ids` | `normalize::partial_fragment_call_ids` | `pub` |
 | `repair_tool_arguments` | `normalize::repair_tool_arguments` | `pub` |
 | `AdapterId` | `request::AdapterId` | `pub` |
 | `PrepareError` | `request::PrepareError` | `pub` |

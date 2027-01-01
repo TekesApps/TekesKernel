@@ -21,10 +21,35 @@ pub(crate) fn native_search_references(
     ledger: &LockedLedger,
     turn: u64,
     before_seq: u64,
+    dialect: DialectId,
     deferred: &[CatalogEntry],
     catalog_revision: &str,
 ) -> Result<Vec<provider::DeferredToolReference>, Box<dyn std::error::Error>> {
     let projection = ledger.projection().ok_or("ledger projection missing")?;
+    let mut epoch_adapters = std::collections::BTreeMap::<String, String>::new();
+    let mut attempt_epoch = std::collections::BTreeMap::<String, String>::new();
+    for event in &projection.events {
+        if event.seq() >= before_seq {
+            continue;
+        }
+        match event.kind() {
+            EventKind::Epoch => {
+                if let (Some(id), Some(adapter)) =
+                    (event.string_field("id"), event.string_field("adapter"))
+                {
+                    epoch_adapters.insert(id.to_owned(), adapter.to_owned());
+                }
+            }
+            EventKind::Attempt => {
+                if let (Some(attempt), Some(epoch)) =
+                    (event.string_field("attempt"), event.string_field("epoch"))
+                {
+                    attempt_epoch.insert(attempt.to_owned(), epoch.to_owned());
+                }
+            }
+            _ => {}
+        }
+    }
     let searches = projection
         .events
         .iter()
@@ -33,6 +58,11 @@ pub(crate) fn native_search_references(
                 && event.turn() == Some(turn)
                 && *event.kind() == EventKind::ToolCall
                 && event.string_field("name") == Some("tool_search")
+                && event
+                    .string_field("attempt")
+                    .and_then(|attempt| attempt_epoch.get(attempt))
+                    .and_then(|epoch| epoch_adapters.get(epoch))
+                    .is_some_and(|adapter| adapter == dialect.as_str())
         })
         .filter_map(|event| event.string_field("call").map(str::to_owned))
         .collect::<Vec<_>>();
@@ -109,8 +139,10 @@ pub(crate) fn project_provider_context_mode(
     stateless: bool,
 ) -> Result<ProviderContext, Box<dyn std::error::Error>> {
     let projection = ledger.projection().ok_or("ledger projection missing")?;
+    let mut epoch_adapters = std::collections::BTreeMap::<String, (u64, String)>::new();
     let mut attempt_epoch = std::collections::BTreeMap::<String, String>::new();
     let mut attempt_admits = std::collections::BTreeMap::<String, Vec<u64>>::new();
+    let mut attempt_tool_calls = std::collections::BTreeMap::<String, Vec<usize>>::new();
     let mut settled_outputs = std::collections::BTreeSet::<String>::new();
     // Attempts whose response was lost in transport after eager dispatch and
     // whose recoverable `error` seals the completed native items: the carrier
@@ -134,7 +166,7 @@ pub(crate) fn project_provider_context_mode(
     let mut epoch_seq = None;
     let mut epoch_pending = std::collections::BTreeSet::<u64>::new();
 
-    for event in &projection.events {
+    for (index, event) in projection.events.iter().enumerate() {
         let raw = serde_json::to_value(event.raw())?;
         let object = raw.as_object().ok_or("event is not an object")?;
         for seq in seqs_from_ranges(object.get("supersedes"))? {
@@ -146,18 +178,27 @@ pub(crate) fn project_provider_context_mode(
             }
         }
         match event.kind() {
-            EventKind::Epoch if event.string_field("id") == Some(epoch_id) => {
-                epoch_seq = Some(event.seq());
-                for seq in object
-                    .get("pending")
-                    .and_then(Value::as_object)
-                    .into_iter()
-                    .flat_map(|pending| [pending.get("eligible"), pending.get("withheld")])
-                    .flatten()
-                    .flat_map(|value| value.as_array().into_iter().flatten())
-                    .filter_map(Value::as_u64)
-                {
-                    epoch_pending.insert(seq);
+            EventKind::Epoch => {
+                let id = event.string_field("id").ok_or("epoch lacks id")?.to_owned();
+                let adapter = event
+                    .string_field("adapter")
+                    .ok_or("epoch lacks adapter")?
+                    .to_owned();
+                let is_active = id == epoch_id;
+                epoch_adapters.insert(id, (event.seq(), adapter));
+                if is_active {
+                    epoch_seq = Some(event.seq());
+                    for seq in object
+                        .get("pending")
+                        .and_then(Value::as_object)
+                        .into_iter()
+                        .flat_map(|pending| [pending.get("eligible"), pending.get("withheld")])
+                        .flatten()
+                        .flat_map(|value| value.as_array().into_iter().flatten())
+                        .filter_map(Value::as_u64)
+                    {
+                        epoch_pending.insert(seq);
+                    }
                 }
             }
             EventKind::TurnOpen => {
@@ -228,6 +269,10 @@ pub(crate) fn project_provider_context_mode(
                 let call = event.string_field("call").ok_or("tool_call lacks call")?;
                 if let Some(attempt) = event.string_field("attempt") {
                     call_attempts.insert(call.to_owned(), attempt.to_owned());
+                    attempt_tool_calls
+                        .entry(attempt.to_owned())
+                        .or_default()
+                        .push(index);
                 }
                 call_turn.insert(call.to_owned(), event.turn().ok_or("tool_call lacks turn")?);
                 call_seqs.insert(call.to_owned(), event.seq());
@@ -267,6 +312,13 @@ pub(crate) fn project_provider_context_mode(
     let server_managed = dialect.server_managed();
     let incremental_continuation = server_managed && continuation_id.is_some() && !stateless;
     let epoch_seq = epoch_seq.ok_or("active epoch is missing")?;
+    if epoch_adapters
+        .get(epoch_id)
+        .map(|(_, adapter)| adapter.as_str())
+        != Some(dialect.as_str())
+    {
+        return Err("active epoch adapter does not match active dialect".into());
+    }
     let mut items = Vec::new();
     if !incremental_continuation {
         items.extend(seed_provider_items(ledger)?);
@@ -401,6 +453,7 @@ pub(crate) fn project_provider_context_mode(
         Some(position) => (*position, 2_u8, event.seq()),
         None => base_key(event),
     });
+    let mut event_items = Vec::<(RenderedItemOrigin, Value)>::new();
     for event in ordered_events {
         let raw = serde_json::to_value(event.raw())?;
         let object = raw.as_object().ok_or("event is not an object")?;
@@ -493,16 +546,136 @@ pub(crate) fn project_provider_context_mode(
         {
             continue;
         }
-        let item =
-            render_event_item(ledger, event, object, &call_name, dialect)?.ok_or_else(|| {
-                format!(
-                    "model-visible {} has no provider projection",
-                    event.kind().as_str()
-                )
-            })?;
+        let live_attempt_calls = |attempt: &str| {
+            attempt_tool_calls
+                .get(attempt)
+                .into_iter()
+                .flatten()
+                .map(|&idx| &projection.events[idx])
+                .filter(|tc| {
+                    !superseded.contains(&tc.seq())
+                        && (!compacted.contains(&tc.seq()) || semantic_anchors.contains(&tc.seq()))
+                        && matches!(
+                            tc.effective_visibility(),
+                            Visibility::Model | Visibility::DialectDependent
+                        )
+                })
+                .collect::<Vec<_>>()
+        };
+        let plan = match event.kind() {
+            EventKind::Output | EventKind::Error
+                if *event.kind() == EventKind::Output || partial_carrier =>
+            {
+                let kind = event.kind().as_str();
+                let attempt = event
+                    .string_field("attempt")
+                    .ok_or_else(|| format!("{kind} lacks attempt"))?;
+                match resolve_attempt_provenance(
+                    attempt,
+                    epoch_seq,
+                    dialect,
+                    &attempt_epoch,
+                    &epoch_adapters,
+                )? {
+                    AttemptProvenance::SameDialect => EventRender::Default,
+                    AttemptProvenance::CrossProtocol(source_dialect) => {
+                        let attempt_calls = live_attempt_calls(attempt);
+                        match render_portable_attempt_assistant(
+                            ledger,
+                            event,
+                            object,
+                            &attempt_calls,
+                            source_dialect,
+                            kind,
+                        )? {
+                            Some(item) => {
+                                EventRender::Portable(RenderedItemOrigin::PortableAssistant, item)
+                            }
+                            None => EventRender::Skip,
+                        }
+                    }
+                }
+            }
+            EventKind::Reasoning => {
+                let attempt = event
+                    .string_field("attempt")
+                    .ok_or("reasoning lacks attempt")?;
+                match resolve_attempt_provenance(
+                    attempt,
+                    epoch_seq,
+                    dialect,
+                    &attempt_epoch,
+                    &epoch_adapters,
+                )? {
+                    AttemptProvenance::SameDialect => EventRender::Default,
+                    AttemptProvenance::CrossProtocol(_) => EventRender::Skip,
+                }
+            }
+            EventKind::ToolCall => {
+                let attempt = event
+                    .string_field("attempt")
+                    .ok_or("tool_call lacks attempt")?;
+                match resolve_attempt_provenance(
+                    attempt,
+                    epoch_seq,
+                    dialect,
+                    &attempt_epoch,
+                    &epoch_adapters,
+                )? {
+                    AttemptProvenance::SameDialect => EventRender::Default,
+                    AttemptProvenance::CrossProtocol(_) => EventRender::Portable(
+                        RenderedItemOrigin::PortableAssistant,
+                        json!({
+                            "role": "assistant",
+                            "content": [tool_call_block(ledger, event, object, false)?]
+                        }),
+                    ),
+                }
+            }
+            EventKind::ToolResult | EventKind::ChildResult => {
+                let call = event.string_field("call").ok_or("tool result lacks call")?;
+                let attempt = call_attempts
+                    .get(call)
+                    .ok_or("tool result call lacks attempt")?;
+                match resolve_attempt_provenance(
+                    attempt,
+                    epoch_seq,
+                    dialect,
+                    &attempt_epoch,
+                    &epoch_adapters,
+                )? {
+                    AttemptProvenance::SameDialect => EventRender::Default,
+                    AttemptProvenance::CrossProtocol(_) => EventRender::Portable(
+                        RenderedItemOrigin::Other,
+                        render_tool_outcome_item(ledger, event, object, &call_name, false)?,
+                    ),
+                }
+            }
+            _ => EventRender::Default,
+        };
+        let rendered = match plan {
+            EventRender::Skip => None,
+            EventRender::Portable(origin, item) => Some((origin, item)),
+            EventRender::Default => Some((
+                RenderedItemOrigin::Other,
+                render_event_item(ledger, event, object, &call_name, dialect)?.ok_or_else(
+                    || {
+                        format!(
+                            "model-visible {} has no provider projection",
+                            event.kind().as_str()
+                        )
+                    },
+                )?,
+            )),
+        };
         if host_born && admit_eligible && !admitted.contains(&event.seq()) {
             admits.push(event.seq());
         }
+        if let Some((origin, item)) = rendered {
+            push_rendered_item(&mut event_items, origin, item);
+        }
+    }
+    for (_, item) in event_items {
         items.push(ijson(item)?);
     }
     admits.sort_unstable();
@@ -631,24 +804,63 @@ fn provider_wire_call_id<'a>(ledger: &'a LockedLedger, call: &'a str) -> &'a str
         .unwrap_or(call)
 }
 
-/// The provider-native assistant items an `output` (or a transport-lost
-/// attempt's `error`) sealed, replayed verbatim through the active adapter.
-fn render_sealed_carrier(
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum AttemptProvenance {
+    SameDialect,
+    CrossProtocol(DialectId),
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum RenderedItemOrigin {
+    PortableAssistant,
+    Other,
+}
+
+enum EventRender {
+    Skip,
+    Portable(RenderedItemOrigin, Value),
+    Default,
+}
+
+fn resolve_attempt_provenance(
+    attempt: &str,
+    active_epoch_seq: u64,
+    active_dialect: DialectId,
+    attempt_epoch: &std::collections::BTreeMap<String, String>,
+    epoch_adapters: &std::collections::BTreeMap<String, (u64, String)>,
+) -> Result<AttemptProvenance, Box<dyn std::error::Error>> {
+    let source_epoch_id = attempt_epoch
+        .get(attempt)
+        .ok_or("attempt lacks epoch provenance")?;
+    let (source_epoch_seq, source_adapter) = epoch_adapters
+        .get(source_epoch_id)
+        .ok_or("attempt epoch is missing")?;
+    if source_adapter == active_dialect.as_str() {
+        return Ok(AttemptProvenance::SameDialect);
+    }
+    if *source_epoch_seq >= active_epoch_seq {
+        return Err("sealed carrier adapter disagrees with the active epoch".into());
+    }
+    let source_dialect =
+        DialectId::from_str(source_adapter).map_err(|_| "prior epoch adapter is unrecognized")?;
+    Ok(AttemptProvenance::CrossProtocol(source_dialect))
+}
+
+fn verify_sealed_carrier(
     ledger: &LockedLedger,
     object: &Map<String, Value>,
-    dialect: DialectId,
+    expected_dialect: DialectId,
     kind: &str,
+    mismatch_message: &str,
 ) -> Result<Value, Box<dyn std::error::Error>> {
     let sealed = object
         .get("sealed")
         .and_then(Value::as_object)
         .ok_or_else(|| format!("{kind} lacks sealed carrier"))?;
     if sealed.get("version").and_then(Value::as_u64) != Some(1)
-        || sealed.get("adapter").and_then(Value::as_str) != Some(dialect.as_str())
+        || sealed.get("adapter").and_then(Value::as_str) != Some(expected_dialect.as_str())
     {
-        return Err(
-            format!("{kind} sealed carrier is incompatible with the active adapter").into(),
-        );
+        return Err(mismatch_message.to_owned().into());
     }
     let fragments = materialize_string(
         ledger,
@@ -657,7 +869,200 @@ fn render_sealed_carrier(
             .ok_or("sealed carrier lacks fragments")?,
     )?;
     let fragments = serde_json::to_value(IJsonValue::parse(fragments.as_bytes())?)?;
+    Ok(fragments)
+}
+
+/// The provider-native assistant items an `output` (or a transport-lost
+/// attempt's `error`) sealed, replayed verbatim through the active adapter.
+fn render_sealed_carrier(
+    ledger: &LockedLedger,
+    object: &Map<String, Value>,
+    dialect: DialectId,
+    kind: &str,
+) -> Result<Value, Box<dyn std::error::Error>> {
+    let mismatch = format!("{kind} sealed carrier is incompatible with the active adapter");
+    let fragments = verify_sealed_carrier(ledger, object, dialect, kind, &mismatch)?;
     Ok(json!({"role":"sealed","adapter":dialect.as_str(),"fragments":fragments}))
+}
+
+fn tool_call_block(
+    ledger: &LockedLedger,
+    event: &Event,
+    object: &Map<String, Value>,
+    use_wire_call_id: bool,
+) -> Result<Value, Box<dyn std::error::Error>> {
+    let call_id = if use_wire_call_id {
+        event
+            .string_field("provider_call")
+            .or_else(|| event.string_field("call"))
+    } else {
+        event.string_field("call")
+    }
+    .ok_or("tool_call lacks call")?;
+    Ok(json!({
+        "type": "tool_call",
+        "call_id": call_id,
+        "name": event.string_field("name").ok_or("tool_call lacks name")?,
+        "arguments": materialize_json(ledger, object.get("args").ok_or("tool_call lacks args")?)?
+    }))
+}
+
+fn render_portable_attempt_assistant(
+    ledger: &LockedLedger,
+    event: &Event,
+    object: &Map<String, Value>,
+    attempt_call_events: &[&Event],
+    source_dialect: DialectId,
+    kind: &str,
+) -> Result<Option<Value>, Box<dyn std::error::Error>> {
+    let mismatch = format!("{kind} sealed carrier is incompatible with its source epoch adapter");
+    // Validate carrier version, adapter provenance, asset/spill digest, and I-JSON
+    // integrity before discarding the foreign native payload.
+    let _ = verify_sealed_carrier(ledger, object, source_dialect, kind, &mismatch)?;
+    let mut seen_calls = attempt_call_events
+        .iter()
+        .filter_map(|tc| tc.string_field("call"))
+        .map(str::to_owned)
+        .collect::<BTreeSet<_>>();
+    let mut blocks = Vec::new();
+    if *event.kind() == EventKind::Output {
+        for block in render_blocks(ledger, object.get("content").ok_or("output lacks content")?)? {
+            match block.get("type").and_then(Value::as_str) {
+                Some("text") => {
+                    let text = block
+                        .get("text")
+                        .and_then(Value::as_str)
+                        .ok_or("text block lacks text")?;
+                    if !text.is_empty() {
+                        blocks.push(block);
+                    }
+                }
+                // Never carry foreign private reasoning across protocols.
+                Some("reasoning") => {}
+                Some("tool_call") => {
+                    let call_id = block
+                        .get("call_id")
+                        .and_then(Value::as_str)
+                        .ok_or("nested call lacks id")?;
+                    if seen_calls.insert(call_id.to_owned()) {
+                        blocks.push(block);
+                    }
+                }
+                Some("tool_result" | "file") => blocks.push(block),
+                _ => return Err("unknown block kind".into()),
+            }
+        }
+    }
+    for tc in attempt_call_events {
+        let tc_raw = serde_json::to_value(tc.raw())?;
+        let tc_object = tc_raw.as_object().ok_or("tool_call is not an object")?;
+        blocks.push(tool_call_block(ledger, tc, tc_object, false)?);
+    }
+    if blocks.is_empty() {
+        return Ok(None);
+    }
+    Ok(Some(json!({"role": "assistant", "content": blocks})))
+}
+
+fn render_tool_result_blocks(
+    ledger: &LockedLedger,
+    content: &Value,
+    name: &str,
+    ok: bool,
+) -> Result<Vec<Value>, Box<dyn std::error::Error>> {
+    let mut blocks = render_blocks(ledger, content)?;
+    // The ledger body stays canonical JSON; the model reads the
+    // fixed tool's plain-text projection of it.
+    if let [block] = blocks.as_mut_slice()
+        && let Some(text) = block
+            .get("text")
+            .and_then(Value::as_str)
+            .filter(|_| block.get("type").and_then(Value::as_str) == Some("text"))
+            .and_then(|text| result_presentation::present(name, text, ok))
+    {
+        *block = json!({"type": "text", "text": text});
+    }
+    Ok(blocks)
+}
+
+fn render_tool_outcome_item(
+    ledger: &LockedLedger,
+    event: &Event,
+    object: &Map<String, Value>,
+    call_names: &std::collections::BTreeMap<String, String>,
+    use_wire_call_id: bool,
+) -> Result<Value, Box<dyn std::error::Error>> {
+    let call = event.string_field("call").ok_or("tool result lacks call")?;
+    let call_id = if use_wire_call_id {
+        provider_wire_call_id(ledger, call)
+    } else {
+        call
+    };
+    if *event.kind() == EventKind::ChildResult {
+        let result = if use_wire_call_id {
+            Value::Object(object.clone())
+        } else {
+            let mut payload = Map::new();
+            for field in ["child", "spawn_id", "outcome", "summary", "artifacts"] {
+                if let Some(value) = object.get(field) {
+                    payload.insert(field.to_owned(), value.clone());
+                }
+            }
+            Value::Object(payload)
+        };
+        return Ok(json!({
+            "role": "tool",
+            "content": [{
+                "type": "tool_result",
+                "call_id": call_id,
+                "name": call_names.get(call).map(String::as_str).unwrap_or("subagent"),
+                "result": result,
+                "error": object.get("outcome").and_then(Value::as_str) != Some("completed")
+            }]
+        }));
+    }
+    let outcome = object.get("outcome").ok_or("tool_result lacks outcome")?;
+    let name = call_names.get(call).map(String::as_str).unwrap_or("tool");
+    let result = if let Some(content) = object.get("content") {
+        Value::Array(render_tool_result_blocks(
+            ledger,
+            content,
+            name,
+            outcome == "ok",
+        )?)
+    } else {
+        json!({"outcome": outcome})
+    };
+    Ok(json!({
+        "role": "tool",
+        "content": [{
+            "type": "tool_result",
+            "call_id": call_id,
+            "name": name,
+            "result": result,
+            "error": outcome != "ok"
+        }]
+    }))
+}
+
+fn push_rendered_item(
+    items: &mut Vec<(RenderedItemOrigin, Value)>,
+    origin: RenderedItemOrigin,
+    mut item: Value,
+) {
+    if origin == RenderedItemOrigin::PortableAssistant
+        && let Some((_, previous)) = items
+            .last_mut()
+            .filter(|(previous_origin, _)| *previous_origin == origin)
+        && let (Some(previous_content), Some(incoming_content)) = (
+            previous.get_mut("content").and_then(Value::as_array_mut),
+            item.get_mut("content").and_then(Value::as_array_mut),
+        )
+    {
+        previous_content.append(incoming_content);
+        return;
+    }
+    items.push((origin, item));
 }
 
 pub(crate) fn render_event_item(
@@ -683,57 +1088,10 @@ pub(crate) fn render_event_item(
         }),
         EventKind::ToolCall => json!({
             "role":"assistant",
-            "content":[{
-                "type":"tool_call",
-                "call_id":event.string_field("provider_call").or_else(|| event.string_field("call")).ok_or("tool_call lacks call")?,
-                "name":event.string_field("name").ok_or("tool_call lacks name")?,
-                "arguments":materialize_json(ledger, object.get("args").ok_or("tool_call lacks args")?)?
-            }]
+            "content":[tool_call_block(ledger, event, object, true)?]
         }),
-        EventKind::ToolResult => {
-            let call = event.string_field("call").ok_or("tool_result lacks call")?;
-            let outcome = object.get("outcome").ok_or("tool_result lacks outcome")?;
-            let name = call_names.get(call).map(String::as_str).unwrap_or("tool");
-            let result = if let Some(content) = object.get("content") {
-                let mut blocks = render_blocks(ledger, content)?;
-                // The ledger body stays canonical JSON; the model reads the
-                // fixed tool's plain-text projection of it.
-                if let [block] = blocks.as_mut_slice()
-                    && let Some(text) = block
-                        .get("text")
-                        .and_then(Value::as_str)
-                        .filter(|_| block.get("type").and_then(Value::as_str) == Some("text"))
-                        .and_then(|text| result_presentation::present(name, text, outcome == "ok"))
-                {
-                    *block = json!({"type":"text","text":text});
-                }
-                Value::Array(blocks)
-            } else {
-                json!({"outcome":outcome})
-            };
-            json!({
-                "role":"tool",
-                "content":[{
-                    "type":"tool_result","call_id":provider_wire_call_id(ledger, call),
-                    "name":name,
-                    "result":result,
-                    "error":outcome != "ok"
-                }]
-            })
-        }
-        EventKind::ChildResult => {
-            let call = event
-                .string_field("call")
-                .ok_or("child_result lacks call")?;
-            json!({
-                "role":"tool",
-                "content":[{
-                    "type":"tool_result","call_id":provider_wire_call_id(ledger, call),
-                    "name":call_names.get(call).map(String::as_str).unwrap_or("subagent"),
-                    "result":object,
-                    "error":object.get("outcome").and_then(Value::as_str) != Some("completed")
-                }]
-            })
+        EventKind::ToolResult | EventKind::ChildResult => {
+            render_tool_outcome_item(ledger, event, object, call_names, true)?
         }
         EventKind::State => json!({
             "role":"user",
@@ -881,6 +1239,7 @@ pub(crate) fn epoch_open_reason(
     previous: Option<&Event>,
     compacted_after: bool,
     reset_epoch: bool,
+    dialect: DialectId,
     tools_digest: &str,
     profile_digest: &str,
 ) -> &'static str {
@@ -893,6 +1252,9 @@ pub(crate) fn epoch_open_reason(
     let Some(previous) = previous else {
         return "initial";
     };
+    if previous.string_field("adapter") != Some(dialect.as_str()) {
+        return "adapter_change";
+    }
     if previous.integer_field("renderer") != Some(CONTEXT_RENDERER_VERSION) {
         return "renderer_change";
     }

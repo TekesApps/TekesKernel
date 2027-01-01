@@ -204,8 +204,8 @@ assets, not merely hashed: a request must be reconstructable from the ledger
 plus the objects it references, and a live MCP server's schemas are not
 derivable from configuration and code. Both dedupe across epochs, so an
 unchanged head costs one blob per thread. `reason` names what moved —
-`initial`, `recovery`, `compaction`, `renderer_change`, `tool_profile_change`,
-`system_change`, `model_change`.
+`initial`, `recovery`, `compaction`, `adapter_change`, `renderer_change`,
+`tool_profile_change`, `system_change`, `model_change`.
 
 **Authority** (R13-5): a durable epoch is authoritative from its append;
 its durability is merely *guaranteed* by the next attempt barrier (a

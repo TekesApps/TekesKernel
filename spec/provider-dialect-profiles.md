@@ -55,11 +55,19 @@ runtime, and it neither admits nor rejects a configured route.
 
 The tuple is part of the immutable epoch profile. Changing any tuple field,
 control, serializer revision, tool-schema projection, cache policy or provider
-repair starts a new epoch. Sealed carriers are reusable only when the source
-and target tuples are equal. `attempt.wire_digest` continues to bind the exact
-request through provider-runtime; the digest preimage uses `dialect_id` in
-the former adapter-id position so different dialects cannot collide on equal
-body bytes.
+repair starts a new epoch (a dialect change records reason `adapter_change`).
+Sealed carriers are reusable only when the source and target tuples are equal;
+a foreign sealed carrier, private reasoning, opaque signature, or continuation
+is never passed to another dialect. When projecting across a durable prior-epoch
+protocol boundary, the worker verifies each prior sealed carrier against its
+source epoch dialect (failing closed on corruption, tampering, version mismatch,
+or unrecognized dialect) and emits canonical semantic items (`assistant`
+`text`/`file`/`tool_call` and `tool` `tool_result` blocks using durable local
+`call` ids without foreign wire ids), leaving wire presentation to each
+dialect's adapter renderer. `attempt.wire_digest` continues to bind the exact
+request through provider-runtime; the digest preimage uses `dialect_id` in the
+former adapter-id position so different dialects cannot collide on equal body
+bytes.
 
 Two targets may share a codec implementation only when their independently
 named proof sets establish identical request bytes, state/continuation rules,
@@ -180,9 +188,11 @@ with `reasoning_effort`. Only dialects with a verified off switch accept it:
 with off support (excluding `gemini-2.5-pro`) render
 `generationConfig.thinkingConfig` with `thinkingBudget: 0` (`includeThoughts: false`),
 and `google_generation_v1` / `google_interactions_v1` models declaring
-`"minimal"` (`gemini-3.5-flash-lite`, `gemini-3.6-flash`) render
+`"minimal"` (`gemini-3.5-flash-lite`, `gemini-3.6-flash`, `gemini-helium`,
+`gemini-4-helium`) render
 `thinkingLevel: "minimal"` (`includeThoughts: false`) / `thinking_level: "minimal"`.
-Gemini 4 models, `gemini-3.8-flash`, `gemini-3.1-pro-preview`, `gemini-2.5-pro`,
+Other Gemini 4 models (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`,
+`gemini-4-argon`), `gemini-3.8-flash`, `gemini-3.1-pro-preview`, `gemini-2.5-pro`,
 and non-minimal `google_interactions_v1` models fail closed, so the helper
 sends nothing.
 
@@ -356,13 +366,17 @@ map to per-part `mediaResolution.level` and `generationConfig.mediaResolution`
 `response_json_schema` maps to `generationConfig.responseMimeType` +
 `generationConfig.responseJsonSchema`. REST `fileData` uses camelCase (`fileUri`,
 `mimeType`), streamed completed `functionCall` parts yield recoverable
-`partial_fragments`, trailing metadata-only SSE chunks after `finishReason` are
+`partial_fragments` (with omitted `functionCall.args` defaulting to `{}`),
+non-200 streaming error responses arriving as a single-element JSON array
+`[{"error": ...}]` normalize identically to object error envelopes,
+trailing metadata-only SSE chunks after `finishReason` are
 tolerated, omitted optional `functionCall.id` fields (such as Gemini 2.5) are
 assigned deterministic positional `gemini_call_{index}` identifiers while
 malformed or empty explicit `id` fields remain rejected, empty-candidate
 `promptFeedback` responses map to `content_filter`
 with `stop_details`, `totalThoughtTokens` maps to reasoning usage, and Gemini
-3/4 `finishReason` codes (`MALFORMED_FUNCTION_CALL`, `PROHIBITED_CONTENT`, `SPII`,
+3/4 `finishReason` codes (`MALFORMED_FUNCTION_CALL`, `MISSING_THOUGHT_SIGNATURE`,
+`NO_IMAGE`, `IMAGE_OTHER`, `PROHIBITED_CONTENT`, `SPII`,
 `BLOCKLIST`, `MODEL_ARMOR`, etc.) map strictly without falling back to generic
 success. Empty `system` omits `systemInstruction`; non-empty `systemInstruction`
 retains `"role": "user"` because the pinned v1 conformance oracle
@@ -389,13 +403,19 @@ built-in tools (`google_search`, `url_context`, `code_execution`), opt-in
 `background: true` paired with `GET {base}/interactions/{id}` polling
 (`prepare_interaction_poll` / `HttpRuntime::poll_interaction`). The SSE decoder
 accepts both `interaction.created`/`step.*`/`interaction.completed` and
-`interaction.start`/`content.start|delta|stop`/`interaction.complete`, emits
+`interaction.start`/`content.start|delta|stop`/`interaction.complete` (including
+deferred `function_call` `id`/`name` in `content.delta` and empty streaming
+`thought_summary`/`arguments_delta` chunks), emits
 completed step `partial_fragments`, and extracts `provider_error` /
-`incomplete_reason` on `failed` / `incomplete` interactions (`status: "incomplete"`
-carrying `continuation_token` normalizes as `length` / `max_output_tokens`, and
-`in_progress` normalizes as `paused`).
+`incomplete_reason` on `failed` / `incomplete` / `cancelled` interactions
+(`status: "incomplete"` carrying `continuation_token` normalizes as `length` /
+`max_output_tokens`, `status: "cancelled"` normalizes as `provider_error` /
+`cancelled`, and `in_progress` normalizes as `paused`).
 
-Cataloged Google models include `gemini-4-neon` and `gemini-4-hydrogen` (both
+Cataloged Google models include `gemini-helium` (official preferred ID, 5
+thinking levels `["minimal","low","medium","high","xhigh"]`, `default: "high"`,
+`max_output_tokens: 65536`, with `gemini-4-helium` retained as a compatibility
+alias), `gemini-4-neon` and `gemini-4-hydrogen` (both
 `default: "high"`, `max_output_tokens: 65536` for Long Decode and 1M unified
 context), `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.6-flash`,
 `gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemini-2.5-pro`, and
@@ -403,7 +423,7 @@ context), `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.6-flash`,
 advertises `["high"]`, default `"high"`), with `gemini-4-argon` and `gemini-2.5-flash` retained
 as deprecated catalog rows for backward compatibility across both
 `google_generation_v1` and `google_interactions_v1`. Unlisted `gemini-4*` /
-`gemini-3*` SKUs on Google dialects safely inherit level-based thinking
+`gemini-3*` / `gemini-helium*` SKUs on Google dialects safely inherit level-based thinking
 (`["low","medium","high"]`, default `"medium"`, `ThinkingWire::GoogleLevel`
 on `google_generation_v1`; never `minimal` and never `GoogleBudget`), while
 unlisted `gemini-2.5*` SKUs inherit `GoogleBudget`.
@@ -453,7 +473,7 @@ ordered product data. `session.models`, epoch validation, and request encoding m
 order exactly; sorting is forbidden. Duplicate values, a default absent from the array, an invalid
 catalog digest, or a malformed evidence URL fails catalog loading. An executable unproved target
 without a catalog row remains usable and advertises no reasoning controls,
-except on Google dialects where unlisted `gemini-4*`/`gemini-3*` SKUs inherit
+except on Google dialects where unlisted `gemini-4*`/`gemini-3*`/`gemini-helium*` SKUs inherit
 safe level-based thinking (`["low","medium","high"]`, default `"medium"`,
 `GoogleLevel`) and unlisted `gemini-2.5*` SKUs inherit `GoogleBudget`.
 

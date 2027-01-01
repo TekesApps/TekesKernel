@@ -270,7 +270,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `run` | `listener.local_addr` | [321](../../src/builtin.rs#L321), [345](../../src/builtin.rs#L345) | receiver-type-required |
 | `run` | `transport::TransportConfig::loopback` | [326](../../src/builtin.rs#L326) | [transport::server::TransportConfig::loopback](../../../transport/src/server.rs#L108) |
 | `run` | `ProductionCarrierAssembly::assemble(&launch.root, unary, process.clone(), config)?             .with_file_changes` | [328](../../src/builtin.rs#L328) | receiver-type-required |
-| `run` | `ProductionCarrierAssembly::assemble` | [328](../../src/builtin.rs#L328) | [tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::assemble](../../src/endpoint_carrier.rs#L3091) |
+| `run` | `ProductionCarrierAssembly::assemble` | [328](../../src/builtin.rs#L328) | [tekes-supervisor::endpoint_carrier::ProductionCarrierAssembly::assemble](../../src/endpoint_carrier.rs#L3111) |
 | `run` | `process.clone` | [328](../../src/builtin.rs#L328), [329](../../src/builtin.rs#L329) | receiver-type-required |
 | `run` | `process.attach_streams` | [331](../../src/builtin.rs#L331) | receiver-type-required |
 | `run` | `assembly.streams().clone` | [331](../../src/builtin.rs#L331) | receiver-type-required |

@@ -38,7 +38,8 @@ pub use normalize::{
     ContentBlock, FinishReason, INVALID_ARGUMENTS_KEY, ProviderCompletion, ProviderFailure,
     ProviderFrame, ProviderStreamDecoder, ProviderTerminal, ToolCall, Usage,
     invalid_arguments_detail, invalid_arguments_sentinel, normalize_dialect_response,
-    normalize_dialect_sse_stream, normalize_response, normalize_sse_stream, repair_tool_arguments,
+    normalize_dialect_sse_stream, normalize_response, normalize_sse_stream,
+    partial_fragment_call_ids, repair_tool_arguments,
 };
 pub use request::{
     AdapterId, PrepareError, PrepareInput, PreparedRequest, ProviderCapabilities, ToolChoice,

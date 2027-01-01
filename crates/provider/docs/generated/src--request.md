@@ -387,7 +387,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `prepare_with_native_deferred_tools` | `Some` | [149](../../src/request.rs#L149) | external-constructor-callback-or-unresolved |
 | `prepare_interaction_poll` | `validate_endpoint_base` | [159](../../src/request.rs#L159) | [provider::request::validate_endpoint_base](../../src/request.rs#L200) |
 | `prepare_interaction_poll` | `validate_target(target).map_err` | [161](../../src/request.rs#L161) | receiver-type-required |
-| `prepare_interaction_poll` | `validate_target` | [161](../../src/request.rs#L161) | [provider::dialect::validate_target](../../src/dialect.rs#L772) |
+| `prepare_interaction_poll` | `validate_target` | [161](../../src/request.rs#L161) | [provider::dialect::validate_target](../../src/dialect.rs#L776) |
 | `prepare_interaction_poll` | `PrepareError::InvalidTarget` | [161](../../src/request.rs#L161), [163](../../src/request.rs#L163) | external-constructor-callback-or-unresolved |
 | `prepare_interaction_poll` | `error.to_string` | [161](../../src/request.rs#L161) | receiver-type-required |
 | `prepare_interaction_poll` | `Err` | [163](../../src/request.rs#L163), [173](../../src/request.rs#L173) | external-constructor-callback-or-unresolved |
@@ -414,7 +414,7 @@ Includes test functions (marked in declarations). Receiver-type-required sites n
 | `validate_endpoint_base` | `Ok` | [207](../../src/request.rs#L207) | external-constructor-callback-or-unresolved |
 | `prepare_inner` | `validate_endpoint_base` | [215](../../src/request.rs#L215) | [provider::request::validate_endpoint_base](../../src/request.rs#L200) |
 | `prepare_inner` | `validate_target(&input.target)         .map_err` | [216](../../src/request.rs#L216) | receiver-type-required |
-| `prepare_inner` | `validate_target` | [216](../../src/request.rs#L216) | [provider::dialect::validate_target](../../src/dialect.rs#L772) |
+| `prepare_inner` | `validate_target` | [216](../../src/request.rs#L216) | [provider::dialect::validate_target](../../src/dialect.rs#L776) |
 | `prepare_inner` | `PrepareError::InvalidTarget` | [217](../../src/request.rs#L217), [228](../../src/request.rs#L228), [235](../../src/request.rs#L235) | external-constructor-callback-or-unresolved |
 | `prepare_inner` | `error.to_string` | [217](../../src/request.rs#L217), [225](../../src/request.rs#L225) | receiver-type-required |
 | `prepare_inner` | `dialect.family` | [219](../../src/request.rs#L219) | receiver-type-required |

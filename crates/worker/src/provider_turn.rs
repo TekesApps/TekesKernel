@@ -381,6 +381,7 @@ fn run_provider_turn_inner(
                     ledger,
                     turn,
                     before_seq,
+                    dialect,
                     &deferred,
                     &catalog_revision,
                 )?,
@@ -483,6 +484,7 @@ fn run_provider_turn_inner(
                         previous,
                         compacted_after,
                         reset_epoch,
+                        dialect,
                         &tools_digest,
                         &profile_digest,
                     )

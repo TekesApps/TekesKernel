@@ -3458,3 +3458,528 @@ fn google_latest_features_multimodal_media_resolution_title_polling_and_tools_18
         }
     }
 }
+
+#[test]
+fn google_ai_studio_audit_helium_errors_and_streaming_regressions() {
+    use provider::{
+        ContentBlock, FinishReason, HttpRuntime, ProviderCompletion, ProviderFrame,
+        ProviderStreamDecoder, normalize_dialect_response, normalize_dialect_sse_stream,
+        normalize_response, prepare_interaction_poll,
+    };
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+    use std::sync::Arc;
+    use std::sync::atomic::AtomicBool;
+
+    // 1. Exact capability profiles for official `gemini-helium` and compatibility alias `gemini-4-helium`
+    // across both `google_generation_v1` and `google_interactions_v1`, plus auto-title minimal off-switch.
+    for dialect in ["google_generation_v1", "google_interactions_v1"] {
+        for sku in ["gemini-helium", "gemini-4-helium"] {
+            let (provider, _, resolved) = google_provider(dialect, sku);
+            assert_eq!(
+                resolved.reasoning_efforts(),
+                ["minimal", "low", "medium", "high", "xhigh"]
+            );
+            assert_eq!(resolved.default_reasoning_effort(), Some("high"));
+            assert_eq!(resolved.max_output_tokens(), Some(65536));
+            assert_eq!(
+                resolved.thinking_wire(),
+                (dialect == "google_generation_v1").then_some(ThinkingWire::GoogleLevel)
+            );
+            for effort in ["minimal", "high", "xhigh"] {
+                let settings = SessionSettings {
+                    format: 1,
+                    revision: 1,
+                    provider: provider.id.clone(),
+                    model: sku.to_owned(),
+                    reasoning_effort: Some(effort.to_owned()),
+                };
+                let epoch = epoch_profile(&resolved, "sys", Some(&settings)).unwrap();
+                let req = prepare(&PrepareInput {
+                    attempt_id: format!("helium-{dialect}-{sku}-{effort}"),
+                    target: resolved.target.clone(),
+                    endpoint: provider.endpoint.clone(),
+                    epoch_profile: epoch,
+                    continuation_id: None,
+                    rendered_items: vec![text("user", "hi")],
+                    tool_catalog: ijson(&json!([])),
+                    stream: false,
+                })
+                .unwrap();
+                let body: Value = serde_json::from_slice(&req.body).unwrap();
+                if dialect == "google_generation_v1" {
+                    assert_eq!(body["generationConfig"]["maxOutputTokens"], json!(65536));
+                    assert_eq!(
+                        body["generationConfig"]["thinkingConfig"],
+                        json!({"includeThoughts": true, "thinkingLevel": effort})
+                    );
+                } else {
+                    assert_eq!(body["generation_config"]["max_output_tokens"], json!(65536));
+                    assert_eq!(body["generation_config"]["thinking_level"], json!(effort));
+                    assert_eq!(
+                        body["generation_config"]["thinking_summaries"],
+                        json!("auto")
+                    );
+                }
+            }
+            // Auto-title off-switch + 64-token ceiling clamps the 65536 catalog ceiling.
+            let title_epoch = ijson(&json!({
+                "controls": {"reasoning_disabled": true, "title_max_output_tokens": 64},
+                "serializer_revision": resolved.serializer_revision,
+                "system": "title sys",
+                "target": resolved.target,
+            }));
+            let title_req = prepare(&PrepareInput {
+                attempt_id: format!("helium-title-{dialect}-{sku}"),
+                target: resolved.target.clone(),
+                endpoint: provider.endpoint.clone(),
+                epoch_profile: title_epoch,
+                continuation_id: None,
+                rendered_items: vec![text("user", "summarize")],
+                tool_catalog: ijson(&json!([])),
+                stream: false,
+            })
+            .unwrap();
+            let title_body: Value = serde_json::from_slice(&title_req.body).unwrap();
+            if dialect == "google_generation_v1" {
+                assert_eq!(
+                    title_body["generationConfig"]["thinkingConfig"],
+                    json!({"includeThoughts": false, "thinkingLevel": "minimal"})
+                );
+                assert_eq!(title_body["generationConfig"]["maxOutputTokens"], json!(64));
+            } else {
+                assert_eq!(
+                    title_body["generation_config"]["thinking_level"],
+                    json!("minimal")
+                );
+                assert_eq!(
+                    title_body["generation_config"]["max_output_tokens"],
+                    json!(64)
+                );
+            }
+        }
+    }
+
+    // 2. Direct Google AI Studio vs Cloudflare native Google auth header boundaries on both dialects.
+    for (dialect, adapter) in [
+        ("google_generation_v1", "google_generation"),
+        ("google_interactions_v1", "google_interactions"),
+    ] {
+        for (owner, gateway, expected_header, expected_prefix) in [
+            ("google", "direct", "x-goog-api-key", ""),
+            (
+                "cloudflare",
+                "cloudflare-native-google",
+                "cf-aig-authorization",
+                "Bearer ",
+            ),
+            ("cloudflare", "direct", "x-goog-api-key", ""),
+            ("other", "cloudflare-native-google", "x-goog-api-key", ""),
+        ] {
+            let provider = Provider {
+                id: format!("route-{dialect}-{owner}-{gateway}"),
+                name: None,
+                adapter: adapter.to_owned(),
+                dialect: dialect.to_owned(),
+                endpoint_owner: owner.to_owned(),
+                gateway_translation: gateway.to_owned(),
+                evidence_revision: "audit-2026-12-31".to_owned(),
+                endpoint: "https://generativelanguage.googleapis.com/v1beta".to_owned(),
+                credential_key: Some("k".to_owned()),
+                models: Vec::new(),
+            };
+            let model = Model {
+                id: "gemini-helium".to_owned(),
+                profile: format!("{dialect}:gemini-helium"),
+                enabled: true,
+                context_window_tokens: 1_048_576,
+                compact_trigger_tokens: 900_000,
+            };
+            let resolved = resolve_profile(&provider, &model).unwrap();
+            assert_eq!(resolved.credential_header, expected_header);
+            assert_eq!(resolved.credential_prefix, expected_prefix);
+            let epoch = epoch_profile(&resolved, "sys", None).unwrap();
+            let req = prepare(&PrepareInput {
+                attempt_id: "header-boundary".to_owned(),
+                target: resolved.target.clone(),
+                endpoint: provider.endpoint.clone(),
+                epoch_profile: epoch,
+                continuation_id: None,
+                rendered_items: vec![text("user", "hi")],
+                tool_catalog: ijson(&json!([])),
+                stream: true,
+            })
+            .unwrap();
+            assert_eq!(req.credential_header, expected_header);
+            assert_eq!(req.credential_prefix, expected_prefix);
+            if dialect == "google_interactions_v1" {
+                let poll =
+                    prepare_interaction_poll(&resolved.target, &provider.endpoint, "int_hdr_1")
+                        .unwrap();
+                assert_eq!(poll.credential_header, expected_header);
+                assert_eq!(poll.credential_prefix, expected_prefix);
+            }
+        }
+    }
+
+    // 3. Google Generation HTTP 400 JSON-array error envelope (`[{"error": ...}]`) via HttpRuntime.
+    for (body_json, expected_finish, expect_message) in [
+        (
+            json!([{
+                "error": {
+                    "code": 400,
+                    "message": "The input token count (1200000) exceeds the maximum number of tokens allowed (1048576).",
+                    "status": "INVALID_ARGUMENT"
+                }
+            }]),
+            FinishReason::ContextOverflow,
+            "exceeds the maximum number of tokens allowed",
+        ),
+        (
+            json!([{
+                "error": {
+                    "code": 400,
+                    "message": "API key not valid.",
+                    "status": "INVALID_ARGUMENT"
+                }
+            }]),
+            FinishReason::ProviderError,
+            "API key not valid.",
+        ),
+    ] {
+        let body = serde_json_canonicalizer::to_vec(&body_json).unwrap();
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let handle = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut req_buf = [0_u8; 4096];
+            let _ = stream.read(&mut req_buf);
+            let resp = format!(
+                "HTTP/1.1 400 Bad Request\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+                body.len()
+            );
+            stream.write_all(resp.as_bytes()).unwrap();
+            stream.write_all(&body).unwrap();
+        });
+        let (provider, _, resolved) = google_provider("google_generation_v1", "gemini-helium");
+        let epoch = epoch_profile(&resolved, "sys", None).unwrap();
+        let prepared = prepare(&PrepareInput {
+            attempt_id: "gen-array-error-400".to_owned(),
+            target: resolved.target.clone(),
+            endpoint: provider.endpoint.clone(),
+            epoch_profile: epoch,
+            continuation_id: None,
+            rendered_items: vec![text("user", "hi")],
+            tool_catalog: ijson(&json!([])),
+            stream: true,
+        })
+        .unwrap();
+        let completion = HttpRuntime::new()
+            .unwrap()
+            .send_dialect_with_frames_and_wall_transport(
+                resolved.dialect,
+                &prepared,
+                Some(&format!("http://{addr}")),
+                "test-key",
+                &Arc::new(AtomicBool::new(false)),
+                None,
+                |_| Ok(()),
+            )
+            .unwrap();
+        handle.join().unwrap();
+        match completion {
+            ProviderCompletion::Terminal(terminal) => {
+                assert_eq!(terminal.finish_reason, expected_finish);
+                assert_eq!(terminal.http_status, Some(400));
+                assert!(
+                    terminal
+                        .provider_error
+                        .as_ref()
+                        .and_then(|e| e.get("message"))
+                        .and_then(Value::as_str)
+                        .is_some_and(|m| m.contains(expect_message))
+                );
+            }
+            other => panic!("expected Terminal for Google array error, got {other:?}"),
+        }
+    }
+
+    // 4. Streaming `google_generation_v1` zero-arg `functionCall` (omitted `args`) defaults to `{}`.
+    let zero_arg_sse = "data: {\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"id\":\"c0\",\"name\":\"ping\"},\"thoughtSignature\":\"sig0\"}]},\"finishReason\":\"STOP\"}]}\n\n";
+    let (frames, term) =
+        normalize_dialect_sse_stream(DialectId::GoogleGenerationV1, zero_arg_sse.as_bytes())
+            .unwrap();
+    assert_eq!(term.finish_reason, FinishReason::ToolCalls);
+    assert_eq!(term.tool_calls.len(), 1);
+    assert_eq!(term.tool_calls[0].call_id, "c0");
+    assert_eq!(term.tool_calls[0].name, "ping");
+    assert_eq!(term.tool_calls[0].arguments, json!({}));
+    assert!(frames.iter().any(|frame| matches!(
+        frame,
+        ProviderFrame::ToolCallReady(call) if call.call_id == "c0" && call.arguments == json!({})
+    )));
+
+    let zero_arg_no_id_sse = "data: {\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"ping\"}}]},\"finishReason\":\"STOP\"}]}\n\n";
+    let (_, term_no_id) =
+        normalize_dialect_sse_stream(DialectId::GoogleGenerationV1, zero_arg_no_id_sse.as_bytes())
+            .unwrap();
+    assert_eq!(term_no_id.tool_calls[0].call_id, "gemini_call_0");
+    assert_eq!(term_no_id.tool_calls[0].arguments, json!({}));
+
+    // 5. Additional official Gemini FinishReason values map to ProviderError.
+    for reason in ["MISSING_THOUGHT_SIGNATURE", "NO_IMAGE", "IMAGE_OTHER"] {
+        let raw = serde_json_canonicalizer::to_vec(&json!({
+            "candidates": [{"finishReason": reason, "content": {"parts": []}}]
+        }))
+        .unwrap();
+        assert_eq!(
+            normalize_response(AdapterId::GoogleGeneration, &raw)
+                .unwrap()
+                .finish_reason,
+            FinishReason::ProviderError,
+            "{reason}"
+        );
+    }
+
+    // 6. Interactions `status: "cancelled"` in non-streaming (no steps) and SSE.
+    let cancelled_raw = serde_json_canonicalizer::to_vec(&json!({
+        "id": "int_cancel_1",
+        "object": "interaction",
+        "status": "cancelled"
+    }))
+    .unwrap();
+    let cancelled_term =
+        normalize_dialect_response(DialectId::GoogleInteractionsV1, &cancelled_raw).unwrap();
+    assert_eq!(cancelled_term.finish_reason, FinishReason::ProviderError);
+    assert_eq!(
+        cancelled_term.incomplete_reason.as_deref(),
+        Some("cancelled")
+    );
+    let cancelled_sse = "data: {\"event_type\":\"interaction.completed\",\"interaction\":{\"id\":\"int_cancel_2\",\"status\":\"cancelled\"}}\n\n";
+    let (_, cancelled_stream) =
+        normalize_dialect_sse_stream(DialectId::GoogleInteractionsV1, cancelled_sse.as_bytes())
+            .unwrap();
+    assert_eq!(cancelled_stream.finish_reason, FinishReason::ProviderError);
+    assert_eq!(
+        cancelled_stream.incomplete_reason.as_deref(),
+        Some("cancelled")
+    );
+
+    // 7. Interactions SSE deferred `function_call` identity in `content.delta`, empty `thought_summary`, and `arguments_delta` ToolDelta framing.
+    let mut decoder = ProviderStreamDecoder::for_dialect(DialectId::GoogleInteractionsV1);
+    let delta_frames = decoder
+        .push(
+            concat!(
+                "data: {\"event_type\":\"interaction.start\",\"interaction\":{\"id\":\"int_delta_1\",\"status\":\"in_progress\"}}\n\n",
+                "data: {\"event_type\":\"content.start\",\"index\":0,\"content\":{\"type\":\"thought\"}}\n\n",
+                "data: {\"event_type\":\"content.delta\",\"index\":0,\"delta\":{\"type\":\"thought_summary\",\"content\":{\"type\":\"text\",\"text\":\"\"}}}\n\n",
+                "data: {\"event_type\":\"content.delta\",\"index\":0,\"delta\":{\"type\":\"thought_summary\",\"content\":{\"type\":\"text\",\"text\":\"plan\"}}}\n\n",
+                "data: {\"event_type\":\"content.stop\",\"index\":0}\n\n",
+                "data: {\"event_type\":\"content.start\",\"index\":1,\"content\":{\"type\":\"function_call\"}}\n\n",
+                "data: {\"event_type\":\"content.delta\",\"index\":1,\"delta\":{\"type\":\"function_call\",\"id\":\"call-d1\",\"name\":\"lookup\",\"arguments\":{\"q\":\"ok\"}}}\n\n",
+                "data: {\"event_type\":\"content.stop\",\"index\":1}\n\n",
+                "data: {\"event_type\":\"content.start\",\"index\":2,\"content\":{\"type\":\"function_call\",\"id\":\"call-d2\",\"name\":\"lookup\"}}\n\n",
+                "data: {\"event_type\":\"content.delta\",\"index\":2,\"delta\":{\"type\":\"arguments_delta\",\"arguments\":\"\"}}\n\n",
+                "data: {\"event_type\":\"content.delta\",\"index\":2,\"delta\":{\"type\":\"arguments_delta\",\"arguments\":\"{\\\"q\\\":\\\"stream\\\"}\"}}\n\n",
+                "data: {\"event_type\":\"content.stop\",\"index\":2}\n\n"
+            )
+            .as_bytes(),
+        )
+        .unwrap();
+    assert!(delta_frames.iter().any(|f| matches!(
+        f,
+        ProviderFrame::ToolCallReady(call) if call.call_id == "call-d1" && call.name == "lookup" && call.arguments == json!({"q": "ok"})
+    )));
+    assert!(delta_frames.iter().any(|f| matches!(
+        f,
+        ProviderFrame::ToolDelta { call_id, name, delta }
+            if call_id == "call-d2" && name.as_deref() == Some("lookup") && delta == "{\"q\":\"stream\"}"
+    )));
+    let partial = decoder
+        .completed_fragments()
+        .expect("partial fragments with deferred id/name");
+    assert_eq!(
+        partial[1],
+        json!({"arguments": {"q": "ok"}, "id": "call-d1", "name": "lookup", "type": "function_call"})
+    );
+    assert_eq!(
+        partial[2],
+        json!({"arguments": {"q": "stream"}, "id": "call-d2", "name": "lookup", "type": "function_call"})
+    );
+    decoder
+        .push(
+            b"data: {\"event_type\":\"interaction.complete\",\"interaction\":{\"id\":\"int_delta_1\",\"status\":\"requires_action\"}}\n\n",
+        )
+        .unwrap();
+    let (_, delta_term) = decoder.finish().unwrap();
+    assert_eq!(delta_term.finish_reason, FinishReason::ToolCalls);
+    assert_eq!(
+        delta_term.content,
+        vec![ContentBlock::Reasoning("plan".to_owned())]
+    );
+    assert_eq!(delta_term.sealed_fragments[1], partial[1]);
+    assert_eq!(delta_term.sealed_fragments[2], partial[2]);
+
+    // 8. `provider::partial_fragment_call_ids` boundary across Google and non-Google dialects.
+    use provider::partial_fragment_call_ids;
+    use std::collections::BTreeSet;
+    let id_set = |ids: &[&str]| ids.iter().map(|s| (*s).to_owned()).collect::<BTreeSet<_>>();
+
+    assert_eq!(
+        partial_fragment_call_ids(
+            DialectId::GoogleGenerationV1,
+            &json!({
+                "role": "model",
+                "parts": [
+                    {"text": "thinking", "thought": true},
+                    {"functionCall": {"name": "a"}},
+                    {"text": "between"},
+                    {"functionCall": {"id": "explicit", "name": "b"}},
+                    {"functionCall": {"name": "c"}}
+                ]
+            })
+        ),
+        Some(id_set(&["gemini_call_0", "explicit", "gemini_call_2"]))
+    );
+    assert_eq!(
+        partial_fragment_call_ids(
+            DialectId::GoogleGenerationV1,
+            &json!({
+                "role": "model",
+                "parts": [{"functionCall": {"id": "", "name": "bad"}}]
+            })
+        ),
+        Some(id_set(&[]))
+    );
+    assert_eq!(
+        partial_fragment_call_ids(DialectId::GoogleGenerationV1, &json!([])),
+        None
+    );
+    let mut gen_partial_decoder = ProviderStreamDecoder::for_dialect(DialectId::GoogleGenerationV1);
+    gen_partial_decoder
+        .push(
+            b"data: {\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"ping\"},\"thoughtSignature\":\"sig-p\"}]}}]}\n\n",
+        )
+        .unwrap();
+    let gen_partial = gen_partial_decoder
+        .completed_fragments()
+        .expect("google generation partial with omitted id");
+    assert_eq!(
+        partial_fragment_call_ids(DialectId::GoogleGenerationV1, &gen_partial),
+        Some(id_set(&["gemini_call_0"]))
+    );
+
+    assert_eq!(
+        partial_fragment_call_ids(
+            DialectId::GoogleInteractionsV1,
+            &json!([
+                {"type": "thought", "summary": [{"type": "text", "text": "hmm"}]},
+                {"type": "model_output", "content": [{"type": "text", "text": "hi"}]},
+                {"type": "function_result", "call_id": "ignored-result", "name": "x", "result": []},
+                {"type": "function_call", "id": "", "name": "empty"},
+                {"type": "function_call", "id": "ic-1", "name": "lookup", "arguments": {}}
+            ])
+        ),
+        Some(id_set(&["ic-1"]))
+    );
+    assert_eq!(
+        partial_fragment_call_ids(DialectId::GoogleInteractionsV1, &json!({"parts": []})),
+        None
+    );
+
+    assert_eq!(
+        partial_fragment_call_ids(
+            DialectId::AnthropicMessagesV1,
+            &json!([
+                {"type": "thinking", "thinking": "t"},
+                {"type": "text", "text": "hi"},
+                {"type": "tool_use", "id": "tu-1", "name": "lookup", "input": {}}
+            ])
+        ),
+        Some(id_set(&["tu-1"]))
+    );
+    assert_eq!(
+        partial_fragment_call_ids(DialectId::AnthropicMessagesV1, &json!({"parts": []})),
+        None
+    );
+
+    for resp_dialect in [DialectId::OpenaiResponsesV1, DialectId::DeepseekResponsesV1] {
+        assert_eq!(
+            partial_fragment_call_ids(
+                resp_dialect,
+                &json!([
+                    {"type": "reasoning", "summary": []},
+                    {"type": "message", "role": "assistant", "content": []},
+                    {"type": "function_call", "call_id": "fc-1", "name": "lookup", "arguments": "{}"},
+                    {"type": "tool_search_call", "call_id": "ts-1", "execution": "client"}
+                ])
+            ),
+            Some(id_set(&["fc-1", "ts-1"]))
+        );
+        assert_eq!(partial_fragment_call_ids(resp_dialect, &json!({})), None);
+    }
+
+    // 9. Google Generation in-stream SSE error envelopes (object and single-element array)
+    // and rejection of error frames arriving after finishReason.
+    for payload in [
+        json!({
+            "error": {
+                "code": 400,
+                "message": "The input token count (1200000) exceeds the maximum number of tokens allowed (1048576).",
+                "status": "INVALID_ARGUMENT"
+            }
+        }),
+        json!([{
+            "error": {
+                "code": 400,
+                "message": "The input token count (1200000) exceeds the maximum number of tokens allowed (1048576).",
+                "status": "INVALID_ARGUMENT"
+            }
+        }]),
+    ] {
+        let sse = format!(
+            "data: {}\n\n",
+            serde_json_canonicalizer::to_string(&payload).unwrap()
+        );
+        let (_, term) =
+            normalize_dialect_sse_stream(DialectId::GoogleGenerationV1, sse.as_bytes()).unwrap();
+        assert_eq!(term.finish_reason, FinishReason::ContextOverflow);
+        assert_eq!(
+            term.provider_error
+                .as_ref()
+                .and_then(|e| e.get("status"))
+                .and_then(Value::as_str),
+            Some("INVALID_ARGUMENT")
+        );
+    }
+    for payload in [
+        json!({"error": {"code": 500, "message": "internal", "status": "INTERNAL"}}),
+        json!([{"error": {"code": 500, "message": "internal", "status": "INTERNAL"}}]),
+    ] {
+        let sse = format!(
+            "data: {}\n\n",
+            serde_json_canonicalizer::to_string(&payload).unwrap()
+        );
+        let (_, term) =
+            normalize_dialect_sse_stream(DialectId::GoogleGenerationV1, sse.as_bytes()).unwrap();
+        assert_eq!(term.finish_reason, FinishReason::ProviderError);
+        assert_eq!(
+            term.provider_error
+                .as_ref()
+                .and_then(|e| e.get("message"))
+                .and_then(Value::as_str),
+            Some("internal")
+        );
+    }
+    for trailing in [
+        "data: {\"candidates\":[{\"finishReason\":\"STOP\",\"content\":{\"parts\":[{\"text\":\"ok\"}]}}]}\n\ndata: {\"error\":{\"code\":500,\"message\":\"late\"}}\n\n",
+        "data: {\"candidates\":[{\"finishReason\":\"STOP\",\"content\":{\"parts\":[{\"text\":\"ok\"}]}}]}\n\ndata: [{\"error\":{\"code\":500,\"message\":\"late\"}}]\n\n",
+    ] {
+        let err = normalize_dialect_sse_stream(DialectId::GoogleGenerationV1, trailing.as_bytes())
+            .expect_err("error after finishReason must fail");
+        assert!(
+            err.contains("provider data follows terminal"),
+            "unexpected err: {err}"
+        );
+    }
+}

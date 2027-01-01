@@ -89,11 +89,12 @@ An `epoch` event opens each provider-conversation segment and freezes:
   MCP server's schemas are not derivable from config and code, so a digest
   alone would leave the request unreconstructable,
 - reasoning/continuation policy, permission/policy identities, renderer version,
-- `reason` — from the closed reset vocabulary (model or adapter change, system
-  source change, tool-profile change, permission/policy change, compaction,
-  rollback/retry retraction, revocation, attachment-protocol change,
-  continuation-expired recovery, unresolved-dispatch recovery (R7-3), …;
-  carried over from today's CacheResetReason taxonomy).
+- `reason` — from the closed reset vocabulary (model or adapter change
+  (`adapter_change`), system source change, tool-profile change,
+  permission/policy change, compaction, rollback/retry retraction, revocation,
+  attachment-protocol change, continuation-expired recovery,
+  unresolved-dispatch recovery (R7-3), …; carried over from today's
+  CacheResetReason taxonomy).
 
 Rules:
 
@@ -190,6 +191,25 @@ normalized content is for projections and UI, never for provider replay.
 - An expired or incompatible continuation identity, or an absent /
   version-incompatible sealed carrier, is an incompatible baseline: **fail
   closed** into a named recovery epoch — never silent re-normalization.
+- **Cross-protocol epoch boundary.** Sealed native fragments, private
+  reasoning, opaque signatures, and server-managed continuation ids remain
+  strictly bound to their originating dialect and are never replayed into a
+  different dialect. When the worker projects a conversation across an
+  evidenced prior-epoch boundary (`source_epoch.seq < active_epoch.seq` with a
+  recognized `DialectId != active_dialect`, opening an `adapter_change`
+  epoch), it first validates each prior sealed carrier against its **source**
+  epoch dialect (version, adapter match, asset/spill digest, and I-JSON
+  integrity — still failing closed on corruption or tampering), then discards
+  the foreign native payload, private reasoning, signatures, and continuation,
+  and projects only canonical semantic items (`role: "assistant"` with
+  visible `text`/`file`/`tool_call` blocks and `role: "tool"` with
+  `tool_result` blocks, using durable local `call` ids without foreign wire
+  ids), preserving order, pairing, deduplication, and multimodal `file`
+  blocks so each dialect's adapter renderer owns wire presentation.
+  Same-dialect attempts continue to replay sealed native fragments verbatim,
+  including after switching back (`A → B → A`). A mismatch inside the active
+  epoch, a same-dialect carrier mismatch, an unrecognized prior epoch adapter,
+  or a corrupt/version-invalid carrier still fails closed.
 
 ## Supersedes vs. prefix stability
 
@@ -233,10 +253,12 @@ normalized item without provider-specific reinterpretation.
    append equality never claims a hit.
 
 
-The worker context renderer is version 2 for semantic-anchor preservation.
-An older renderer epoch is incompatible and opens a `renderer_change` epoch;
-provider adapter serializer revisions remain separately tracked. This avoids
-silently replaying changed context through an old continuation identity.
+The worker context renderer is version 4 for cross-protocol portable history
+projection across evidenced dialect-switch epoch boundaries (building on
+version 2 semantic-anchor preservation). An older renderer epoch is
+incompatible and opens a `renderer_change` epoch; provider adapter serializer
+revisions remain separately tracked. This avoids silently replaying changed
+context through an old continuation identity.
 
 ## Client context occupancy
 

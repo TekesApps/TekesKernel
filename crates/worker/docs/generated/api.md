@@ -29,20 +29,20 @@ Includes pub, pub(crate), pub(super), and other restricted declarations; a pub m
 | [tekes-worker::compaction::prefix_preserving_token_bound](../../src/compaction.rs#L194) | `pub(crate)` | [tekes-worker::compaction::observed_prefix_token_bound](../../src/compaction.rs#L150) |
 | [tekes-worker::context_projection::dynamic_catalog_revision](../../src/context_projection.rs#L4) | `pub(crate)` | no resolved direct caller |
 | [tekes-worker::context_projection::native_search_references](../../src/context_projection.rs#L20) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::context_projection::project_provider_context_mode](../../src/context_projection.rs#L104) | `pub(crate)` | [tekes-worker::context_projection::project_provider_context](../../src/context_projection.rs#L94) |
-| [tekes-worker::context_projection::seed_provider_items](../../src/context_projection.rs#L519) | `pub(crate)` | [tekes-worker::context_projection::project_provider_context_mode](../../src/context_projection.rs#L104) |
-| [tekes-worker::context_projection::render_event_item](../../src/context_projection.rs#L663) | `pub(crate)` | [tekes-worker::context_projection::project_provider_context_mode](../../src/context_projection.rs#L104) |
-| [tekes-worker::context_projection::render_blocks](../../src/context_projection.rs#L747) | `pub(crate)` | [tekes-worker::context_projection::render_event_item](../../src/context_projection.rs#L663) |
-| [tekes-worker::context_projection::materialize_json](../../src/context_projection.rs#L798) | `pub(crate)` | [tekes-worker::context_projection::native_search_references](../../src/context_projection.rs#L20); [tekes-worker::context_projection::render_blocks](../../src/context_projection.rs#L747); [tekes-worker::context_projection::materialize_string](../../src/context_projection.rs#L826); [tekes-worker::context_projection::append_tool_result_trim](../../src/context_projection.rs#L920) |
-| [tekes-worker::context_projection::materialize_json_at](../../src/context_projection.rs#L805) | `pub(crate)` | [tekes-worker::context_projection::materialize_json](../../src/context_projection.rs#L798) |
-| [tekes-worker::context_projection::materialize_string](../../src/context_projection.rs#L826) | `pub(crate)` | [tekes-worker::context_projection::project_provider_context_mode](../../src/context_projection.rs#L104); [tekes-worker::context_projection::render_sealed_carrier](../../src/context_projection.rs#L636) |
-| [tekes-worker::context_projection::effective_system](../../src/context_projection.rs#L853) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::context_projection::EpochAppend](../../src/context_projection.rs#L865) | `pub(crate)` | not a function |
-| [tekes-worker::context_projection::epoch_open_reason](../../src/context_projection.rs#L880) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::context_projection::append_tool_result_trim](../../src/context_projection.rs#L920) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::context_projection::append_provider_epoch](../../src/context_projection.rs#L960) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::context_projection::latest_compatible_epoch](../../src/context_projection.rs#L1021) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::context_projection::ranges](../../src/context_projection.rs#L1056) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::context_projection::project_provider_context_mode](../../src/context_projection.rs#L134) | `pub(crate)` | [tekes-worker::context_projection::project_provider_context](../../src/context_projection.rs#L124) |
+| [tekes-worker::context_projection::seed_provider_items](../../src/context_projection.rs#L692) | `pub(crate)` | [tekes-worker::context_projection::project_provider_context_mode](../../src/context_projection.rs#L134) |
+| [tekes-worker::context_projection::render_event_item](../../src/context_projection.rs#L1068) | `pub(crate)` | [tekes-worker::context_projection::project_provider_context_mode](../../src/context_projection.rs#L134) |
+| [tekes-worker::context_projection::render_blocks](../../src/context_projection.rs#L1105) | `pub(crate)` | [tekes-worker::context_projection::render_portable_attempt_assistant](../../src/context_projection.rs#L910); [tekes-worker::context_projection::render_tool_result_blocks](../../src/context_projection.rs#L967) |
+| [tekes-worker::context_projection::materialize_json](../../src/context_projection.rs#L1156) | `pub(crate)` | [tekes-worker::context_projection::render_blocks](../../src/context_projection.rs#L1105); [tekes-worker::context_projection::materialize_string](../../src/context_projection.rs#L1184); [tekes-worker::context_projection::append_tool_result_trim](../../src/context_projection.rs#L1282); [tekes-worker::context_projection::native_search_references](../../src/context_projection.rs#L20) |
+| [tekes-worker::context_projection::materialize_json_at](../../src/context_projection.rs#L1163) | `pub(crate)` | [tekes-worker::context_projection::materialize_json](../../src/context_projection.rs#L1156) |
+| [tekes-worker::context_projection::materialize_string](../../src/context_projection.rs#L1184) | `pub(crate)` | [tekes-worker::context_projection::project_provider_context_mode](../../src/context_projection.rs#L134); [tekes-worker::context_projection::verify_sealed_carrier](../../src/context_projection.rs#L849) |
+| [tekes-worker::context_projection::effective_system](../../src/context_projection.rs#L1211) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::context_projection::EpochAppend](../../src/context_projection.rs#L1223) | `pub(crate)` | not a function |
+| [tekes-worker::context_projection::epoch_open_reason](../../src/context_projection.rs#L1238) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::context_projection::append_tool_result_trim](../../src/context_projection.rs#L1282) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::context_projection::append_provider_epoch](../../src/context_projection.rs#L1322) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::context_projection::latest_compatible_epoch](../../src/context_projection.rs#L1383) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::context_projection::ranges](../../src/context_projection.rs#L1418) | `pub(crate)` | no resolved direct caller |
 | [tekes-worker::continuation::ContinuationFacts](../../src/continuation.rs#L5) | `pub(crate)` | not a function |
 | [tekes-worker::continuation::continuation_facts](../../src/continuation.rs#L22) | `pub(crate)` | [tekes-worker::continuation::wait_tool_continuation](../../src/continuation.rs#L157) |
 | [tekes-worker::continuation::CONTINUATION_INPUT_SCOPE](../../src/continuation.rs#L130) | `pub(crate)` | not a function |
@@ -102,17 +102,17 @@ Includes pub, pub(crate), pub(super), and other restricted declarations; a pub m
 | [tekes-worker::provider_turn::ProviderContext](../../src/provider_turn.rs#L118) | `pub(crate)` | not a function |
 | [tekes-worker::provider_turn::run_provider_turn_with_controls](../../src/provider_turn.rs#L149) | `pub(crate)` | no resolved direct caller |
 | [tekes-worker::provider_turn::ProviderRunContext](../../src/provider_turn.rs#L243) | `pub(crate)` | not a function |
-| [tekes-worker::provider_turn::EagerDispatch](../../src/provider_turn.rs#L1352) | `pub(crate)` | not a function |
-| [tekes-worker::provider_turn::EagerDispatch::contains](../../src/provider_turn.rs#L1362) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::provider_turn::local_provider_call_id](../../src/provider_turn.rs#L1370) | `pub(crate)` | [tekes-worker::provider_turn::localize_provider_frame](../../src/provider_turn.rs#L1457) |
-| [tekes-worker::provider_turn::repair_provider_call_arguments](../../src/provider_turn.rs#L1438) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
-| [tekes-worker::provider_turn::localize_provider_frame](../../src/provider_turn.rs#L1457) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
-| [tekes-worker::provider_turn::EagerReadyCall](../../src/provider_turn.rs#L1478) | `pub(crate)` | not a function |
-| [tekes-worker::provider_turn::eager_dispatch_ready_call](../../src/provider_turn.rs#L1494) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
-| [tekes-worker::provider_turn::append_provider_tool_call_with_wire_id](../../src/provider_turn.rs#L1587) | `pub(crate)` | [tekes-worker::provider_turn::eager_dispatch_ready_call](../../src/provider_turn.rs#L1494); [tekes-worker::provider_turn::append_provider_tool_call](../../src/provider_turn.rs#L1576) |
-| [tekes-worker::provider_turn::SelectedProviderFailure](../../src/provider_turn.rs#L1647) | `pub(crate)` | not a function |
-| [tekes-worker::provider_turn::selected_provider](../../src/provider_turn.rs#L1667) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
-| [tekes-worker::provider_turn::current_turn_inputs](../../src/provider_turn.rs#L1699) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
+| [tekes-worker::provider_turn::EagerDispatch](../../src/provider_turn.rs#L1354) | `pub(crate)` | not a function |
+| [tekes-worker::provider_turn::EagerDispatch::contains](../../src/provider_turn.rs#L1364) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::provider_turn::local_provider_call_id](../../src/provider_turn.rs#L1372) | `pub(crate)` | [tekes-worker::provider_turn::localize_provider_frame](../../src/provider_turn.rs#L1459) |
+| [tekes-worker::provider_turn::repair_provider_call_arguments](../../src/provider_turn.rs#L1440) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
+| [tekes-worker::provider_turn::localize_provider_frame](../../src/provider_turn.rs#L1459) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
+| [tekes-worker::provider_turn::EagerReadyCall](../../src/provider_turn.rs#L1480) | `pub(crate)` | not a function |
+| [tekes-worker::provider_turn::eager_dispatch_ready_call](../../src/provider_turn.rs#L1496) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
+| [tekes-worker::provider_turn::append_provider_tool_call_with_wire_id](../../src/provider_turn.rs#L1589) | `pub(crate)` | [tekes-worker::provider_turn::eager_dispatch_ready_call](../../src/provider_turn.rs#L1496); [tekes-worker::provider_turn::append_provider_tool_call](../../src/provider_turn.rs#L1578) |
+| [tekes-worker::provider_turn::SelectedProviderFailure](../../src/provider_turn.rs#L1649) | `pub(crate)` | not a function |
+| [tekes-worker::provider_turn::selected_provider](../../src/provider_turn.rs#L1669) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
+| [tekes-worker::provider_turn::current_turn_inputs](../../src/provider_turn.rs#L1701) | `pub(crate)` | [tekes-worker::provider_turn::run_provider_turn_inner](../../src/provider_turn.rs#L249) |
 | [tekes-worker::queue::execute_queue_transaction](../../src/queue.rs#L11) | `pub(crate)` | no resolved direct caller |
 | [tekes-worker::recovery::UnresolvedAttempt](../../src/recovery.rs#L3) | `pub(crate)` | not a function |
 | [tekes-worker::recovery::PendingToolCall](../../src/recovery.rs#L17) | `pub(crate)` | not a function |
@@ -152,15 +152,15 @@ Includes pub, pub(crate), pub(super), and other restricted declarations; a pub m
 | [tekes-worker::turn_terminal::append_provider_terminal_error](../../src/turn_terminal.rs#L192) | `pub(crate)` | no resolved direct caller |
 | [tekes-worker::turn_terminal::append_context_overflow](../../src/turn_terminal.rs#L271) | `pub(crate)` | no resolved direct caller |
 | [tekes-worker::turn_terminal::append_provider_failure](../../src/turn_terminal.rs#L297) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::ProviderAdmissionRetry](../../src/turn_terminal.rs#L463) | `pub(crate)` | not a function |
-| [tekes-worker::turn_terminal::wait_provider_admission](../../src/turn_terminal.rs#L477) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L517) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L549) | `pub(crate)` | [tekes-worker::turn_terminal::append_provider_terminal_error](../../src/turn_terminal.rs#L192); [tekes-worker::turn_terminal::append_provider_failure](../../src/turn_terminal.rs#L297) |
-| [tekes-worker::turn_terminal::usage_object](../../src/turn_terminal.rs#L571) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L593) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L613) | `pub(crate)` | [tekes-worker::turn_terminal::partial_carrier_for_eager_calls](../../src/turn_terminal.rs#L426); [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L593); [tekes-worker::turn_terminal::append_terminal](../../src/turn_terminal.rs#L96) |
-| [tekes-worker::turn_terminal::spill_json](../../src/turn_terminal.rs#L627) | `pub(crate)` | no resolved direct caller |
-| [tekes-worker::turn_terminal::append_settle](../../src/turn_terminal.rs#L640) | `pub(crate)` | [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L517) |
+| [tekes-worker::turn_terminal::ProviderAdmissionRetry](../../src/turn_terminal.rs#L455) | `pub(crate)` | not a function |
+| [tekes-worker::turn_terminal::wait_provider_admission](../../src/turn_terminal.rs#L469) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L509) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::bounded_ledger_detail](../../src/turn_terminal.rs#L541) | `pub(crate)` | [tekes-worker::turn_terminal::append_provider_terminal_error](../../src/turn_terminal.rs#L192); [tekes-worker::turn_terminal::append_provider_failure](../../src/turn_terminal.rs#L297) |
+| [tekes-worker::turn_terminal::usage_object](../../src/turn_terminal.rs#L563) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L585) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::sealed_fragments](../../src/turn_terminal.rs#L605) | `pub(crate)` | [tekes-worker::turn_terminal::partial_carrier_for_eager_calls](../../src/turn_terminal.rs#L428); [tekes-worker::turn_terminal::record_input_transformations](../../src/turn_terminal.rs#L585); [tekes-worker::turn_terminal::append_terminal](../../src/turn_terminal.rs#L96) |
+| [tekes-worker::turn_terminal::spill_json](../../src/turn_terminal.rs#L619) | `pub(crate)` | no resolved direct caller |
+| [tekes-worker::turn_terminal::append_settle](../../src/turn_terminal.rs#L632) | `pub(crate)` | [tekes-worker::turn_terminal::settle_internal_worker_failure](../../src/turn_terminal.rs#L509) |
 | [tekes-worker::validation_runtime::JUDGE_SYSTEM](../../src/validation_runtime.rs#L6) | `pub(super)` | not a function |
 | [tekes-worker::validation_runtime::validator_workspace_paths](../../src/validation_runtime.rs#L8) | `pub(super)` | [tekes-worker::validation_runtime::ensure_validator](../../src/validation_runtime.rs#L1107); [tekes-worker::validation_runtime::activate_validator_profile](../../src/validation_runtime.rs#L135) |
 | [tekes-worker::validation_runtime::has_pending_validation](../../src/validation_runtime.rs#L107) | `pub(super)` | no resolved direct caller |
