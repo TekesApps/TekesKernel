@@ -2,9 +2,9 @@
 
 2027-01-01 · 修订提案 · [#192](https://github.com/TekesApps/TekesKernel/issues/192)、[#190](https://github.com/TekesApps/TekesKernel/issues/190)、[#191](https://github.com/TekesApps/TekesKernel/issues/191) · 待办。本文定义目标和验收，不宣称新接口已可用。正式改动先更新 spec 与兼容样例。
 
-**原生 Hooks 验收后复评。** [#193](https://github.com/TekesApps/TekesKernel/issues/193) 已在本地候选完成直连和 Native 透传对照。[五项 P0 的职责分解](https://github.com/TekesApps/TekesAgentKit/blob/docs/p0-agent-workflows/docs/p0-component-boundaries.md)保留两项执行端缺口。两项都应能从独立客户端使用，不依赖 AgentKit 的领域文件。
+**原生 Hooks 验收后复评。** [#193](https://github.com/TekesApps/TekesKernel/issues/193) 已在本地候选完成直连和 Native 透传对照。[五项 P0 的职责分解](https://github.com/TekesApps/TekesAgentKit/blob/docs/p0-agent-workflows/docs/p0-component-boundaries.md)区分可选外部工具与原生执行职责。以[CLI 和外部消费者独立运行](native-hooks.md#boundary)为准。Kernel 的 Agent 任务执行不要求 Workspace。
 
-- **#190** 现有 Git 与文件接口继续可用。受管单仓服务需要独立检查、准备、按键查询、切换有效写者和保守回收。服务核验实际仓库与授权代次，多仓计划留给调用者。guard 通过无法防止旧写者继续通过终端或其他工具写入。缺少实际写路径约束时只承诺协作占用。
+- **#190 仅作外部服务候选，移出 Kernel 核心验收。** 现有 Git 与文件接口继续可用。受管单仓服务需要独立检查、准备、按键查询、切换有效写者和保守回收。服务核验实际仓库与授权代次，多仓计划留给调用者。guard 通过无法防止旧写者继续通过终端或其他工具写入。缺少实际写路径约束时只承诺协作占用。
 - **#191** 工具前后控制与原生操作可查询，仍须核对最终参数、许可和服务效果。受限操作若依赖持续强制条件，应由执行路径保障。已绑定等待失联时拒绝，不足以证明未来未绑定的请求也会拒绝。不得根据扣留结果宣称外部动作已经撤销。
 
 <a id="files"></a>
