@@ -2,6 +2,15 @@
 
 2027-01-01 · [#193](https://github.com/TekesApps/TekesKernel/issues/193) · 设计基线。原生 v1 已在独立候选上验证，尚未合入主线。本文保留原目标与验收方案。
 
+<a id="minimal"></a>
+## 原生 Hook 的准入边界
+
+Kernel 保持精简。先问去掉所有上层组件后，Kernel 自己是否仍持有这项事实、执行该动作或作出该决定。只有答案为是，才考虑在原有发生点公开 Hook。已有公开事件或查询足够时直接复用。若 Kernel 根本没有相应概念，不为对齐某个 Kit 增加对象、状态机、后台监视、持久化或占位 Hook。Native 只透传已协商能力。
+
+**以目录为例。** 以当前 [Session execution](../spec/session-execution.md) 为准。Kernel 管会话执行范围，不管理命名的 Workspace。一个会话有一个主目录 `cwd`，可额外指定多个 `read_roots`。可写范围 `writable_roots` 必须位于可读范围内。`toolchain_roots` 是单独的只读工具链目录。创建时规范化并将 execution 冻结到 genesis，fork 按值继承。策略可收窄实际权限，目录分组、名称或当前选择变化都不能改写既有会话的权限。
+
+**对 Hooks 的影响。** 对照本地候选 `4832f2b6ee33` 及 [V4 接口](../spec/session-endpoint.md)。`sessionFiles.v1` 可按授权范围读文件，`session.files.changes` 只覆盖订阅中登记的路径。V4 已停用公开的 `workspace.*` 管理方法及 workspace-sync。旧代码符号和同仓的 Workspace Service 均不能证明存在原生 Workspace 实体。保持 28 项原生语义不变，不增加 Workspace Hook，也不推断会话运行中有目录集合变更事件。若将来需要公开更多执行事实，先核对已有原生来源和披露权限。
+
 ## 1　先完成可独立使用的原生能力
 
 优先贯通两条消费路径。第一条是外部程序直接使用 Kernel，第二条是同一类程序通过 AgentKit 的 NativeSessionEndpoint 使用 Kernel。前者给出对照依据。任何只有经过 SDK 才成立的引擎保证，都要回到 Kernel 补齐。本地候选对照结果见 [#193](https://github.com/TekesApps/TekesKernel/issues/193)。[P0 复评](https://github.com/TekesApps/TekesAgentKit/blob/docs/p0-agent-workflows/docs/p0-component-boundaries.md)将工作区计划、多角色关系和版本接收留在可选组件。

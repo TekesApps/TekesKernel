@@ -22,7 +22,7 @@ Kernel 是可以独立使用的文件型 Harness。命令行、备份工具、�
 | 附件、模型输入和大输出 | 同一线程下 assets 的内容寻址对象，从事件引用展开并校验完整性，缺件单列 | 原有资产存储和受控导出 |
 | 队列、审批、控制和重试 | 按对应日志及 control、endpoint-management 中有协议意义的记录核对接纳和执行结果。派生索引可重建，独有回执必须保留 | 对应权威写入接口，不能靠编辑投影改变实际执行 |
 | Goal 和任务关联 | [session-controls](../crates/session-controls/src/lib.rs) 的 goals/sessions 与 goals/log.jsonl 按既有规则折叠。引用线程外记录时显式说明 | 原生 Goal 和委派由 Kernel 维护。外部工作流可关联原键，无权回写虚构的引擎事实 |
-| 工作区、配置、资源、作业、操作记录 | 按当前有效的配置及服务根列举原生定义、执行时快照、工具和服务操作记录。区分全局和项目来源。外部凭据仅按原授权系统解析 | 各自服务的配置和生命周期接口。外部 Git、MCP 服务和其他引擎的事实仍属于原来源 |
+| 会话执行范围、配置、资源、作业、操作记录 | 按当前有效的配置及服务根列举原生定义、执行时快照、工具和服务操作记录。区分全局和项目来源。外部凭据仅按原授权系统解析 | 各自服务的配置和生命周期接口。外部 Git、MCP 服务和其他引擎的事实仍属于原来源 |
 | 投影和临时状态 | endpoint.jsonl、搜索索引、可重建缓存、当前进程或流式预览分别标明。端点序号与原日志序号不可混用 | 源日志可重放，连接和未持久化的实时状态由在线接口说明。离线时不猜测进程是否仍在执行 |
 
 ### 三种使用方式
@@ -56,6 +56,8 @@ Kernel 保持原生协议与文件格式的所有权。外部可参考 [AgentKit
 
 <a id="git"></a>
 ## 1　Workspace Service 管理单仓工作树
+
+**范围限定。** 以下是选择自动管理 Git 工作树时的独立服务提案。普通会话在 execution 中显式传入已有目录。此提案不要求 Kernel 的会话、worker、supervisor 或 Native Hooks 认识 Git 工作树生命周期，不增加运行时必选依赖。服务操作和结果由服务公开，见[最小原生边界](native-hooks.md#minimal)。
 
 跟踪 [#190](https://github.com/TekesApps/TekesKernel/issues/190)。参考 [Workspace Service](workspace-service-wse.md)、[请求分派](../crates/workspace-service/src/main.rs)、[Git 查询与授权](../crates/workspace-service/src/git.rs)。工作树属于工作区服务。无需改变 Session Endpoint 的核心会话方法。
 
